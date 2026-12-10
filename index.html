@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>DESEJO ELDORPHIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --abyss: #02091a;
+        --navy: #041633;
+        --ocean: #0a3560;
+        --petrol: #0b3d55;
+        --luminous: #7fc4e8;
+        --gold: #d9b26a;
+        --gold-soft: #ecd3a0;
+        --cream: #f6efe1;
+        --glass-line: rgba(170, 215, 250, 0.42);
+        --bottom-padding: 0px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--cream);
+        font-family: "Jost", "Noto Sans KR", system-ui, sans-serif;
+        font-weight: 300;
+        min-height: 100vh;
+        overflow-x: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        /* Plano de fundo: a imagem oceânica enviada pela Jamila —
+           oceano azul noturno, feixes de luz entrando na água,
+           bolhas e reflexo luminoso na superfície inferior —
+           cobrindo toda a página. Por cima, só um véu azul bem
+           leve, para o título e os cards continuarem legíveis
+           sem esconder a imagem. */
+        background-color: var(--abyss);
+        background-image:
+          linear-gradient(180deg, rgba(3, 14, 32, 0.18) 0%, rgba(3, 14, 32, 0.05) 38%, rgba(2, 8, 20, 0.28) 100%),
+          url("assets/fundo-oceano.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+      [hidden] { display: none !important; }
+
+      /* Feixes de luz descendo da superfície */
+      .beams { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+      .beams i {
+        position: absolute; top: -22%; height: 80%; width: 130px;
+        background: linear-gradient(180deg, rgba(150, 205, 245, 0.13), rgba(150, 205, 245, 0.02) 70%, transparent);
+        transform: rotate(11deg); filter: blur(7px);
+      }
+      .beams i:nth-child(1) { left: 15%; }
+      .beams i:nth-child(2) { left: 44%; width: 200px; opacity: 0.75; }
+      .beams i:nth-child(3) { left: 73%; width: 100px; opacity: 0.6; }
+
+      /* Reflexo de superfície de água iluminada, na parte inferior */
+      .water-glow {
+        position: fixed; left: 0; right: 0; bottom: 0; height: 32vh; z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(60% 90% at 50% 118%, rgba(90, 170, 230, 0.3), transparent 70%),
+          repeating-linear-gradient(0deg, rgba(150, 205, 245, 0.05) 0 1px, transparent 1px 26px);
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 55%);
+        mask-image: linear-gradient(180deg, transparent, #000 55%);
+      }
+
+      #particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+      .page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Seletor de idiomas (한국어 | ENG | PT) ----------
+         Minimalista, editorial: sem fundo, sem contorno e sem
+         cantos arredondados — os idiomas ficam diretamente sobre
+         o fundo oceânico, como um menu de navegação leve. Letras
+         em branco / azul muito claro, bem visíveis, separadas
+         por barras verticais finas e discretas. O idioma
+         selecionado ganha apenas um sublinhado dourado curto e
+         uma iluminação delicada. As áreas de toque continuam
+         confortáveis para o celular. */
+      .lang-switch {
+        display: flex; align-items: center; justify-content: center; gap: 2px;
+        width: fit-content; max-width: calc(100vw - 20px);
+        margin: 16px auto 0; padding: 0;
+        font-size: 0.99rem; letter-spacing: 0.13em;
+      }
+      .lang-switch button {
+        position: relative;
+        background: none; border: 0; padding: 10px 13px; cursor: pointer; min-height: 2.75rem;
+        font: inherit; font-weight: 500; color: #ffffff;
+        text-shadow: 0 0 10px rgba(200, 232, 255, 0.85), 0 0 22px rgba(150, 205, 245, 0.5), 0 1px 8px rgba(0, 0, 0, 0.7);
+        transition: color 0.25s ease, text-shadow 0.25s ease;
+      }
+      .lang-switch button:hover { color: #ffffff; }
+      .lang-switch button:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 2px; }
+      .lang-switch button.active {
+        color: #ffffff; font-weight: 600;
+        text-shadow: 0 0 12px rgba(215, 240, 255, 0.95), 0 0 26px rgba(170, 215, 250, 0.65), 0 1px 8px rgba(0, 0, 0, 0.6);
+      }
+      .lang-switch button.active::after {
+        content: ""; position: absolute; left: 50%; bottom: 5px;
+        width: 72%; height: 2px; transform: translateX(-50%); border-radius: 2px;
+        background: linear-gradient(90deg, transparent, #ecd3a0 22%, #f6e3b4 50%, #ecd3a0 78%, transparent);
+        box-shadow: 0 0 10px rgba(236, 211, 160, 0.8), 0 0 4px rgba(236, 211, 160, 0.6);
+      }
+      .lang-switch .sep { color: rgba(205, 236, 255, 0.55); font-weight: 300; }
+
+      /* ---------- Título principal ---------- */
+      .hero { text-align: center; padding: 22px 0 0; }
+      /* Coroa nova: a imagem fornecida pela Jamila — tiara dourada
+         com pedras azul-turquesa, pérolas e brilhantes, em PNG com
+         fundo transparente, sem nada atrás dela. Centralizada
+         acima do título, em tamanho proporcional a ele. */
+      .crown-row {
+        display: flex; justify-content: center;
+        margin: 0 auto;
+      }
+      .crown-row img {
+        display: block;
+        width: clamp(77px, 18.5vw, 128px);
+        height: auto;
+        filter: drop-shadow(0 0 16px rgba(217, 178, 106, 0.4)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+      }
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 500;
+        font-style: italic;
+        line-height: 1.15;
+        margin: 2px 0 0;
+        padding: 0 8px;
+        font-size: clamp(3rem, 10vw, 5.8rem);
+        /* Dourado da mesma tonalidade de antes, só um pouco mais
+           luminoso e intenso, para o título não se apagar no fundo
+           azul: os tons do degradê subiram discretamente em brilho,
+           sem virar amarelo nem branco. */
+        background: linear-gradient(100deg, #cfa050 0%, #f4dd9f 38%, #fff8e3 52%, #ecc87e 72%, #bd9747 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+        /* Brilho dourado suave + sombra escura bem discreta atrás
+           das letras, para dar contraste com o azul sem exagero. */
+        filter:
+          drop-shadow(0 0 22px rgba(236, 201, 120, 0.45))
+          drop-shadow(0 2px 6px rgba(1, 6, 18, 0.65))
+          drop-shadow(0 3px 14px rgba(0, 0, 0, 0.5));
+      }
+      /* Coreano: serifada coreana elegante como apoio à Cormorant */
+      html[lang="ko"] h1,
+      html[lang="ko"] .door h3,
+      html[lang="ko"] .door .door-sub,
+      html[lang="ko"] .video-caption .quote,
+      html[lang="ko"] .video-caption .merry {
+        font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+      }
+
+      /* ---------- Cards das duas experiências — GLASSMORPHISM ----------
+         Vidro azul translúcido: superfície semitransparente com
+         desfoque do fundo, bordas finas luminosas e reflexos
+         delicados — o cenário oceânico continua visível através
+         dos cards. A arte de cada experiência ocupa o topo do
+         card em 16:9, sem filtros; os textos ficam organizados
+         abaixo dela, sobre o vidro.
+         Os dois cards ficam SEMPRE lado a lado, em duas colunas
+         iguais — no computador (área de até 1.200 px, ~24 px de
+         espaço, cada card com ~588 px) e também no celular
+         (espaço de 8–10 px, fontes e respiros reduzidos
+         proporcionalmente). Como os dois estão na mesma linha
+         da grade, eles têm SEMPRE a mesma largura e a mesma
+         altura: a quebra de linha de um título ou texto nunca
+         faz um card ficar maior que o outro — quem se ajusta
+         é o espaçamento interno, não a dimensão externa. */
+      .doors {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+        max-width: 1200px; margin: 22px auto 0;
+        align-items: stretch;
+      }
+      .door {
+        position: relative; height: 100%;
+        display: flex; flex-direction: column; align-items: stretch;
+        text-decoration: none; color: var(--cream);
+        min-width: 0; text-align: center;
+        border: 1px solid var(--glass-line); border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(165deg, rgba(38, 96, 148, 0.34) 0%, rgba(10, 53, 96, 0.3) 45%, rgba(4, 22, 51, 0.38) 100%);
+        -webkit-backdrop-filter: blur(9px) saturate(1.25);
+        backdrop-filter: blur(9px) saturate(1.25);
+        box-shadow:
+          0 24px 48px rgba(0, 0, 0, 0.38),
+          0 0 0 1px rgba(2, 9, 26, 0.12),
+          inset 0 1px 0 rgba(220, 240, 255, 0.35),
+          inset 0 -18px 34px rgba(127, 196, 232, 0.07);
+        animation: floaty 7s ease-in-out infinite;
+        transition: filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+      }
+      .door.newyear { animation-delay: -3.5s; }
+      /* Reflexo de vidro varrendo o card ao passar o cursor / tocar */
+      .door::after {
+        content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: linear-gradient(115deg, transparent 32%, rgba(210, 238, 255, 0.13) 48%, transparent 64%);
+        transform: translateX(-130%);
+        transition: transform 0.9s ease;
+      }
+      .door:hover, .door:focus-visible {
+        filter: brightness(1.1);
+        border-color: rgba(236, 211, 160, 0.65);
+        box-shadow:
+          0 32px 64px rgba(0, 0, 0, 0.48),
+          0 0 42px rgba(127, 196, 232, 0.28),
+          inset 0 1px 0 rgba(220, 240, 255, 0.45),
+          inset 0 -18px 34px rgba(127, 196, 232, 0.1);
+        outline: none;
+      }
+      .door:hover::after, .door:focus-visible::after { transform: translateX(130%); }
+      @keyframes floaty {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+      }
+      /* A arte ocupa o topo do card, sem deformar e sem filtros
+         que alterem as cores originais, na proporção original
+         de 16:9 (~588 × 331 px em cada card no desktop). */
+      .door .door-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; flex: none; }
+      .door .door-media img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%; object-fit: cover; display: block;
+      }
+      .door.xmas .door-media img { object-position: 50% 42%; }
+      .door.newyear .door-media img { object-position: 50% 40%; }
+      /* Linha de luz onde a arte encontra o vidro */
+      .door .door-media::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(190, 228, 252, 0.75), transparent);
+      }
+      .door .door-body {
+        position: relative; z-index: 1;
+        flex: 1 1 auto; min-width: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+        padding: 15px 20px 17px;
+      }
+      .door h3 {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: clamp(0.92rem, 2.6vw, 1.6rem); letter-spacing: 0.07em; line-height: 1.25;
+        margin: 0 0 4px; color: var(--cream); text-transform: uppercase;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+        overflow-wrap: break-word;
+      }
+      .door .door-sub {
+        font-family: "Cormorant Garamond", serif; font-style: italic;
+        font-size: clamp(0.74rem, 2vw, 1.08rem); color: var(--gold-soft); margin: 0; line-height: 1.4;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+      }
+      .door .door-date {
+        margin: 7px 0 0; font-size: clamp(0.68rem, 1.7vw, 0.92rem); line-height: 1.45; color: var(--cream);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+      }
+      .door .door-status {
+        margin: 7px 0 10px; font-size: clamp(0.6rem, 1.5vw, 0.78rem); font-weight: 500; letter-spacing: 0.2em; line-height: 1.45;
+        text-transform: uppercase; color: var(--luminous);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+      }
+      html[lang="ko"] .door .door-status { letter-spacing: 0.08em; }
+      .door .door-go {
+        /* margin-top automático: o botão desce até a base do
+           corpo do card, então os botões dos dois cards ficam
+           sempre alinhados na mesma altura, qualquer que seja
+           a quebra de linha dos textos acima. */
+        display: inline-block; margin-top: auto; border: 1px solid rgba(236, 211, 160, 0.6);
+        border-radius: 999px; padding: 6px 20px;
+        background: linear-gradient(180deg, rgba(217, 178, 106, 0.28), rgba(217, 178, 106, 0.12));
+        font-size: clamp(0.6rem, 1.5vw, 0.74rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft);
+        box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+      }
+      html[lang="ko"] .door .door-go { letter-spacing: 0.08em; }
+
+      /* ---------- Vídeo do Capi como plano de fundo ---------- */
+      .video-bg {
+        position: relative;
+        width: min(96vw, 900px);
+        height: min(74vh, 600px);
+        min-height: 430px;
+        margin: 44px auto 0;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(170, 215, 250, 0.3);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        background: #02080f;
+      }
+      .video-bg video {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 42%;
+        display: block;
+      }
+      .video-bg .video-scrim {
+        position: absolute; inset: 0; pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(3, 12, 26, 0.34) 0%, rgba(3, 12, 26, 0.05) 30%, rgba(3, 12, 26, 0.12) 55%, rgba(2, 8, 20, 0.88) 100%),
+          radial-gradient(120% 90% at 50% 100%, rgba(2, 8, 20, 0.35), transparent 60%);
+      }
+      .video-bg .video-caption {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        text-align: center; padding: 20px 16px 26px;
+      }
+      .video-caption .quote {
+        font-family: "Cormorant Garamond", serif; font-style: italic;
+        font-size: clamp(1.02rem, 3.2vw, 1.3rem); line-height: 1.55; color: var(--cream);
+        max-width: 540px; margin: 0 auto;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      }
+      .video-caption .merry {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: clamp(1.3rem, 4.4vw, 1.85rem); margin: 14px 0 4px; color: var(--cream);
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+      }
+      .video-caption .sign {
+        font-size: 0.85rem; letter-spacing: 0.14em; color: var(--gold-soft); margin: 6px 0 0;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      }
+
+      /* ---------- Controle do som (áudio do próprio vídeo) ----------
+         Botão circular pequeno e discreto no CANTO SUPERIOR
+         DIREITO da área da página: ele fica parado ali, na
+         posição absoluta dentro da coluna da página — NÃO
+         acompanha a rolagem e NÃO flutua sobre os cards, o
+         vídeo ou os textos. No estado normal aparece SÓ o
+         ícone de alto-falante, numa bolha de vidro azul bem
+         translúcida, de borda fina e delicada e sombra leve —
+         sem texto e sem painel. Ao tocar no ícone, o controle
+         se expande suavemente para baixo e revela o ajuste de
+         volume na vertical, também pequeno; depois de alguns
+         segundos sem interação, ele volta sozinho ao formato
+         compacto. O seletor de idiomas é centralizado e tem
+         largura limitada (ver a media query do celular), então
+         o botão nunca fica sobre ele, nem sobre a coroa ou o
+         título, que também são centralizados. */
+      .sound-dock {
+        position: absolute; right: 4px; top: 10px; z-index: 50;
+        display: flex; flex-direction: column; align-items: center;
+        width: 40px; padding: 6px 0; border-radius: 999px;
+        border: 1px solid rgba(190, 228, 252, 0.26);
+        background: linear-gradient(180deg, rgba(56, 116, 172, 0.22), rgba(6, 26, 54, 0.3));
+        -webkit-backdrop-filter: blur(10px) saturate(1.2);
+        backdrop-filter: blur(10px) saturate(1.2);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(220, 240, 255, 0.18);
+        transition: padding 0.35s ease, box-shadow 0.35s ease;
+      }
+      .sound-dock.expanded { padding: 8px 0 10px; }
+      .sound-btn {
+        display: flex; align-items: center; justify-content: center;
+        background: none; border: 0; cursor: pointer;
+        width: 28px; height: 28px; border-radius: 50%; padding: 0;
+        color: rgba(236, 211, 160, 0.95);
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      .sound-btn:hover { background: rgba(150, 205, 245, 0.14); color: #ffffff; }
+      .sound-btn:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 3px; }
+      .sound-btn svg { width: 16px; height: 16px; flex: none; display: block; }
+      .sound-btn .ic-waves { display: none; }
+      .sound-dock.on .sound-btn .ic-waves { display: block; }
+      .sound-dock.on .sound-btn .ic-x { display: none; }
+      /* Volume na vertical: recolhido por padrão — só aparece
+         quando o controle está expandido, após o toque no ícone.
+         Dimensões reduzidas; mínimo embaixo, máximo em cima. */
+      .sound-vol {
+        writing-mode: vertical-lr; direction: rtl;
+        width: 18px; height: 0; margin: 0; padding: 0;
+        accent-color: var(--gold); cursor: pointer;
+        opacity: 0; pointer-events: none;
+        transition: height 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+      }
+      .sound-dock.expanded .sound-vol {
+        height: 68px; margin-top: 8px;
+        opacity: 1; pointer-events: auto;
+      }
+      /* Quando o navegador bloqueia o autoplay com som, o botão
+         pulsa suavemente, convidando ao toque que libera o áudio. */
+      .sound-dock.invite { animation: invitePulse 2.4s ease-in-out infinite; }
+      @keyframes invitePulse {
+        0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), 0 0 0 rgba(236, 211, 160, 0); }
+        50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), 0 0 18px rgba(236, 211, 160, 0.45); }
+      }
+
+      .page-end { height: 34px; }
+
+      /* ---------- Celular: os cards CONTINUAM lado a lado ----------
+         Duas colunas em qualquer largura: só diminuem o espaço
+         entre os cards, o respiro interno e as fontes. O botão
+         de som continua no canto superior direito da página,
+         um pouco menor (36 px), e o seletor de idiomas ganha
+         uma largura máxima menor, para nunca passar por baixo
+         do botão nas telas estreitas. */
+      @media (max-width: 640px) {
+        .page { padding: 0 10px; }
+        .lang-switch { max-width: calc(100% - 92px); }
+        .hero { padding-top: 14px; }
+        .doors { gap: 9px; margin-top: 16px; }
+        .door { border-radius: 15px; }
+        .door .door-body { padding: 9px 7px 11px; }
+        .door .door-date { margin-top: 5px; }
+        .door .door-status { margin-top: 5px; margin-bottom: 8px; letter-spacing: 0.14em; }
+        html[lang="ko"] .door .door-status { letter-spacing: 0.05em; }
+        .door .door-go { padding: 5px 12px; }
+        .video-bg { height: 68vh; min-height: 400px; margin-top: 30px; border-radius: 12px; }
+        .sound-dock { right: 2px; top: 8px; width: 36px; padding: 5px 0; }
+        .sound-dock.expanded { padding: 7px 0 9px; }
+        .sound-btn { width: 26px; height: 26px; }
+        .sound-btn svg { width: 15px; height: 15px; }
+        .sound-vol { width: 16px; }
+        .sound-dock.expanded .sound-vol { height: 56px; margin-top: 7px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .door { animation: none; }
+        .door::after { transition: none; }
+        .sound-dock, .sound-vol { transition: none; }
+        .sound-dock.invite { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="water-glow" aria-hidden="true"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <div class="page">
+      <!-- Seletor de idiomas: coreano é o idioma padrão -->
+      <nav class="lang-switch" data-i18n-aria="langLabel" aria-label="언어 선택">
+        <button type="button" data-lang="ko" class="active" aria-pressed="true">한국어</button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </nav>
+
+      <header class="hero">
+        <div class="crown-row">
+          <img src="assets/coroa.png" data-i18n-alt="crownAlt" alt="파란 터쿼이즈 보석과 진주, 다이아몬드가 박힌 황금 티아라" />
+        </div>
+        <h1>Desejo Eldorphin</h1>
+
+        <!-- Duas entradas visuais: cada cartão abre, em uma nova aba,
+             a página da experiência, com as informações de como
+             participar e o formulário. O idioma escolhido acompanha
+             o link (?lang=), sem recarregar esta página. -->
+        <nav class="doors" id="inicio" data-i18n-aria="navLabel" aria-label="체험 선택">
+          <a class="door xmas" href="assets/participar-natal.html?lang=ko" target="_blank" rel="noopener">
+            <span class="door-media">
+              <img src="assets/card-natal.jpg" data-i18n-alt="xmasAlt" alt="황금빛과 파란빛으로 빛나는 크리스마스 트리와 선물 상자들, 꼭대기의 별, 그리고 파란 바다 풍경 속에서 황금 왕관을 쓰고 물 밖으로 뛰어오르는 돌고래" />
+            </span>
+            <span class="door-body">
+              <h3>OUR CHRISTMAS</h3>
+              <p class="door-sub" data-i18n="xmasSub">엘도르핀들의 트리</p>
+              <p class="door-date" data-i18n-html="xmasDate"><b>12월 24일</b>, 한국 시간 자정에 열립니다.</p>
+              <p class="door-status" id="doorStatusXmas">오픈까지 12일</p>
+              <span class="door-go" data-i18n="explore">둘러보기</span>
+            </span>
+          </a>
+          <a class="door newyear" href="assets/participar-ano-novo.html?lang=ko" target="_blank" rel="noopener">
+            <span class="door-media">
+              <img src="assets/card-ano-novo.jpg" data-i18n-alt="nyAlt" alt="황금빛과 파란빛 불꽃이 터지는 별이 빛나는 새해 밤하늘 아래, 황금 왕관을 쓰고 물 밖으로 뛰어오르는 돌고래와 물 위에 비치는 황금빛 반사" />
+            </span>
+            <span class="door-body">
+              <h3>OUR NEW YEAR</h3>
+              <p class="door-sub" data-i18n="nySub">소원의 하늘</p>
+              <p class="door-date" data-i18n-html="nyDate"><b>12월 30일</b>, 한국 시간 자정에 열립니다.</p>
+              <p class="door-status" id="doorStatusNy">오픈까지 18일</p>
+              <span class="door-go" data-i18n="explore">둘러보기</span>
+            </span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- Vídeo do Capi rodando como plano de fundo da área inicial.
+           O áudio de fundo da página é o áudio ORIGINAL deste vídeo:
+           ele toca em loop e o controle de som (botão pequeno no
+           canto superior direito da página, que se expande ao
+           toque) liga, desliga e ajusta o volume dele. -->
+      <section class="video-bg" data-i18n-aria="videoLabel" aria-label="피아노를 연주하는 EL CAPITXN의 크리스마스 분위기 영상">
+        <video id="capiVideo" autoplay muted loop playsinline preload="auto" poster="assets/capi-poster.jpg" aria-hidden="true">
+          <source src="assets/capi-video.mp4" type="video/mp4" />
+        </video>
+        <div class="video-scrim" aria-hidden="true"></div>
+        <div class="video-caption">
+          <p class="quote" data-i18n="quote">“이 크리스마스의 마법이, 우리가 세계 곳곳에 떨어져 있어도 같은 마음을 나눌 수 있다는 사실을 떠올리게 해주길 바랍니다.”</p>
+          <p class="merry">Merry Christmas, Eldorphins!</p>
+          <p class="sign">Central LittleGirlsofCapi</p>
+        </div>
+      </section>
+
+      <div class="page-end" aria-hidden="true"></div>
+
+      <!-- Controle do som de fundo (o áudio do vídeo), parado no
+           canto superior direito da área da página — dentro da
+           coluna .page, em posição absoluta, sem acompanhar a
+           rolagem e sem flutuar sobre o conteúdo: no estado
+           normal, só um botão pequeno com o ícone de
+           alto-falante, sem texto visível; ao tocar, ele se
+           expande e mostra o volume na vertical -->
+      <div class="sound-dock" id="soundDock">
+        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="소리 켜기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5L11 19V5z" fill="currentColor" stroke="none"></path>
+            <g class="ic-waves">
+              <path d="M15 9.5a3.6 3.6 0 0 1 0 5"></path>
+              <path d="M17.5 7a7 7 0 0 1 0 10"></path>
+            </g>
+            <g class="ic-x">
+              <path d="M15.5 9.5l5 5"></path>
+              <path d="M20.5 9.5l-5 5"></path>
+            </g>
+          </svg>
+        </button>
+        <input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="80" data-i18n-aria="volumeLabel" aria-label="볼륨" />
+      </div>
+    </div>
+
+    <script>
+      /* ============================================================
+         TRÊS IDIOMAS — 한국어 (padrão) · English · Português
+         O site abre em coreano somente no primeiríssimo acesso.
+         Depois que o visitante escolhe um idioma, a escolha vale
+         para todas as páginas durante a visita (ver a regra do
+         idioma, mais abaixo). O seletor troca o idioma na hora,
+         sem recarregar a página e sem perder a posição.
+         Os nomes oficiais — DESEJO ELDORPHIN, OUR CHRISTMAS e
+         OUR NEW YEAR — não são traduzidos.
+         ============================================================ */
+      var I18N = {
+        ko: {
+          langLabel: "언어 선택",
+          navLabel: "체험 선택",
+          crownAlt: "파란 터쿼이즈 보석과 진주, 다이아몬드가 박힌 황금 티아라",
+          xmasAlt: "황금빛과 파란빛으로 빛나는 크리스마스 트리와 선물 상자들, 꼭대기의 별, 그리고 파란 바다 풍경 속에서 황금 왕관을 쓰고 물 밖으로 뛰어오르는 돌고래",
+          nyAlt: "황금빛과 파란빛 불꽃이 터지는 별이 빛나는 새해 밤하늘 아래, 황금 왕관을 쓰고 물 밖으로 뛰어오르는 돌고래와 물 위에 비치는 황금빛 반사",
+          xmasSub: "엘도르핀들의 트리",
+          xmasDate: "<b>12월 24일</b>, 한국 시간 자정에 열립니다.",
+          nySub: "소원의 하늘",
+          nyDate: "<b>12월 30일</b>, 한국 시간 자정에 열립니다.",
+          explore: "둘러보기",
+          quote: "“이 크리스마스의 마법이, 우리가 세계 곳곳에 떨어져 있어도 같은 마음을 나눌 수 있다는 사실을 떠올리게 해주길 바랍니다.”",
+          videoLabel: "피아노를 연주하는 EL CAPITXN의 크리스마스 분위기 영상",
+          soundOn: "소리 켜기",
+          soundOff: "소리 끄기",
+          volumeLabel: "볼륨",
+          statusOpen: "열렸어요 — 들어와서 만나보세요 ✨",
+          opensToday: "오늘 열려요 — ",
+          cdNow: "지금이에요! ✨",
+          daysLeft: function (d) { return "오픈까지 " + d + "일"; },
+          cdDayUnit: function (d) { return "일 · "; }
+        },
+        en: {
+          langLabel: "Language",
+          navLabel: "Choose an experience",
+          crownAlt: "Golden tiara with blue-turquoise stones, pearls and diamonds",
+          xmasAlt: "Golden and blue Christmas tree with gifts and a star on top, beside a dolphin wearing a golden crown leaping from the water, with fireworks in a blue ocean scene",
+          nyAlt: "Dolphin wearing a golden crown leaping from the water under a starry New Year night sky, with golden and blue fireworks and a golden reflection on the water",
+          xmasSub: "The Eldorphins' tree",
+          xmasDate: "Opens on <b>December 24</b>, at midnight Korea time.",
+          nySub: "The sky of wishes",
+          nyDate: "Opens on <b>December 30</b>, at midnight Korea time.",
+          explore: "EXPLORE",
+          quote: "“May the magic of this Christmas remind us that, even while we are in different places around the world, we can share the same love.”",
+          videoLabel: "Video of EL CAPITXN at the piano, in a Christmas mood",
+          soundOn: "Turn sound on",
+          soundOff: "Sound off",
+          volumeLabel: "Volume",
+          statusOpen: "OPEN — COME IN AND DISCOVER ✨",
+          opensToday: "OPENS TODAY — ",
+          cdNow: "It's time! ✨",
+          daysLeft: function (d) { return d + (d === 1 ? " DAY TO GO" : " DAYS TO GO"); },
+          cdDayUnit: function (d) { return d === 1 ? " day · " : " days · "; }
+        },
+        pt: {
+          langLabel: "Idioma",
+          navLabel: "Escolha uma experiência",
+          crownAlt: "Tiara dourada com pedras azul-turquesa, pérolas e brilhantes",
+          xmasAlt: "Árvore de Natal dourada e azul, com presentes e estrela no topo, ao lado de um golfinho com coroa dourada saltando da água, com fogos ao fundo em um cenário oceânico azul",
+          nyAlt: "Golfinho com coroa dourada saltando da água sob um céu noturno estrelado de Ano Novo, com fogos dourados e azuis e reflexo dourado na água",
+          xmasSub: "A árvore das Eldorphins",
+          xmasDate: "Abre em <b>24 de dezembro</b>, à meia-noite no horário da Coreia.",
+          nySub: "O céu de desejos",
+          nyDate: "Abre em <b>30 de dezembro</b>, à meia-noite no horário da Coreia.",
+          explore: "CONHECER",
+          quote: "“Que a magia deste Natal nos lembre que, mesmo estando em diferentes lugares do mundo, podemos compartilhar o mesmo carinho.”",
+          videoLabel: "Vídeo do EL CAPITXN ao piano, em clima de Natal",
+          soundOn: "Ativar som",
+          soundOff: "Desativar som",
+          volumeLabel: "Volume",
+          statusOpen: "ABERTO — ENTRE E DESCUBRA ✨",
+          opensToday: "ABRE HOJE — ",
+          cdNow: "É agora! ✨",
+          daysLeft: function (d) { return "FALTAM " + d + (d === 1 ? " DIA" : " DIAS"); },
+          cdDayUnit: function (d) { return d === 1 ? " dia · " : " dias · "; }
+        }
+      };
+
+      /* ------------------------------------------------------------
+         REGRA DO IDIOMA — vale para o site inteiro:
+         o coreano, idioma padrão, aparece SOMENTE no primeiríssimo
+         acesso, quando ainda não existe nenhuma escolha. Assim que
+         o visitante escolhe um idioma — nesta página ou em qualquer
+         outra —, a escolha passa a valer para TODAS as páginas
+         durante a visita: ela fica guardada na sessão do navegador
+         e também acompanha os links (?lang=).
+         Ordem de decisão ao abrir qualquer página:
+         1) o idioma do endereço (?lang=), quando ele existe;
+         2) a escolha já feita nesta visita (sessão);
+         3) coreano — só no primeiro acesso de verdade.
+         ------------------------------------------------------------ */
+      var LANG_KEY = "eldorphin-lang";
+      function sessionLang() {
+        try {
+          var l = window.sessionStorage.getItem(LANG_KEY);
+          if (l === "ko" || l === "en" || l === "pt") return l;
+        } catch (e) { /* sessão indisponível: segue sem guardar */ }
+        return null;
+      }
+      function rememberLang(lang) {
+        try { window.sessionStorage.setItem(LANG_KEY, lang); }
+        catch (e) { /* sem sessão, o ?lang= dos links continua valendo */ }
+      }
+      function langFromUrl() {
+        try {
+          var l = new URLSearchParams(window.location.search).get("lang");
+          if (l === "ko" || l === "en" || l === "pt") return l;
+        } catch (e) { /* sem parâmetro no endereço */ }
+        return null;
+      }
+      function initialLang() {
+        var fromUrl = langFromUrl();
+        if (fromUrl) { rememberLang(fromUrl); return fromUrl; }
+        var saved = sessionLang();
+        if (saved) return saved;
+        return "ko";
+      }
+      var LANG = initialLang();
+      var T = I18N[LANG];
+
+      function applyLang(lang) {
+        LANG = lang;
+        T = I18N[lang];
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n");
+          if (typeof T[k] === "string") n.textContent = T[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n-html");
+          if (typeof T[k] === "string") n.innerHTML = T[k];
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n-alt");
+          if (typeof T[k] === "string") n.setAttribute("alt", T[k]);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n-aria");
+          if (typeof T[k] === "string") n.setAttribute("aria-label", T[k]);
+        });
+        document.querySelectorAll(".lang-switch button").forEach(function (b) {
+          var active = b.getAttribute("data-lang") === lang;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        /* O idioma escolhido acompanha os cartões das experiências */
+        document.querySelectorAll(".door").forEach(function (a) {
+          var base = a.getAttribute("href").split("?")[0];
+          a.setAttribute("href", base + "?lang=" + lang);
+        });
+        if (window.__soundRender) window.__soundRender();
+        tickGate();
+      }
+
+      function setLang(lang) {
+        if (!I18N[lang]) return;
+        rememberLang(lang);
+        applyLang(lang);
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set("lang", lang);
+          window.history.replaceState(null, "", u.toString());
+        } catch (e) { /* o idioma continua valendo nesta página */ }
+      }
+      document.querySelectorAll(".lang-switch button").forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      });
+
+      /* ------------------------------------------------------------
+         ABERTURA DAS EXPERIÊNCIAS — horário da Coreia (Asia/Seoul)
+         A Coreia está sempre em UTC+9, sem horário de verão.
+         Meia-noite de 24/12 em Seul = 15:00 UTC de 23/12;
+         meia-noite de 30/12 em Seul = 15:00 UTC de 29/12.
+         Aqui a página inicial só mostra o estado de cada cartão;
+         as experiências completas abrem em nova aba.
+         ------------------------------------------------------------ */
+      function seoulYearMonth() {
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Seoul", year: "numeric", month: "numeric"
+          }).formatToParts(new Date());
+          var y = 0, m = 0;
+          parts.forEach(function (pt) {
+            if (pt.type === "year") y = parseInt(pt.value, 10);
+            if (pt.type === "month") m = parseInt(pt.value, 10);
+          });
+          if (y) return { year: y, month: m };
+        } catch (e) { /* cai para o cálculo abaixo */ }
+        var d = new Date(Date.now() + 9 * 3600 * 1000);
+        return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 };
+      }
+      var _sm = seoulYearMonth();
+      /* A temporada vai de dezembro a janeiro: em janeiro, as datas
+         de abertura são as de dezembro do ano anterior. */
+      var SEASON_YEAR = _sm.month === 1 ? _sm.year - 1 : _sm.year;
+      var XMAS_OPEN_TS = Date.UTC(SEASON_YEAR, 11, 23, 15, 0, 0); /* 24/12 00:00 em Seul */
+      var NY_OPEN_TS = Date.UTC(SEASON_YEAR, 11, 29, 15, 0, 0);   /* 30/12 00:00 em Seul */
+
+      function fmtCountdown(ms) {
+        if (ms <= 0) return T.cdNow;
+        var s = Math.floor(ms / 1000);
+        var d = Math.floor(s / 86400); s -= d * 86400;
+        var h = Math.floor(s / 3600); s -= h * 3600;
+        var m = Math.floor(s / 60); s -= m * 60;
+        function p2(n) { return (n < 10 ? "0" : "") + n; }
+        var time = p2(h) + "h " + p2(m) + "m " + p2(s) + "s";
+        return d > 0 ? d + T.cdDayUnit(d) + time : time;
+      }
+      function doorText(open, ms) {
+        if (open) return T.statusOpen;
+        var d = Math.floor(ms / 86400000);
+        if (d >= 1) return T.daysLeft(d);
+        return T.opensToday + fmtCountdown(ms);
+      }
+      var doorXmas = document.getElementById("doorStatusXmas");
+      var doorNy = document.getElementById("doorStatusNy");
+      function tickGate() {
+        var now = Date.now();
+        if (doorXmas) doorXmas.textContent = doorText(now >= XMAS_OPEN_TS, XMAS_OPEN_TS - now);
+        if (doorNy) doorNy.textContent = doorText(now >= NY_OPEN_TS, NY_OPEN_TS - now);
+      }
+      tickGate();
+      setInterval(tickGate, 1000);
+
+      /* Aplica o idioma inicial: a escolha já feita nesta visita,
+         o idioma do endereço, ou coreano no primeiríssimo acesso.
+         Se o endereço ainda não mostra esse idioma, ele passa a
+         mostrá-lo, para a navegação inteira falar a mesma língua. */
+      applyLang(LANG);
+      if (langFromUrl() !== LANG) {
+        try {
+          var u0 = new URL(window.location.href);
+          u0.searchParams.set("lang", LANG);
+          window.history.replaceState(null, "", u0.toString());
+        } catch (e) { /* o idioma continua valendo nesta página */ }
+      }
+
+      /* ------------------------------------------------------------
+         SOM DE FUNDO — o áudio ORIGINAL do vídeo do Capi.
+         O vídeo continua o mesmo, em loop; só o som dele passa a
+         ser ouvido como fundo da página. Na primeira visita, a
+         página tenta tocar já com som; se o navegador bloquear o
+         autoplay com áudio, o vídeo segue sem som e o controle no
+         canto superior direito pulsa discretamente — um toque (no
+         controle ou em qualquer lugar da página) libera o áudio,
+         que então continua tocando enquanto o visitante estiver
+         no site.
+         ------------------------------------------------------------ */
+      (function soundDock() {
+        var v = document.getElementById("capiVideo");
+        var dock = document.getElementById("soundDock");
+        var btn = document.getElementById("soundBtn");
+        var vol = document.getElementById("soundVol");
+        if (!v || !dock || !btn) return;
+        var on = false;
+        var userSet = false;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        v.volume = (vol ? vol.value : 80) / 100;
+
+        function render() {
+          dock.classList.toggle("on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          /* Sem texto visível: o nome acessível do botão continua
+             acompanhando o estado e o idioma escolhido. */
+          btn.setAttribute("aria-label", on ? T.soundOff : T.soundOn);
+        }
+        window.__soundRender = render;
+
+        function setOn(next, byUser) {
+          if (byUser) userSet = true;
+          on = next;
+          v.muted = !next;
+          if (next) {
+            v.volume = (vol ? vol.value : 80) / 100;
+            var p = v.play();
+            if (p && p.catch) p.catch(function () { /* o pôster continua visível */ });
+            dock.classList.remove("invite");
+          }
+          render();
+        }
+
+        /* Expansão do controle: recolhido, ele é só o botão com o
+           ícone. Tocar no ícone expande suavemente e revela o
+           volume na vertical; depois de alguns segundos sem
+           interação, o controle volta sozinho ao formato
+           compacto. Mexer no volume renova esse prazo. */
+        var collapseTimer = null;
+        function scheduleCollapse() {
+          if (collapseTimer) clearTimeout(collapseTimer);
+          collapseTimer = setTimeout(function () {
+            dock.classList.remove("expanded");
+          }, 4000);
+        }
+        function expandDock() {
+          dock.classList.add("expanded");
+          scheduleCollapse();
+        }
+
+        btn.addEventListener("click", function () { setOn(!on, true); expandDock(); });
+        if (vol) {
+          vol.addEventListener("input", function () {
+            v.volume = vol.value / 100;
+            if (+vol.value > 0 && !on) setOn(true, true);
+            else if (+vol.value === 0 && on) setOn(false, true);
+            scheduleCollapse();
+          });
+          vol.addEventListener("pointerdown", scheduleCollapse);
+        }
+
+        if (reduced) {
+          /* Movimento reduzido: mantém o comportamento de antes —
+             vídeo pausado, com os controles nativos (que incluem
+             o som) — e o controle flutuante fica oculto. */
+          v.removeAttribute("autoplay");
+          v.pause();
+          v.setAttribute("controls", "");
+          v.removeAttribute("aria-hidden");
+          dock.hidden = true;
+          render();
+          return;
+        }
+
+        /* Tentativa de autoplay COM som */
+        function fallbackMuted() {
+          v.muted = true;
+          on = false;
+          var q = v.play();
+          if (q && q.catch) q.catch(function () { /* autoplay bloqueado: o pôster fica visível */ });
+          dock.classList.add("invite");
+          render();
+        }
+        v.muted = false;
+        v.volume = (vol ? vol.value : 80) / 100;
+        var p0 = v.play();
+        if (p0 && p0.then) {
+          p0.then(function () {
+            setTimeout(function () {
+              if (v.paused || v.muted) fallbackMuted();
+              else { on = true; render(); }
+            }, 350);
+          }).catch(fallbackMuted);
+        } else {
+          fallbackMuted();
+        }
+
+        /* Primeiro toque ou tecla em qualquer lugar da página
+           também libera o som — a menos que o visitante já o
+           tenha desligado de propósito no controle.
+           EXCEÇÃO: toques dentro do próprio controle de som
+           (botão ou controle de volume) NÃO passam por aqui —
+           o pointerdown chegaria antes do clique do botão e
+           ligaria o som, e o clique em seguida desligaria,
+           fazendo um único toque ligar e desligar ao mesmo
+           tempo. Dentro do controle, quem alterna o som é
+           somente o clique do botão (uma vez por toque). */
+        function firstGesture(e) {
+          if (e && e.target && dock.contains(e.target)) return;
+          if (!userSet && !on) setOn(true, false);
+          window.removeEventListener("pointerdown", firstGesture);
+          window.removeEventListener("keydown", firstGesture);
+        }
+        window.addEventListener("pointerdown", firstGesture);
+        window.addEventListener("keydown", firstGesture);
+
+        render();
+      })();
+
+      /* ----- Partículas luminosas do oceano noturno -----
+         Pontos de luz azulados e dourados que sobem devagar,
+         como plâncton luminoso, cintilando suavemente. */
+      (function particles() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var canvas = document.getElementById("particles");
+        var ctx = canvas.getContext("2d");
+        var W, H, motes = [];
+        function resize() {
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+          var n = Math.min(90, Math.floor(W / 14));
+          motes = [];
+          for (var i = 0; i < n; i++) {
+            motes.push({
+              x: Math.random() * W, y: Math.random() * H,
+              r: 0.6 + Math.random() * 1.9,
+              vy: 0.08 + Math.random() * 0.3,
+              ph: Math.random() * Math.PI * 2,
+              o: 0.2 + Math.random() * 0.5,
+              gold: Math.random() < 0.22
+            });
+          }
+        }
+        resize();
+        window.addEventListener("resize", resize);
+        (function tick() {
+          ctx.clearRect(0, 0, W, H);
+          motes.forEach(function (f) {
+            f.y -= f.vy; f.ph += 0.01; f.x += Math.sin(f.ph) * 0.3;
+            if (f.y < -4) { f.y = H + 4; f.x = Math.random() * W; }
+            var tw = 0.65 + 0.35 * Math.sin(f.ph * 2);
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = f.gold
+              ? "rgba(236,211,160," + (f.o * tw).toFixed(3) + ")"
+              : "rgba(190,225,250," + (f.o * tw).toFixed(3) + ")";
+            ctx.fill();
+          });
+          requestAnimationFrame(tick);
+        })();
+      })();
+    </script>
+  </body>
+</html>
