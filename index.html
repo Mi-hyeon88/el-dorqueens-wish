@@ -108,6 +108,48 @@
           background-position: 50% 50%, 50% 50%, 50% 30%;
         }
       }
+
+      /* ---------- Plano de fundo da página do Ano Novo ----------
+         A Golfinha com coroa dourada saltando do oceano sob fogos
+         de artifício dourados e azuis fica SÓ na página do Ano
+         Novo (classe ano-novo-open no body). A imagem já vem
+         redimensionada para cada aparelho — computador
+         1920×1080, tablet 1536×2048 e celular 1080×1920 — e
+         entra em "cover", preservando a proporção, sem esticar
+         nem deformar. Por cima vai o mesmo véu azul-marinho
+         suave da página do Natal, para os textos e cards de
+         vidro continuarem legíveis sem esconder a Golfinha. */
+      body.ano-novo-open::before {
+        background-image:
+          linear-gradient(180deg, rgba(2, 13, 33, 0.5) 0%, rgba(2, 13, 33, 0.36) 34%, rgba(2, 13, 33, 0.4) 64%, rgba(1, 8, 22, 0.6) 100%),
+          url("assets/fundo-ano-novo-desktop-1920x1080.jpg");
+        background-size: cover;
+        background-position: 50% 42%;
+        background-repeat: no-repeat;
+        filter: brightness(0.78) contrast(0.9) saturate(0.88) blur(1px);
+      }
+      /* Tablet em pé: enquadramento próprio, com a imagem
+         vertical de tablet. */
+      @media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) {
+        body.ano-novo-open::before {
+          background-image:
+            linear-gradient(180deg, rgba(2, 13, 33, 0.5) 0%, rgba(2, 13, 33, 0.36) 34%, rgba(2, 13, 33, 0.4) 64%, rgba(1, 8, 22, 0.6) 100%),
+            url("assets/fundo-ano-novo-tablet-1536x2048.jpg");
+          background-position: 50% 40%;
+        }
+      }
+      /* Celular: imagem vertical própria, com a Golfinha e a
+         coroa inteiras no enquadramento, sem repetir a
+         proporção do desktop. */
+      @media (max-width: 640px) {
+        body.ano-novo-open::before {
+          background-image:
+            linear-gradient(180deg, rgba(2, 13, 33, 0.42) 0%, rgba(2, 13, 33, 0.18) 34%, rgba(2, 13, 33, 0.22) 64%, rgba(1, 8, 22, 0.5) 100%),
+            url("assets/fundo-ano-novo-mobile-1080x1920.jpg");
+          background-position: 50% 38%;
+          filter: brightness(0.9) contrast(0.94) saturate(0.95) blur(0.6px);
+        }
+      }
       [hidden] { display: none !important; }
 
       /* Feixes de luz descendo da superfície */
@@ -184,7 +226,7 @@
       }
       .crown-row img {
         display: block;
-        width: clamp(46px, 11vw, 76px);
+        width: clamp(77px, 18.5vw, 128px);
         height: auto;
         filter: drop-shadow(0 0 16px rgba(217, 178, 106, 0.4)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
       }
@@ -1114,6 +1156,608 @@
         #natalPage .gift, #natalPage .overlay, #natalPage .suspended, #natalPage .suspended-ball { transition: none !important; }
       }
     
+
+      /* ---------- Página do Ano Novo embutida (escopo #anoNovoPage) ----------
+         Mesma formatação aprovada da página do Natal — vidro
+         azul, dourado suave, Jost/Cormorant — com o conteúdo
+         próprio do Ano Novo: Céu de Desejos e estrelas. */
+      
+      #anoNovoPage { position: relative; z-index: 1; min-height: 100vh; }
+
+      
+      #anoNovoPage {
+        --bg: #03142e;
+        --bg-2: #06203f;
+        --blue: #14508c;
+        --blue-deep: #0a3560;
+        --blue-soft: #7fc4e8;
+        --gold: #d9b26a;
+        --gold-soft: #ecd3a0;
+        --cream: #f6efe1;
+        --cream-dim: #bccfe4;
+        --line: rgba(217, 178, 106, 0.32);
+        --bottom-padding: 0px;
+      }
+      #anoNovoPage * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      #anoNovoPage {
+        margin: 0;
+        
+        background-color: transparent;
+        color: var(--cream);
+        font-family: "Jost", system-ui, sans-serif;
+        font-weight: 400;
+        min-height: 100vh;
+        overflow-x: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      
+      #anoNovoPage button, #anoNovoPage input, #anoNovoPage textarea { font: inherit; }
+      #anoNovoPage button, #anoNovoPage [role="button"], #anoNovoPage input:not([type="checkbox"], [type="radio"]), #anoNovoPage textarea { min-height: 2.75rem; }
+      #anoNovoPage [hidden] { display: none !important; }
+
+      #anoNovoPage #nyStarsBg {
+        position: fixed; inset: 0; width: 100%; height: 100%;
+        pointer-events: none; z-index: 0;
+      }
+      #anoNovoPage .page { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+      #anoNovoPage .back-link { text-align: center; margin: 4px 0 0; }
+      #anoNovoPage .back-link a {
+        display: inline-block; color: var(--gold-soft); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em;
+        text-transform: uppercase; text-decoration: none;
+        border-bottom: 1px solid var(--line); padding: 10px 4px 7px;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9), 0 0 18px rgba(2, 14, 34, 0.85);
+      }
+      #anoNovoPage .back-link a:hover { color: var(--cream); }
+
+      /* ---------- Seletor de idiomas (한국어 | ENG | PT) ----------
+         Minimalista, editorial: sem fundo, sem contorno e sem
+         cantos arredondados — os idiomas ficam diretamente sobre
+         o fundo oceânico, como um menu de navegação leve. Letras
+         em branco / azul muito claro, bem visíveis, separadas
+         por barras verticais finas e discretas. O idioma
+         selecionado ganha apenas um sublinhado dourado curto e
+         uma iluminação delicada. As áreas de toque continuam
+         confortáveis para o celular. */
+      #anoNovoPage .lang-switch {
+        display: flex; align-items: center; justify-content: center; gap: 2px;
+        width: fit-content; max-width: calc(100vw - 20px);
+        margin: 8px auto 0; padding: 0;
+        font-size: 0.8rem; letter-spacing: 0.14em;
+      }
+      #anoNovoPage .lang-switch button {
+        position: relative;
+        background: none; border: 0; padding: 7px 9px; cursor: pointer; min-height: 2.75rem;
+        font: inherit; font-weight: 400; color: rgba(238, 247, 255, 0.92);
+        text-shadow: 0 0 12px rgba(150, 205, 245, 0.45), 0 1px 8px rgba(0, 0, 0, 0.65);
+        transition: color 0.25s ease, text-shadow 0.25s ease;
+      }
+      #anoNovoPage .lang-switch button:hover { color: #ffffff; }
+      #anoNovoPage .lang-switch button:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 2px; }
+      #anoNovoPage .lang-switch button.active {
+        color: #ffffff; font-weight: 500;
+        text-shadow: 0 0 14px rgba(190, 225, 250, 0.75), 0 1px 8px rgba(0, 0, 0, 0.6);
+      }
+      #anoNovoPage .lang-switch button.active::after {
+        content: ""; position: absolute; left: 50%; bottom: 5px;
+        width: 55%; height: 1px; transform: translateX(-50%);
+        background: linear-gradient(90deg, transparent, rgba(236, 211, 160, 0.95), transparent);
+        box-shadow: 0 0 8px rgba(236, 211, 160, 0.55);
+      }
+      #anoNovoPage .lang-switch .sep { color: rgba(190, 228, 252, 0.4); font-weight: 300; }
+      /* Coreano: fontes coreanas de apoio */
+      html[lang="ko"] #anoNovoPage { font-family: "Jost", "Noto Sans KR", system-ui, sans-serif; }
+      html[lang="ko"] #anoNovoPage .exp-head h2, html[lang="ko"] #anoNovoPage .exp-head .exp-sub, html[lang="ko"] #anoNovoPage .intro, html[lang="ko"] #anoNovoPage .teaser-panel h3, html[lang="ko"] #anoNovoPage .join h2, html[lang="ko"] #anoNovoPage .join-copy p.lead, html[lang="ko"] #anoNovoPage .gift h3, html[lang="ko"] #anoNovoPage .gift .msg, html[lang="ko"] #anoNovoPage footer .quote, html[lang="ko"] #anoNovoPage footer .merry, html[lang="ko"] #anoNovoPage .countdown, html[lang="ko"] #anoNovoPage .tag {
+        font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+      }
+
+      #anoNovoPage .rule {
+        display: flex; align-items: center; justify-content: center; gap: 12px;
+        margin: 6px auto 0; max-width: 260px; color: var(--gold);
+      }
+      #anoNovoPage .rule::before, #anoNovoPage .rule::after {
+        content: ""; height: 1px; flex: 1;
+        background: linear-gradient(90deg, transparent, var(--line), transparent);
+      }
+      #anoNovoPage .rule span { font-size: 0.7rem; letter-spacing: 0.5em; margin-right: -0.5em; }
+      #anoNovoPage .intro {
+        /* Vidro azul bem translúcido: a imagem continua visível
+           atrás da mensagem, sem prejudicar a leitura. */
+        background: linear-gradient(180deg, rgba(3, 18, 42, 0.44), rgba(3, 18, 42, 0.34));
+        border: 1px solid rgba(170, 215, 250, 0.18); border-radius: 16px;
+        -webkit-backdrop-filter: blur(4px) saturate(1.1);
+        backdrop-filter: blur(4px) saturate(1.1);
+        padding: 14px 18px 12px;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1rem, 2.8vw, 1.12rem);
+        line-height: 1.55; color: var(--cream-dim);
+        max-width: 620px; margin: 10px auto 0; text-align: center;
+      }
+      #anoNovoPage .intro strong { color: var(--cream); font-weight: 600; }
+      #anoNovoPage .intro p { margin: 0 0 0.55em; }
+      #anoNovoPage .intro p:last-child { margin-bottom: 0; }
+      #anoNovoPage .hint {
+        margin: 10px auto 0; max-width: 34rem; padding: 0 6px;
+        font-size: 0.88rem; font-weight: 400; letter-spacing: 0.01em; line-height: 1.55;
+        color: var(--gold-soft); text-align: center;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9), 0 0 18px rgba(2, 14, 34, 0.85);
+      }
+
+      /* ---------- Cabeçalho da experiência ---------- */
+      #anoNovoPage .exp { padding-top: 10px; }
+      #anoNovoPage .exp-head { text-align: center; }
+      #anoNovoPage .exp-head h2 {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: clamp(1.25rem, 4vw, 1.6rem); letter-spacing: 0.05em; line-height: 1.2;
+        text-transform: uppercase; margin: 0; color: var(--cream);
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75), 0 1px 6px rgba(0, 0, 0, 0.6);
+      }
+      #anoNovoPage .exp-head .exp-sub {
+        font-family: "Cormorant Garamond", serif; font-style: italic;
+        font-size: clamp(0.95rem, 2.8vw, 1.08rem); color: var(--gold-soft); margin: 3px 0 0; line-height: 1.4;
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95), 0 0 22px rgba(2, 14, 34, 0.9), 0 1px 4px rgba(0, 0, 0, 0.8);
+      }
+
+      
+      #anoNovoPage .teaser {
+        position: relative; width: min(88vw, 320px);
+        margin: 12px auto 0; border-radius: 16px;
+        border: 1px solid rgba(236, 211, 160, 0.38);
+        background: linear-gradient(160deg, rgba(56, 116, 172, 0.2) 0%, rgba(10, 53, 96, 0.26) 55%, rgba(4, 22, 51, 0.36) 100%);
+        -webkit-backdrop-filter: blur(11px) saturate(1.25);
+        backdrop-filter: blur(11px) saturate(1.25);
+        box-shadow:
+          0 18px 38px rgba(0, 0, 0, 0.34),
+          inset 0 1px 0 rgba(220, 240, 255, 0.32),
+          inset 0 -14px 28px rgba(127, 196, 232, 0.07);
+      }
+      #anoNovoPage .teaser-panel {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 14px 18px 13px;
+      }
+      #anoNovoPage .teaser-panel .tp-star { color: var(--gold-soft); font-size: 0.78rem; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+      #anoNovoPage .teaser-panel h3 {
+        font-family: "Cormorant Garamond", serif; font-weight: 600;
+        font-size: clamp(1.08rem, 3.6vw, 1.22rem); line-height: 1.28; margin: 4px 0 0; color: var(--cream);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      }
+      #anoNovoPage .teaser-panel .tp-date {
+        margin: 6px 0 0; color: var(--cream); font-size: 0.86rem; line-height: 1.5; letter-spacing: 0.02em;
+      }
+      #anoNovoPage .teaser-panel .tp-date b { color: var(--gold-soft); font-weight: 600; }
+      #anoNovoPage .countdown {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: clamp(1.15rem, 4vw, 1.32rem); color: var(--gold-soft);
+        margin: 5px 0 0; line-height: 1.3; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      }
+      #anoNovoPage .countdown small {
+        display: block; font-family: "Jost", sans-serif; font-weight: 400;
+        font-size: 0.66rem; letter-spacing: 0.24em; margin-top: 2px; text-transform: uppercase; color: rgba(196, 216, 238, 0.88);
+      }
+
+
+      /* ---------- Céu de Desejos ----------
+         Palco de vidro azul sobre a imagem de fundo: a Golfinha
+         e os fogos continuam visíveis através da transparência.
+         Dentro dele, o canvas desenha estrelinhas, constelações
+         e fogos delicados; as estrelas das participantes só
+         entram após a abertura. */
+      #anoNovoPage .sky-wrap { position: relative; padding: 4px 0 8px; }
+      #anoNovoPage .sky-stage {
+        position: relative;
+        width: min(92vw, 480px);
+        height: min(112vw, 520px);
+        margin: 0 auto;
+        border-radius: 16px; overflow: hidden;
+        border: 1px solid rgba(170, 215, 250, 0.3);
+        background: linear-gradient(180deg, rgba(6, 32, 64, 0.34) 0%, rgba(3, 18, 42, 0.42) 60%, rgba(1, 8, 22, 0.52) 100%);
+        -webkit-backdrop-filter: blur(5px) saturate(1.12);
+        backdrop-filter: blur(5px) saturate(1.12);
+        box-shadow:
+          0 24px 48px rgba(0, 0, 0, 0.38),
+          inset 0 1px 0 rgba(220, 240, 255, 0.28),
+          inset 0 0 90px rgba(1, 4, 10, 0.45);
+      }
+      #anoNovoPage .sky-stage canvas {
+        position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+      }
+      #anoNovoPage .sky-note {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: min(84%, 380px); text-align: center; z-index: 3; margin: 0;
+        font-family: "Cormorant Garamond", serif; font-style: italic;
+        font-size: clamp(1.05rem, 3.4vw, 1.25rem); line-height: 1.55; color: var(--cream);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+      }
+      html[lang="ko"] #anoNovoPage .sky-note { font-family: "Cormorant Garamond", "Noto Serif KR", serif; }
+      #anoNovoPage .sky-star {
+        position: absolute;
+        width: clamp(74px, 21%, 112px);
+        transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+        background: none; border: 0; padding: 0; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: filter 0.4s ease;
+        z-index: 5; text-align: center;
+      }
+      #anoNovoPage .sky-star:hover, #anoNovoPage .sky-star:focus-visible { filter: brightness(1.2); outline: none; }
+      #anoNovoPage .star-spin { display: block; position: relative; animation: starFloat 6.5s ease-in-out infinite; }
+      @keyframes starFloat { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+      #anoNovoPage .star-rays {
+        position: absolute; inset: -34%; width: 168%; height: 168%;
+        color: var(--gold); opacity: 0.85; pointer-events: none;
+        filter: drop-shadow(0 0 10px rgba(217, 178, 106, 0.55));
+        animation: raysPulse 4.2s ease-in-out infinite;
+      }
+      @keyframes raysPulse { 0%, 100% { opacity: 0.55; transform: scale(0.96) rotate(0deg); } 50% { opacity: 0.95; transform: scale(1.04) rotate(6deg); } }
+      #anoNovoPage .star-orb {
+        display: block; position: relative; width: 100%; aspect-ratio: 1;
+        border-radius: 50%; overflow: hidden;
+        border: 2px solid rgba(236, 211, 160, 0.95);
+        background: #0a2440;
+        box-shadow:
+          inset 0 -12px 20px rgba(0, 0, 0, 0.4),
+          inset 0 8px 14px rgba(255, 255, 255, 0.16),
+          0 14px 26px rgba(0, 0, 0, 0.6),
+          0 0 20px rgba(217, 178, 106, 0.45);
+      }
+      #anoNovoPage .star-orb img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); }
+      #anoNovoPage .glass {
+        position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(2, 14, 34, 0.22), transparent 26%),
+          radial-gradient(circle at 50% 42%, transparent 56%, rgba(0, 0, 0, 0.30) 94%, rgba(0, 0, 0, 0.46) 100%),
+          radial-gradient(circle at 31% 24%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.07) 36%, transparent 54%),
+          radial-gradient(circle at 50% 118%, rgba(255, 246, 220, 0.16), transparent 55%);
+        box-shadow:
+          inset 0 -12px 20px rgba(0, 0, 0, 0.35),
+          inset 0 6px 12px rgba(255, 255, 255, 0.13),
+          inset 6px 0 14px rgba(255, 255, 255, 0.05),
+          inset -6px 0 14px rgba(0, 0, 0, 0.18);
+      }
+      #anoNovoPage .glass::before {
+        content: ""; position: absolute; top: 9%; left: 15%;
+        width: 26%; height: 15%; border-radius: 50%;
+        background: rgba(255, 255, 255, 0.75); filter: blur(3px);
+        transform: rotate(-24deg);
+      }
+      #anoNovoPage .glass::after {
+        content: ""; position: absolute; bottom: 7%; left: 50%; transform: translateX(-50%);
+        width: 52%; height: 10%; border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14); filter: blur(4px);
+      }
+      #anoNovoPage .tag {
+        display: inline-block; margin-top: 6px; max-width: 100%;
+        background: rgba(3, 18, 40, 0.82); border: 1px solid var(--line); border-radius: 999px;
+        color: var(--gold-soft); font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600;
+        line-height: 1.2; padding: 1px 9px 2px;
+        font-size: clamp(0.62rem, 2.6vw, 0.8rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      #anoNovoPage .sky-star:focus-visible .star-orb { box-shadow: 0 0 0 2px var(--gold), 0 12px 22px rgba(0, 0, 0, 0.55), 0 0 26px rgba(217, 178, 106, 0.6); }
+
+      /* ---------- Estado 2: item suspenso no centro da tela ---------- */
+      #anoNovoPage .suspended {
+        position: fixed; inset: 0; z-index: 90;
+        background: rgba(2, 10, 26, 0.58);
+        backdrop-filter: blur(2px) brightness(0.72); -webkit-backdrop-filter: blur(2px) brightness(0.72);
+        opacity: 0; transition: opacity 0.45s ease;
+      }
+      #anoNovoPage .suspended.open { opacity: 1; }
+      #anoNovoPage .suspended-ball {
+        position: fixed; left: 0; top: 0; z-index: 2;
+        background: none; border: 0; padding: 0; cursor: pointer; text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 30px rgba(217, 178, 106, 0.35));
+      }
+      #anoNovoPage .suspended-ball .star-spin { animation: none; }
+      #anoNovoPage .suspended-ball .star-orb { animation: none; }
+      #anoNovoPage .suspended-ball .float { display: block; animation: floatyNy 4.6s ease-in-out infinite; }
+      @keyframes floatyNy {
+        0%, 100% { transform: translateY(-5px); }
+        50% { transform: translateY(6px); }
+      }
+      #anoNovoPage .suspended-ball.opening { animation: openingPulse 0.45s ease; }
+      @keyframes openingPulse {
+        0% { filter: drop-shadow(0 26px 34px rgba(0,0,0,0.65)) drop-shadow(0 0 30px rgba(217,178,106,0.35)) brightness(1); }
+        45% { filter: drop-shadow(0 26px 34px rgba(0,0,0,0.65)) drop-shadow(0 0 64px rgba(236,211,160,0.9)) brightness(1.45); }
+        100% { filter: drop-shadow(0 26px 34px rgba(0,0,0,0.65)) drop-shadow(0 0 30px rgba(217,178,106,0.35)) brightness(1); }
+      }
+      #anoNovoPage .suspended-ball:focus-visible { outline: none; }
+      #anoNovoPage .suspended-ball:focus-visible .star-orb { box-shadow: 0 0 0 2px var(--gold), 0 12px 22px rgba(0, 0, 0, 0.55), 0 0 26px rgba(217, 178, 106, 0.55); }
+      #anoNovoPage .suspended-close {
+        position: absolute; top: 14px; right: 14px; z-index: 3;
+        width: 44px; height: 44px; border-radius: 50%;
+        background: rgba(3, 18, 40, 0.72); border: 1px solid var(--line); color: var(--gold-soft);
+        font-size: 1.25rem; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      #anoNovoPage .suspended-close:hover { background: rgba(16, 74, 128, 0.65); }
+      #anoNovoPage .suspended-hint {
+        position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%);
+        margin: 0; white-space: nowrap; pointer-events: none;
+        background: rgba(3, 20, 44, 0.86); border: 1px solid var(--line); color: var(--gold-soft);
+        font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+        padding: 9px 16px; border-radius: 999px; max-width: 92vw;
+      }
+      @media (max-width: 480px) { #anoNovoPage .suspended-hint { white-space: normal; text-align: center; } }
+
+      /* ---------- Gift modal ---------- */
+      #anoNovoPage .overlay {
+        position: fixed; inset: 0; z-index: 100;
+        background: rgba(2, 10, 26, 0.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+        display: flex; align-items: center; justify-content: center; padding: 18px;
+        opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+      }
+      #anoNovoPage .overlay.open { opacity: 1; pointer-events: auto; }
+      #anoNovoPage .gift {
+        position: relative; width: min(94vw, 430px); max-height: calc(100vh - 36px); overflow-y: auto;
+        background: linear-gradient(170deg, rgba(8, 38, 74, 0.92) 0%, rgba(3, 18, 42, 0.95) 78%);
+        -webkit-backdrop-filter: blur(12px) saturate(1.2);
+        backdrop-filter: blur(12px) saturate(1.2);
+        border: 1px solid var(--line); border-radius: 14px;
+        padding: 12px 12px 20px; text-align: center;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 44px rgba(217, 178, 106, 0.12);
+        transform: scale(0.92) translateY(12px); transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
+      }
+      #anoNovoPage .overlay.open .gift { transform: scale(1) translateY(0); }
+      #anoNovoPage .gift::before {
+        content: ""; position: absolute; inset: 6px; border: 1px solid rgba(217, 178, 106, 0.18);
+        border-radius: 9px; pointer-events: none;
+      }
+      #anoNovoPage .gift .photo-frame {
+        position: relative; border: 1px solid rgba(217, 178, 106, 0.45); border-radius: 8px;
+        padding: 7px; background: rgba(246, 239, 225, 0.04);
+      }
+      #anoNovoPage .gift .photo-frame img { display: block; width: 100%; max-height: 46vh; object-fit: cover; border-radius: 4px; }
+      #anoNovoPage .gift .sparkle {
+        position: absolute; width: 5px; height: 5px; border-radius: 50%;
+        background: var(--gold-soft); box-shadow: 0 0 10px 2px rgba(236, 211, 160, 0.65);
+        opacity: 0; pointer-events: none;
+      }
+      #anoNovoPage .overlay.open .sparkle { animation: spark 1.6s ease-out forwards; }
+      @keyframes spark { 0% { opacity: 0; transform: scale(0.4); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5) translateY(-10px); } }
+      #anoNovoPage .gift h3 {
+        font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.6rem;
+        margin: 12px 0 2px; color: var(--gold-soft); letter-spacing: 0.03em;
+      }
+      #anoNovoPage .gift .from { font-size: 0.72rem; letter-spacing: 0.34em; text-transform: uppercase; color: rgba(196, 216, 238, 0.82); margin: 0 0 12px; }
+      #anoNovoPage .gift .msg {
+        font-family: "Cormorant Garamond", serif; font-size: 1.12rem; line-height: 1.5;
+        color: var(--cream); margin: 0 auto; max-width: 340px; white-space: pre-line;
+      }
+      #anoNovoPage .gift .trans {
+        margin: 16px auto 0; max-width: 340px; padding-top: 14px;
+        border-top: 1px solid rgba(217, 178, 106, 0.18);
+        font-size: 0.94rem; line-height: 1.55; color: var(--cream-dim); font-style: italic;
+      }
+      #anoNovoPage .gift .trans b { display: block; font-style: normal; font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(236, 211, 160, 0.7); margin-bottom: 6px; font-weight: 500; }
+      #anoNovoPage .gift .close {
+        position: absolute; top: 8px; right: 8px; z-index: 3;
+        width: 44px; height: 44px; border-radius: 50%;
+        background: rgba(3, 18, 40, 0.72); border: 1px solid var(--line); color: var(--gold-soft);
+        font-size: 1.25rem; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      #anoNovoPage .gift .close:hover { background: rgba(16, 74, 128, 0.65); }
+
+      /* ---------- Participation ---------- */
+      #anoNovoPage .join { padding: 18px 0 2px; text-align: center; }
+      #anoNovoPage .join h2 {
+        font-family: "Cormorant Garamond", serif; font-weight: 600;
+        font-size: clamp(1.18rem, 4vw, 1.45rem); line-height: 1.28;
+        max-width: 620px; margin: 0 auto; letter-spacing: 0.02em; color: var(--cream);
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95), 0 0 26px rgba(2, 14, 34, 0.9), 0 1px 6px rgba(0, 0, 0, 0.8);
+      }
+      #anoNovoPage .join-copy {
+        
+        max-width: 640px; margin: 10px auto 0;
+        background: linear-gradient(180deg, rgba(3, 18, 42, 0.48), rgba(3, 18, 42, 0.38));
+        border: 1px solid rgba(170, 215, 250, 0.18); border-radius: 16px;
+        -webkit-backdrop-filter: blur(4px) saturate(1.1);
+        backdrop-filter: blur(4px) saturate(1.1);
+        padding: 16px 18px 14px;
+      }
+      #anoNovoPage .join-copy p.lead {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.04rem, 3vw, 1.16rem); line-height: 1.45; color: var(--cream);
+        max-width: 37rem; margin: 0 auto; text-align: center;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.7);
+      }
+      /* Três etapas com números discretos — sem cards grandes */
+      #anoNovoPage .join-steps {
+        list-style: none; margin: 16px auto 0; padding: 0;
+        max-width: 560px; display: grid; gap: 13px;
+      }
+      #anoNovoPage .join-steps li {
+        display: flex; gap: 12px; align-items: flex-start; text-align: left;
+      }
+      #anoNovoPage .step-num {
+        flex: none; width: 30px; height: 30px; margin-top: 1px;
+        display: grid; place-items: center; border-radius: 50%;
+        border: 1px solid rgba(236, 211, 160, 0.55);
+        background: rgba(217, 178, 106, 0.12);
+        color: var(--gold-soft); font-size: 0.9rem; font-weight: 600; line-height: 1;
+      }
+      #anoNovoPage .join-steps p { margin: 0; min-width: 0; }
+      #anoNovoPage .join-steps strong {
+        display: block; font-size: 0.96rem; font-weight: 500; line-height: 1.4; color: var(--cream);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+      }
+      #anoNovoPage .join-steps p span {
+        display: block; margin-top: 2px;
+        font-size: 0.9rem; line-height: 1.55; color: rgba(246, 239, 225, 0.9);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+      }
+      /* Aviso compacto único: aprovação + independência das experiências */
+      #anoNovoPage .join-note {
+        max-width: 34rem; margin: 14px auto 0; padding-top: 11px;
+        border-top: 1px solid rgba(170, 215, 250, 0.2);
+        font-size: 0.82rem; line-height: 1.55; color: rgba(196, 216, 238, 0.95);
+        text-align: center; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+      }
+      @media (min-width: 720px) {
+        #anoNovoPage .join-steps { grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 600px; }
+        #anoNovoPage .join-steps li { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+        #anoNovoPage .step-num { margin-top: 0; }
+      }
+      #anoNovoPage form.gift-form {
+        max-width: 520px; margin: 14px auto 0; text-align: left;
+        background: rgba(6, 32, 64, 0.24); border: 1px solid rgba(170, 215, 250, 0.26);
+        -webkit-backdrop-filter: blur(9px) saturate(1.15);
+        backdrop-filter: blur(9px) saturate(1.15);
+        border-radius: 13px; padding: 16px 16px 14px;
+      }
+      #anoNovoPage .field { margin-bottom: 12px; }
+      #anoNovoPage .field label {
+        display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--gold-soft); margin-bottom: 6px; font-weight: 500; line-height: 1.45;
+      }
+      #anoNovoPage .field input[type="text"], #anoNovoPage .field textarea {
+        width: 100%; background: rgba(3, 18, 42, 0.52); border: 1px solid rgba(170, 215, 250, 0.3);
+        border-radius: 8px; color: var(--cream); padding: 10px 12px;
+        font-size: 1rem; font-weight: 400; line-height: 1.45;
+      }
+      #anoNovoPage .field textarea { min-height: 84px; resize: vertical; line-height: 1.55; }
+      #anoNovoPage .field input[type="text"]:focus, #anoNovoPage .field textarea:focus {
+        outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 178, 106, 0.16);
+      }
+      #anoNovoPage .photo-pick {
+        display: flex; align-items: center; gap: 10px;
+        border: 1px dashed rgba(190, 228, 252, 0.38); border-radius: 8px; padding: 10px 12px;
+        cursor: pointer; min-height: 3.25rem;
+      }
+      #anoNovoPage .photo-pick:hover { border-color: var(--gold-soft); }
+      #anoNovoPage .photo-pick:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 178, 106, 0.2); }
+      #anoNovoPage .photo-pick .pick-btn {
+        flex: none; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); border: 1px solid rgba(236, 211, 160, 0.45); color: var(--cream); border-radius: 999px;
+        padding: 7px 14px; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+      }
+      #anoNovoPage .photo-pick .pick-name {
+        color: var(--cream-dim); font-size: 0.88rem; font-weight: 400; line-height: 1.45;
+        letter-spacing: 0.02em; text-transform: none;
+        flex: 1 1 auto; min-width: 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      #anoNovoPage .field input[type="text"]::placeholder,
+      #anoNovoPage .field textarea::placeholder { color: rgba(188, 207, 228, 0.78); }
+      #anoNovoPage .photo-pick img { width: 38px; height: 38px; object-fit: cover; border-radius: 6px; display: none; flex: none; }
+      #anoNovoPage .photo-pick input {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+        border: 0; white-space: nowrap; pointer-events: none;
+      }
+      #anoNovoPage .send {
+        width: 100%; min-height: 3rem; border: 1px solid rgba(236, 211, 160, 0.5); cursor: pointer; border-radius: 999px; padding: 12px 18px;
+        background: linear-gradient(135deg, #1a639f, var(--blue-deep) 72%);
+        color: var(--cream); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.85rem; line-height: 1.4;
+        box-shadow: 0 12px 26px rgba(4, 32, 66, 0.5);
+        transition: filter 0.25s ease, transform 0.25s ease;
+      }
+      #anoNovoPage .send:hover { filter: brightness(1.14); }
+      #anoNovoPage .send:active { transform: scale(0.99); }
+      #anoNovoPage .send:disabled {
+        background: linear-gradient(135deg, #33465e, #22344c); color: rgba(220, 235, 250, 0.55);
+        box-shadow: none; cursor: not-allowed; filter: none; transform: none;
+      }
+      #anoNovoPage .form-notice {
+        display: none; margin-top: 12px; border: 1px solid var(--line); border-radius: 10px;
+        background: rgba(38, 110, 170, 0.16); padding: 12px 14px; color: var(--cream);
+        font-size: 0.9rem; line-height: 1.55; text-align: center;
+      }
+      #anoNovoPage .form-notice.show { display: block; }
+      #anoNovoPage .form-notice b { color: var(--gold-soft); font-weight: 600; }
+      /* Confirmação de envio: bem visível e legível, para a
+         pessoa saber na hora que deu certo. */
+      #anoNovoPage .form-notice.success {
+        border-color: rgba(236, 211, 160, 0.7);
+        background: rgba(10, 53, 96, 0.78);
+        padding: 14px; font-size: 0.98rem; line-height: 1.55;
+        box-shadow: 0 10px 26px rgba(2, 10, 26, 0.45);
+      }
+
+      
+      #anoNovoPage .sky-prep {
+        max-width: 560px; margin: 20px auto 0; text-align: center;
+        background: linear-gradient(180deg, rgba(6, 32, 64, 0.42), rgba(3, 18, 42, 0.36));
+        border: 1px solid rgba(236, 211, 160, 0.3); border-radius: 16px;
+        -webkit-backdrop-filter: blur(6px) saturate(1.12);
+        backdrop-filter: blur(6px) saturate(1.12);
+        padding: 16px 18px 14px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(220, 240, 255, 0.22);
+      }
+      #anoNovoPage .sky-prep h3 {
+        font-family: "Cormorant Garamond", serif; font-weight: 600;
+        font-size: clamp(1.12rem, 3.6vw, 1.28rem); line-height: 1.3; margin: 0;
+        color: var(--gold-soft); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+      }
+      #anoNovoPage .sky-prep p {
+        margin: 7px auto 0; max-width: 30rem;
+        font-size: 0.9rem; line-height: 1.55; color: rgba(246, 239, 225, 0.95);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+      }
+      #anoNovoPage .sky-prep .prep-date {
+        margin-top: 8px; font-size: 0.84rem; font-weight: 500; line-height: 1.5; letter-spacing: 0.02em;
+        color: #cfe8fb;
+      }
+
+      /* ---------- Footer ---------- */
+      #anoNovoPage footer { text-align: center; padding: 18px 0 24px; }
+      #anoNovoPage footer .quote {
+        font-family: "Cormorant Garamond", serif; font-style: italic;
+        font-size: clamp(1.12rem, 3.4vw, 1.35rem); line-height: 1.6; color: var(--cream-dim);
+        max-width: 560px; margin: 0 auto;
+      }
+      #anoNovoPage footer .merry {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: clamp(1.28rem, 4.2vw, 1.52rem); line-height: 1.3; margin: 0 0 3px; color: #fff6df;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 24px rgba(2, 14, 34, 0.9), 0 1px 4px rgba(0, 0, 0, 0.8);
+      }
+      #anoNovoPage footer .sign {
+        font-size: 0.88rem; font-weight: 500; letter-spacing: 0.14em; line-height: 1.5; color: var(--gold-soft); margin: 3px 0 0;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 0 20px rgba(2, 14, 34, 0.92), 0 1px 4px rgba(0, 0, 0, 0.85);
+      }
+
+      @media (max-width: 640px) {
+        #anoNovoPage .page { padding: 0 12px; }
+        #anoNovoPage .exp { padding-top: 8px; }
+        #anoNovoPage .intro { padding: 12px 14px 11px; }
+        #anoNovoPage .join-copy { padding: 14px 14px 12px; }
+        #anoNovoPage .join h2 { font-size: 1.12rem; }
+        #anoNovoPage form.gift-form { padding: 14px 14px 12px; }
+        #anoNovoPage .sky-star { width: clamp(60px, 19%, 92px); }
+        #anoNovoPage .gift { padding: 12px 12px 20px; }
+        #anoNovoPage .gift h3 { font-size: 1.5rem; }
+        #anoNovoPage .gift .msg { font-size: 1.08rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        #anoNovoPage .star-spin, #anoNovoPage .star-rays, #anoNovoPage .suspended-ball .float, #anoNovoPage .suspended-ball.opening, #anoNovoPage .overlay.open .sparkle { animation: none !important; }
+        #anoNovoPage .gift, #anoNovoPage .overlay, #anoNovoPage .suspended, #anoNovoPage .suspended-ball { transition: none !important; }
+      }
+
+      /* ---------- Botão de volume também no Natal e no Ano Novo ----------
+         É o MESMO controle da tela inicial (mesma música, mesmo
+         canto superior direito, mesmo tamanho discreto): o script
+         no fim da página o muda para dentro da página aberta.
+         Aqui só se desfaz a altura mínima de 2,75rem que as
+         páginas do Natal e do Ano Novo aplicam a botões e campos,
+         para o controle manter exatamente o formato da tela
+         inicial, sem crescer nem deformar. */
+      #natalPage .sound-dock .sound-btn, #anoNovoPage .sound-dock .sound-btn,
+      #natalPage .sound-dock input.sound-vol, #anoNovoPage .sound-dock input.sound-vol {
+        min-height: 0;
+      }
+      /* Celular: como na tela inicial, o seletor de idiomas do
+         Natal e do Ano Novo ganha largura máxima menor, para
+         nunca passar por baixo do botão de som no canto. */
+      @media (max-width: 640px) {
+        #natalPage .lang-switch, #anoNovoPage .lang-switch { max-width: calc(100% - 92px); }
+      }
+
+    
     </style>
   </head>
   <body>
@@ -1140,8 +1784,8 @@
         <!-- Duas entradas visuais: o cartão de Natal abre a página
              do Natal aqui mesmo, nesta página (para abrir como
              página na prévia, e não como arquivo); o de Ano Novo
-             abre a página da experiência em uma nova aba, com o
-             idioma escolhido acompanhando o link (?lang=). -->
+             faz o mesmo, abrindo a página do Ano Novo embutida
+             logo abaixo, no mesmo idioma escolhido. -->
         <nav class="doors" id="inicio" data-i18n-aria="navLabel" aria-label="체험 선택">
           <a class="door xmas" href="#our-christmas">
             <span class="door-media">
@@ -1155,7 +1799,7 @@
               <span class="door-go" data-i18n="explore">둘러보기</span>
             </span>
           </a>
-          <a class="door newyear" href="assets/participar-ano-novo.html?lang=ko" target="_blank" rel="noopener">
+          <a class="door newyear" href="#our-new-year">
             <span class="door-media">
               <img src="assets/card-ano-novo.jpg" data-i18n-alt="nyAlt" alt="황금빛과 파란빛 불꽃이 터지는 별이 빛나는 새해 밤하늘 아래, 황금 왕관을 쓰고 물 밖으로 뛰어오르는 돌고래와 물 위에 비치는 황금빛 반사" />
             </span>
@@ -1202,7 +1846,11 @@
       <!-- Controle do som de fundo (a música de Natal), parado no
            canto superior direito da área da página — dentro da
            coluna .page, em posição absoluta, sem acompanhar a
-           rolagem e sem flutuar sobre o conteúdo: no estado
+           rolagem e sem flutuar sobre o conteúdo. O MESMO
+           controle aparece também nas páginas do Natal e do Ano
+           Novo, na mesma posição: o script no fim da página o
+           muda para dentro da página aberta, controlando sempre
+           a mesma música. No estado
            normal, só um botão pequeno com o ícone de
            alto-falante, sem texto visível; ao tocar, ele se
            expande e mostra o volume na vertical -->
@@ -1343,6 +1991,124 @@
 
       <footer>
         <p class="merry" data-i18n="footerMerry">메리 크리스마스</p>
+        <p class="sign">Central LittleGirlsofCapi</p>
+      </footer>
+    </div>
+    </section>
+
+    <!-- ================= PÁGINA DO CARD DE ANO NOVO (OUR NEW YEAR) =================
+         A página do Ano Novo mora aqui dentro, na mesma página da
+         prévia, com a mesma formatação aprovada da página do Natal:
+         ao tocar em CONHECER no card, ela abre na hora, como página.
+         O fundo é a Golfinha com coroa e fogos, redimensionada para
+         cada aparelho, atrás de todas as seções, sem deformar. -->
+    <section id="anoNovoPage" hidden>
+
+    <canvas id="nyStarsBg" aria-hidden="true"></canvas>
+
+    <div class="page">
+      <nav class="lang-switch" data-i18n-aria="langLabel" aria-label="언어 선택">
+        <button type="button" data-lang="ko" class="active" aria-pressed="true">한국어</button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </nav>
+      <p class="back-link"><a href="#inicio" id="backHomeNy" data-i18n="backHome">← 홈으로</a></p>
+
+      <!-- ================= OUR NEW YEAR ================= -->
+      <section class="exp" data-i18n-aria="expAria" aria-label="Our New Year — 엘도르핀들의 소원의 하늘">
+        <div class="exp-head">
+          <h2>✨ Our New Year</h2>
+          <p class="exp-sub" data-i18n="expSub">엘도르핀들의 소원의 하늘</p>
+        </div>
+
+        <!-- Mensagem de Ano Novo direcionada ao Capi: fica oculta
+             até a abertura do céu, em 30 de dezembro à meia-noite
+             no horário da Coreia — o script a revela junto com as
+             estrelas. O conteúdo permanece aqui, sem ser excluído. -->
+        <div class="intro" id="nyCapiIntro" hidden>
+          <p data-i18n="intro1">카피, 새해를 맞이하며 당신을 위해 하늘 전체를 준비했어요. 별 하나하나에는 엘도르핀 한 사람의 작품과 당신의 새로운 한 해를 위한 소원이 담겨 있어요.</p>
+          <p data-i18n="intro2">별 하나하나를 터치할 때마다, 오늘도 앞으로의 모든 날에도 당신 곁을 걷는 이들의 희망과 사랑, 응원을 느낄 수 있기를 바라요.</p>
+          <p><strong data-i18n="intro3">새해 복 많이 받으세요, 카피! 사랑을 담아, 당신의 엘도르핀들이. 🐬👑</strong></p>
+        </div>
+
+        <!-- Prévia elegante: visível apenas antes da abertura (30/12, horário da Coreia).
+             Nenhuma mensagem é exibida antes da abertura. -->
+        <div class="teaser" id="nyTeaser">
+          <div class="teaser-panel">
+            <span class="tp-star" aria-hidden="true">✦</span>
+            <h3 data-i18n="teaserH">오픈까지 얼마 남지 않았어요</h3>
+            <p class="tp-date" data-i18n-html="teaserDate">오픈: <b>12월 30일 자정</b> · <b>한국 시간</b></p>
+            <p class="countdown"><span id="cdNy">…</span><small data-i18n="cdLabel">오픈까지</small></p>
+          </div>
+        </div>
+
+        <!-- Céu de Desejos interativo: montado pelo script somente após a abertura -->
+        <div id="nyOpen" hidden>
+          <p class="hint" data-i18n="hint">별을 터치하면 가까이 다가와요. 한 번 더 터치하면 그 안에 담긴 소원이 드러납니다. ✨</p>
+          <div class="sky-wrap">
+            <div class="sky-stage" id="skyStage">
+              <canvas id="skyCanvas" aria-hidden="true"></canvas>
+              <div id="skyStars"></div>
+              <p class="sky-note" id="skyNote" hidden data-i18n-html="skyNote">엘도르핀들의 첫 별들이 이곳에서 반짝일 거예요.<br />아래 폼으로 당신의 소원을 보내주세요. ✨</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="join" id="nyJoin" data-i18n-aria="joinAria" aria-label="새해 소원 보내기">
+          <h2 data-i18n="joinH">우리 소원의 하늘의 일부가 되어 주세요! 🐬👑</h2>
+          <div class="join-copy">
+            <p class="lead" data-i18n="joinLead">카피를 위한 새해 공동 하늘에 엘도르핀들의 소원을 모으고 있어요. 그 하늘에 당신만의 별도 빛날 수 있어요. ✨</p>
+            <ol class="join-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <p><strong data-i18n="step1H">어떻게 나타날지 선택해 주세요</strong><span data-i18n="step1P">이름이나 닉네임을 알려 주세요.</span></p>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <p><strong data-i18n="step2H">나만의 돌고래를 보내 주세요</strong><span data-i18n="step2P">사진이나 새해 아트를 첨부해 주세요. 이미지는 선택 사항이에요. 메시지만으로 참여하고 싶으시다면, 저희가 당신을 위한 별을 준비해 드릴게요.</span></p>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <p><strong data-i18n="step3H">메시지를 남겨 주세요</strong><span data-i18n="step3P">카피에게 전하고 싶은 말을 적어 주세요. 이미지를 보내신다면 메시지는 선택 사항이에요.</span></p>
+              </li>
+            </ol>
+            <p class="join-note" data-i18n="joinNote">모든 참여는 하늘에 공개되기 전에 검토를 거칩니다. 이 체험에 참여한다고 다른 체험에도 참여해야 하는 것은 아니에요. 그 반대도 마찬가지예요.</p>
+          </div>
+
+          <form class="gift-form" id="nyForm" novalidate>
+            <div class="field">
+              <label for="nyName" data-i18n="fNameLabel">이름 또는 닉네임</label>
+              <input type="text" id="nyName" name="name" autocomplete="name" required data-i18n-ph="fNamePh" placeholder="하늘에서 불리고 싶은 이름" />
+            </div>
+            <div class="field">
+              <label id="nyPhotoLabel" data-i18n="photoLabel">사진 또는 새해 아트</label>
+              <label class="photo-pick" for="nyPhoto">
+                <img class="pick-preview" alt="" />
+                <span class="pick-btn" data-i18n="pickBtn">이미지 선택</span>
+                <span class="pick-name" data-i18n="pickNone">선택된 이미지 없음</span>
+                <input type="file" id="nyPhoto" name="photo" accept="image/*" aria-labelledby="nyPhotoLabel" />
+              </label>
+            </div>
+            <div class="field">
+              <label for="nyMsg" data-i18n="fMsgLabel">새해 메시지</label>
+              <textarea id="nyMsg" name="message" data-i18n-ph="fMsgPh" placeholder="보여주고 싶은 그대로 메시지를 적어주세요"></textarea>
+            </div>
+            <button type="submit" class="send" data-i18n="sendBtn">내 소원 보내기</button>
+            <div class="form-notice" role="status"></div>
+          </form>
+        </section>
+      </section>
+
+      <section class="sky-prep" id="skyPrep">
+        <h3 data-i18n="prepH">우리의 하늘이 준비되고 있어요</h3>
+        <p data-i18n="prepP">엘도르핀들의 작품과 소원을 담은 별들은 소중히 보관 중이에요. 하늘이 열리는 순간에만 공개됩니다.</p>
+        <p class="prep-date" data-i18n="prepDate">오픈: 12월 30일 자정 · 한국 시간.</p>
+      </section>
+
+      <footer>
+        <p class="merry" data-i18n="footerHappy">새해 복 많이 받으세요</p>
         <p class="sign">Central LittleGirlsofCapi</p>
       </footer>
     </div>
@@ -2902,6 +3668,1000 @@
           if (reopen) window.sessionStorage.removeItem("eldorphin-open-natal");
         } catch (e) {}
         if (reopen || window.location.hash === "#our-christmas") openNatal(false);
+      })();
+    </script>
+
+    <script>
+      /* Página do Ano Novo embutida: mesmo funcionamento da página
+         do Natal, com o conteúdo próprio do Ano Novo. */
+      (function () {
+        var nyRoot = document.getElementById("anoNovoPage");
+        if (!nyRoot) return;
+
+      /* ============================================================
+         TRÊS IDIOMAS — 한국어 (padrão) · English · Português
+         A página abre no idioma da escolha já feita nesta visita:
+         o do endereço (?lang=) ou o guardado na sessão; o coreano
+         só aparece no primeiríssimo acesso ao site. O seletor
+         troca o idioma na hora, sem recarregar a página. As
+         mensagens das participantes são conteúdo delas e nunca
+         são traduzidas.
+         ============================================================ */
+      var I18N = {
+        ko: {
+          langLabel: "언어 선택",
+          backHome: "← 홈으로",
+          expAria: "Our New Year — 엘도르핀들의 소원의 하늘",
+          expSub: "엘도르핀들의 소원의 하늘",
+          intro1: "카피, 새해를 맞이하며 당신을 위해 하늘 전체를 준비했어요. 별 하나하나에는 엘도르핀 한 사람의 작품과 당신의 새로운 한 해를 위한 소원이 담겨 있어요.",
+          intro2: "별 하나하나를 터치할 때마다, 오늘도 앞으로의 모든 날에도 당신 곁을 걷는 이들의 희망과 사랑, 응원을 느낄 수 있기를 바라요.",
+          intro3: "새해 복 많이 받으세요, 카피! 사랑을 담아, 당신의 엘도르핀들이. 🐬👑",
+          teaserH: "오픈까지 얼마 남지 않았어요",
+          teaserDate: "오픈: <b>12월 30일 자정</b> · <b>한국 시간</b>",
+          prepH: "우리의 하늘이 준비되고 있어요",
+          prepP: "엘도르핀들의 작품과 소원을 담은 별들은 소중히 보관 중이에요. 하늘이 열리는 순간에만 공개됩니다.",
+          prepDate: "오픈: 12월 30일 자정 · 한국 시간.",
+          cdLabel: "오픈까지",
+          skyNote: "엘도르핀들의 첫 별들이 이곳에서 반짝일 거예요.<br />아래 폼으로 당신의 소원을 보내주세요. ✨",
+          hint: "별을 터치하면 가까이 다가와요. 한 번 더 터치하면 그 안에 담긴 소원이 드러납니다. ✨",
+          joinAria: "새해 소원 보내기",
+          joinH: "우리 소원의 하늘의 일부가 되어 주세요! 🐬👑",
+          joinLead: "카피를 위한 새해 공동 하늘에 엘도르핀들의 소원을 모으고 있어요. 그 하늘에 당신만의 별도 빛날 수 있어요. ✨",
+          step1H: "어떻게 나타날지 선택해 주세요",
+          step1P: "이름이나 닉네임을 알려 주세요.",
+          step2H: "나만의 돌고래를 보내 주세요",
+          step2P: "사진이나 새해 아트를 첨부해 주세요. 이미지는 선택 사항이에요. 메시지만으로 참여하고 싶으시다면, 저희가 당신을 위한 별을 준비해 드릴게요.",
+          step3H: "메시지를 남겨 주세요",
+          step3P: "카피에게 전하고 싶은 말을 적어 주세요. 이미지를 보내신다면 메시지는 선택 사항이에요.",
+          joinNote: "모든 참여는 하늘에 공개되기 전에 검토를 거칩니다. 이 체험에 참여한다고 다른 체험에도 참여해야 하는 것은 아니에요. 그 반대도 마찬가지예요.",
+          fNameLabel: "이름 또는 닉네임",
+          fNamePh: "하늘에서 불리고 싶은 이름",
+          photoLabel: "사진 또는 새해 아트",
+          pickBtn: "이미지 선택",
+          pickNone: "선택된 이미지 없음",
+          fMsgLabel: "새해 메시지",
+          fMsgPh: "보여주고 싶은 그대로 메시지를 적어주세요",
+          sendBtn: "내 소원 보내기",
+          formSending: "<b>소원을 보내고 있어요…</b> 잠시만 기다려 주세요.",
+          formSuccess: "<b>성공적으로 전송되었습니다! 🤍</b><br />참여해 주셔서 감사합니다. 보내 주신 소원은 검토를 거친 뒤에 하늘에서 빛납니다.",
+          formError: "<b>지금은 보내지 못했어요.</b><br />입력하신 내용은 그대로 남아 있어요. 연결을 확인하고 다시 보내 주세요.",
+          formNameMissing: "<b>이름만 입력하면 돼요:</b> 보내려면 이름이나 닉네임을 알려 주세요.",
+          formNeedOne: "<b>조금만 더 채워 주세요:</b> 이미지나 메시지 중 적어도 하나는 보내 주세요. 둘 다 보내셔도 좋아요.",
+          formFileType: "<b>이미지 파일만 선택할 수 있어요:</b> 사진이나 새해 아트를 선택해 주세요.",
+          footerHappy: "새해 복 많이 받으세요",
+          cdNow: "지금이에요! ✨",
+          cdDayUnit: function (d) { return "일 · "; },
+          kindFrom: "새해 소원",
+          kindTitle: "소원",
+          featured: "{name}의 {kind}",
+          openItem: "{name}의 {from} 열기",
+          starAlt: "빛나는 별 속 {name}의 새해 아트",
+          starAria: "{name}의 별 — 터치하면 별이 가까이 다가오고, 한 번 더 터치하면 소원이 드러납니다",
+          starHint: "별을 터치하면 소원이 드러납니다",
+          starReturn: "{name}의 별을 하늘로 돌려보내기",
+          giftClose: "메시지를 닫고 떠 있는 별로 돌아가기",
+          imgOf: "{name}의 이미지",
+          transLabel: "번역"
+        },
+        en: {
+          langLabel: "Language",
+          backHome: "← Home",
+          expAria: "Our New Year — the Eldorphins' sky of wishes",
+          expSub: "The Eldorphins' sky of wishes",
+          intro1: "To welcome the new year, we prepared a whole sky for you, Capi. Each star holds an Eldorphin's art and a wish for the year ahead.",
+          intro2: "As you touch each star, may you feel the hope, the love and the support of everyone who walks beside you — today and in all the days to come.",
+          intro3: "Happy New Year, Capi! With love, your Eldorphins. 🐬👑",
+          teaserH: "The opening is almost here",
+          teaserDate: "Opens on <b>December 30</b> at midnight, <b>Korea time</b>",
+          prepH: "Our sky is being prepared",
+          prepP: "The stars with the Eldorphins' art and wishes are being kept with care — they will only be revealed when the sky opens.",
+          prepDate: "Opens on December 30, at midnight Korea time.",
+          cdLabel: "until it opens",
+          skyNote: "The first Eldorphin stars will shine here.<br />Send your wish using the form below. ✨",
+          hint: "Touch a star to bring it closer. Touch it again to reveal the wish it holds. ✨",
+          joinAria: "Send your New Year wish",
+          joinH: "Be part of our sky of wishes! 🐬👑",
+          joinLead: "We are gathering the Eldorphins' wishes for a collective New Year sky for Capi — and it can hold a star of yours, too. ✨",
+          step1H: "Choose how you would like to appear",
+          step1P: "Tell us your name or nickname.",
+          step2H: "Send your little dolphin",
+          step2P: "Attach a photo or a piece of New Year art. The image is optional: if you would rather take part with a message only, we will prepare a star for you.",
+          step3H: "Leave your message",
+          step3P: "Write what you would like to share with Capi. If you send an image, the message is optional.",
+          joinNote: "Every contribution will be reviewed before it is published in the sky. Taking part in this experience doesn't mean you have to take part in the other one — and vice versa.",
+          fNameLabel: "Name or nickname",
+          fNamePh: "How you want to appear in the sky",
+          photoLabel: "Your photo or New Year art",
+          pickBtn: "Choose image",
+          pickNone: "No image chosen",
+          fMsgLabel: "Your New Year message",
+          fMsgPh: "Write your message exactly as you want it to appear",
+          sendBtn: "Send my wish",
+          formSending: "<b>Sending your wish…</b> Just a moment.",
+          formSuccess: "<b>Sent successfully! 🤍</b><br />Thank you for taking part. Your wish will be reviewed before it shines in the sky.",
+          formError: "<b>We couldn't send it just now.</b><br />Everything you filled in is still here. Please check your connection and tap send again.",
+          formNameMissing: "<b>Just your name is missing:</b> please add your name or nickname to send.",
+          formNeedOne: "<b>Almost there:</b> please send an image, a message, or both — at least one is needed.",
+          formFileType: "<b>Image files only:</b> please choose a photo or a piece of New Year art.",
+          footerHappy: "Happy New Year",
+          cdNow: "It's time! ✨",
+          cdDayUnit: function (d) { return d === 1 ? " day · " : " days · "; },
+          kindFrom: "A New Year wish",
+          kindTitle: "Wish",
+          featured: "{kind} by {name}",
+          openItem: "Open: {from} by {name}",
+          starAlt: "New Year art of {name} inside a glowing star",
+          starAria: "Star of {name} — touch to bring the star closer, touch it again to reveal the wish",
+          starHint: "Touch the star to reveal the wish",
+          starReturn: "Return {name}'s star to the sky",
+          giftClose: "Close the message and go back to the suspended star",
+          imgOf: "Image of {name}",
+          transLabel: "Translation"
+        },
+        pt: {
+          langLabel: "Idioma",
+          backHome: "← Página inicial",
+          expAria: "Our New Year — o céu de desejos das Eldorphins",
+          expSub: "O céu de desejos das Eldorphins",
+          intro1: "Para receber o novo ano, preparamos um céu inteiro para você, Capi. Cada estrela guarda a arte e o desejo de uma Eldorphin para o ano que começa.",
+          intro2: "Que, ao tocar em cada estrela, você sinta a esperança, o carinho e a torcida de quem caminha ao seu lado — hoje e em todos os dias que virão.",
+          intro3: "Feliz Ano Novo, Capi! Com carinho, suas Eldorphins. 🐬👑",
+          teaserH: "A abertura está chegando",
+          teaserDate: "Abertura em <b>30 de dezembro</b>, à meia-noite no <b>horário da Coreia</b>",
+          prepH: "Nosso céu está sendo preparado",
+          prepP: "As estrelas com as artes e os desejos das Eldorphins estão guardadas com carinho — e só serão reveladas na abertura.",
+          prepDate: "Abertura em 30 de dezembro, à meia-noite no horário da Coreia.",
+          cdLabel: "para a abertura",
+          skyNote: "As primeiras estrelas das Eldorphins vão brilhar aqui.<br />Envie o seu desejo no formulário abaixo. ✨",
+          hint: "Toque em uma estrela para trazê-la para perto. Toque novamente para revelar o desejo que ela guarda. ✨",
+          joinAria: "Envie o seu desejo de Ano Novo",
+          joinH: "Faça parte do nosso céu de desejos! 🐬👑",
+          joinLead: "Estamos reunindo os desejos das Eldorphins para um céu coletivo de Ano Novo para o Capi — e ele também pode ter uma estrela sua. ✨",
+          step1H: "Escolha como quer aparecer",
+          step1P: "Informe seu nome ou apelido.",
+          step2H: "Envie sua Golfinha",
+          step2P: "Anexe uma fotografia ou arte de Ano Novo. A imagem é opcional: quem preferir participar apenas com uma mensagem terá uma estrela preparada pela organização.",
+          step3H: "Deixe sua mensagem",
+          step3P: "Escreva o que deseja compartilhar com o Capi. Se enviar uma imagem, a mensagem é opcional.",
+          joinNote: "Cada contribuição será revisada antes de ser publicada no céu. Participar desta experiência não obriga a participar da outra — e vice-versa.",
+          fNameLabel: "Nome ou apelido",
+          fNamePh: "Como você quer aparecer no céu",
+          photoLabel: "Sua fotografia ou arte de Ano Novo",
+          pickBtn: "Escolher imagem",
+          pickNone: "Nenhuma imagem escolhida",
+          fMsgLabel: "Sua mensagem de Ano Novo",
+          fMsgPh: "Escreva sua mensagem exatamente como quer que ela apareça",
+          sendBtn: "Enviar meu desejo",
+          formSending: "<b>Enviando seu desejo…</b> Só um instante.",
+          formSuccess: "<b>Envio realizado com sucesso! 🤍</b><br />Obrigada pela sua participação. Seu desejo será revisado antes de brilhar no céu.",
+          formError: "<b>Não foi possível enviar agora.</b><br />O que você preencheu continua aqui. Confira sua conexão e toque em enviar de novo.",
+          formNameMissing: "<b>Falta só o seu nome:</b> informe seu nome ou apelido para enviar.",
+          formNeedOne: "<b>Falta só um pouquinho:</b> envie uma imagem, uma mensagem ou os dois — pelo menos um deles é necessário.",
+          formFileType: "<b>Escolha um arquivo de imagem:</b> uma fotografia ou uma arte de Ano Novo.",
+          footerHappy: "Feliz Ano Novo",
+          cdNow: "É agora! ✨",
+          cdDayUnit: function (d) { return d === 1 ? " dia · " : " dias · "; },
+          kindFrom: "Um desejo de Ano Novo",
+          kindTitle: "Desejo",
+          featured: "{kind} de {name}",
+          openItem: "Abrir: {from} de {name}",
+          starAlt: "Arte de Ano Novo de {name} dentro de uma estrela luminosa",
+          starAria: "Estrela de {name} — toque para aproximar a estrela, toque de novo nela para revelar o desejo",
+          starHint: "Toque na estrela para revelar o desejo",
+          starReturn: "Devolver a estrela de {name} ao céu",
+          giftClose: "Fechar a mensagem e voltar para a estrela suspensa",
+          imgOf: "Imagem de {name}",
+          transLabel: "Tradução"
+        }
+      };
+      /* ------------------------------------------------------------
+         REGRA DO IDIOMA — vale para o site inteiro:
+         o coreano, idioma padrão, aparece SOMENTE no primeiríssimo
+         acesso, quando ainda não existe nenhuma escolha. Assim que
+         o visitante escolhe um idioma — nesta página ou em qualquer
+         outra —, a escolha passa a valer para TODAS as páginas
+         durante a visita: ela fica guardada na sessão do navegador
+         e também acompanha os links (?lang=).
+         Ordem de decisão ao abrir qualquer página:
+         1) o idioma do endereço (?lang=), quando ele existe;
+         2) a escolha já feita nesta visita (sessão);
+         3) coreano — só no primeiro acesso de verdade.
+         ------------------------------------------------------------ */
+      var LANG_KEY = "eldorphin-lang";
+      function sessionLang() {
+        try {
+          var l = window.sessionStorage.getItem(LANG_KEY);
+          if (l === "ko" || l === "en" || l === "pt") return l;
+        } catch (e) { /* sessão indisponível: segue sem guardar */ }
+        return null;
+      }
+      function rememberLang(lang) {
+        try { window.sessionStorage.setItem(LANG_KEY, lang); }
+        catch (e) { /* sem sessão, o ?lang= dos links continua valendo */ }
+      }
+      function langFromUrl() {
+        try {
+          var l = new URLSearchParams(window.location.search).get("lang");
+          if (l === "ko" || l === "en" || l === "pt") return l;
+        } catch (e) { /* sem parâmetro no endereço */ }
+        return null;
+      }
+      function initialLang() {
+        var fromUrl = langFromUrl();
+        if (fromUrl) { rememberLang(fromUrl); return fromUrl; }
+        var saved = sessionLang();
+        if (saved) return saved;
+        return "ko";
+      }
+      var LANG = initialLang();
+      var T = I18N[LANG];
+      function fill(str, name) { return String(str).split("{name}").join(name); }
+      /* Nome e foto das participantes são conteúdo de terceiros:
+         sempre escapados antes de entrar em qualquer HTML. */
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      /* ============================================================
+         Participantes do Ano Novo (céu de desejos). A lista começa
+         vazia: as estrelas entram aqui, uma a uma, somente depois
+         da aprovação — a aprovação desta experiência é
+         independente da outra.
+         ============================================================ */
+      var NEW_YEAR_PARTICIPANTS = [
+        /* { name: "Nome", photo: "arquivo.jpg", message: "Mensagem de Ano Novo" } */
+      ];
+
+      /* Posições das estrelas no céu (left/top em %) */
+      var SKY_SLOTS = [
+        { x: 22, y: 20, tilt: -3 }, { x: 52, y: 13, tilt: 2 }, { x: 79, y: 23, tilt: 4 },
+        { x: 33, y: 42, tilt: 3 }, { x: 66, y: 44, tilt: -2 }, { x: 15, y: 64, tilt: -4 },
+        { x: 47, y: 66, tilt: 2 }, { x: 78, y: 65, tilt: -3 }, { x: 29, y: 85, tilt: 3 },
+        { x: 61, y: 86, tilt: -2 }
+      ];
+
+      /* ------------------------------------------------------------
+         ABERTURA — horário da Coreia (Asia/Seoul, UTC+9, sem horário
+         de verão). Meia-noite de 30/12 em Seul = 15:00 UTC de 29/12.
+         Antes da abertura, só a prévia elegante aparece — nenhuma
+         mensagem pode ser vista antes da data.
+         ------------------------------------------------------------ */
+      function seoulYearMonth() {
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Seoul", year: "numeric", month: "numeric"
+          }).formatToParts(new Date());
+          var y = 0, m = 0;
+          parts.forEach(function (pt) {
+            if (pt.type === "year") y = parseInt(pt.value, 10);
+            if (pt.type === "month") m = parseInt(pt.value, 10);
+          });
+          if (y) return { year: y, month: m };
+        } catch (e) { /* cai para o cálculo abaixo */ }
+        var d = new Date(Date.now() + 9 * 3600 * 1000);
+        return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 };
+      }
+      var _sm = seoulYearMonth();
+      var SEASON_YEAR = _sm.month === 1 ? _sm.year - 1 : _sm.year;
+      var NY_OPEN_TS = Date.UTC(SEASON_YEAR, 11, 29, 15, 0, 0);   /* 30/12 00:00 em Seul */
+      var NY_OPEN = Date.now() >= NY_OPEN_TS;
+
+      function fmtCountdown(ms) {
+        if (ms <= 0) return T.cdNow;
+        /* Arredonda para cima: falta 1 segundo até o instante
+           exato da abertura — o zero só aparece às 00h00 KST. */
+        var s = Math.ceil(ms / 1000);
+        var d = Math.floor(s / 86400); s -= d * 86400;
+        var h = Math.floor(s / 3600); s -= h * 3600;
+        var m = Math.floor(s / 60); s -= m * 60;
+        function p2(n) { return (n < 10 ? "0" : "") + n; }
+        var time = p2(h) + "h " + p2(m) + "m " + p2(s) + "s";
+        return d > 0 ? d + T.cdDayUnit(d) + time : time;
+      }
+      var cdNy = document.getElementById("cdNy");
+      var reloaded = false;
+      function tickGate() {
+        var now = Date.now();
+        if (!reloaded && (NY_OPEN !== now >= NY_OPEN_TS)) {
+          reloaded = true;
+          try { window.sessionStorage.setItem("eldorphin-open-ano-novo", "1"); } catch (e) {}
+          window.location.reload();
+          return;
+        }
+        if (cdNy) cdNy.textContent = fmtCountdown(NY_OPEN_TS - now);
+      }
+      tickGate();
+      setInterval(tickGate, 1000);
+      /* Além da conferência de segundo em segundo, agenda uma
+         conferência para o instante exato da abertura
+         (30/12 00:00 KST), para o céu abrir na hora certa mesmo
+         com a página aberta. O limite é o máximo do setTimeout. */
+      if (!NY_OPEN) {
+        var msToOpen = NY_OPEN_TS - Date.now();
+        if (msToOpen > 0 && msToOpen < 2147483000) setTimeout(tickGate, msToOpen);
+      }
+
+      if (NY_OPEN) {
+        document.getElementById("nyTeaser").hidden = true;
+        document.getElementById("skyPrep").hidden = true;
+        document.getElementById("nyOpen").hidden = false;
+        /* A mensagem direcionada ao Capi só aparece agora, na
+           abertura de 30/12 (horário da Coreia). */
+        document.getElementById("nyCapiIntro").hidden = false;
+        if (!NEW_YEAR_PARTICIPANTS.length) document.getElementById("skyNote").hidden = false;
+      }
+
+      /* ----- Estrelas do céu de desejos (só após a abertura) ----- */
+      var RAYS_SVG = '<svg class="star-rays" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 1 L59 41 L99 50 L59 59 L50 99 L41 59 L1 50 L41 41 Z" fill="currentColor"/></svg>';
+      function starInner(p, i) {
+        var name = esc(p.name);
+        var photo = esc(p.photo);
+        return '<span class="star-spin" style="animation-delay:' + (i * 0.8) + 's">' +
+          RAYS_SVG +
+          '<span class="star-orb"><img alt="' + esc(fill(T.starAlt, p.name)) + '" src="' + photo + '" loading="lazy" />' +
+          '<span class="glass"></span></span></span>' +
+          '<span class="tag">' + name + "</span>";
+      }
+
+      if (NY_OPEN) {
+        var skyWrap = document.getElementById("skyStars");
+        NEW_YEAR_PARTICIPANTS.forEach(function (p, i) {
+          var slot = SKY_SLOTS[i % SKY_SLOTS.length];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sky-star";
+          btn.style.left = slot.x + "%";
+          btn.style.top = slot.y + "%";
+          btn.style.setProperty("--tilt", slot.tilt + "deg");
+          btn.setAttribute("aria-label", fill(T.starAria, p.name));
+          btn.innerHTML = starInner(p, i);
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var r = btn.getBoundingClientRect();
+            suspendItem(p, btn, starInner(p, i), r.height / r.width, T.starHint, fill(T.starReturn, p.name));
+          });
+          skyWrap.appendChild(btn);
+        });
+      }
+
+      /* ============================================================
+         INTERAÇÃO EM 3 ESTADOS:
+         1º toque: a estrela se aproxima e fica suspensa no centro.
+         2º toque: revela a arte e a mensagem.
+         Fechar a mensagem: volta à estrela suspensa.
+         Fechar a estrela: ela retorna ao seu lugar no céu.
+         ============================================================ */
+      var KIND = { from: T.kindFrom, title: T.kindTitle };
+      var suspended = null;
+      var overlay = null;
+      var lastFocus = null;
+
+      function suspendItem(p, sourceBtn, innerHTML, ratio, hintText, closeLabel) {
+        if (suspended || overlay) return;
+        var rect = sourceBtn.getBoundingClientRect();
+        var S = Math.min(window.innerWidth * 0.52, 240);
+        var H = S * ratio;
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight / 2;
+
+        var layer = document.createElement("div");
+        layer.className = "suspended";
+        layer.setAttribute("role", "dialog");
+        layer.setAttribute("aria-label", fill(T.featured, p.name).split("{kind}").join(KIND.title));
+        layer.innerHTML =
+          '<button class="suspended-close" type="button">✕</button>' +
+          '<p class="suspended-hint"></p>';
+        layer.querySelector(".suspended-close").setAttribute("aria-label", closeLabel);
+        layer.querySelector(".suspended-hint").textContent = hintText;
+
+        var ball = document.createElement("button");
+        ball.type = "button";
+        ball.className = "suspended-ball";
+        ball.setAttribute("aria-label", fill(T.openItem, p.name).split("{from}").join(KIND.from));
+        ball.innerHTML = '<span class="float">' + innerHTML + "</span>";
+        ball.style.width = S + "px";
+        var initT = "translate(" + rect.left + "px, " + rect.top + "px) scale(" + (rect.width / S).toFixed(3) + ")";
+        var finalT = "translate(" + (cx - S / 2) + "px, " + (cy - H / 2) + "px) scale(1)";
+        ball.style.transform = initT;
+
+        layer.appendChild(ball);
+        nyRoot.appendChild(layer);
+        sourceBtn.style.visibility = "hidden";
+        document.body.style.overflow = "hidden";
+
+        suspended = { p: p, source: sourceBtn, layer: layer, ball: ball, initT: initT };
+
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            layer.classList.add("open");
+            ball.style.transform = finalT;
+          });
+        });
+        setTimeout(function () { if (suspended && suspended.ball === ball) ball.focus(); }, 900);
+
+        ball.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          openGiftFromSuspended();
+        });
+        layer.querySelector(".suspended-close").addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          returnItem();
+        });
+        layer.addEventListener("click", function (ev) {
+          if (ev.target === layer) returnItem();
+        });
+      }
+
+      function returnItem() {
+        if (!suspended) return;
+        var s = suspended;
+        suspended = null;
+        s.ball.style.transform = s.initT;
+        s.layer.classList.remove("open");
+        setTimeout(function () {
+          s.layer.remove();
+          s.source.style.visibility = "";
+          document.body.style.overflow = "";
+          s.source.focus();
+        }, 880);
+      }
+
+      function openGiftFromSuspended() {
+        if (!suspended || overlay) return;
+        var s = suspended;
+        s.ball.classList.add("opening");
+        setTimeout(function () {
+          s.ball.classList.remove("opening");
+          if (suspended === s) openGift(s.p, s.ball);
+        }, 460);
+      }
+
+      function openGift(p, fromBtn) {
+        lastFocus = fromBtn || null;
+        closeGift(true);
+
+        overlay = document.createElement("div");
+        overlay.className = "overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-label", fill(T.featured, p.name).split("{kind}").join(KIND.title).replace(/, featured$/, "").replace(/ em destaque$/, ""));
+
+        var transText = LANG === "en" ? p.translationEn : (LANG === "pt" ? p.translation : null);
+        var transHtml = transText
+          ? '<div class="trans"><b>' + T.transLabel + '</b><span></span></div>'
+          : "";
+        overlay.innerHTML =
+          '<div class="gift">' +
+            '<button class="close" type="button" aria-label="' + T.giftClose + '">✕</button>' +
+            '<div class="photo-frame"><img alt="" />' +
+              '<span class="sparkle" style="top:10px;left:12%"></span>' +
+              '<span class="sparkle" style="top:22px;right:14%;animation-delay:.25s"></span>' +
+              '<span class="sparkle" style="bottom:16px;left:20%;animation-delay:.5s"></span>' +
+              '<span class="sparkle" style="bottom:26px;right:22%;animation-delay:.7s"></span>' +
+            "</div>" +
+            "<h3></h3>" +
+            '<p class="from"></p>' +
+            '<p class="msg"></p>' +
+            transHtml +
+          "</div>";
+
+        var img = overlay.querySelector("img");
+        img.src = p.photo;
+        img.alt = fill(T.imgOf, p.name);
+        overlay.querySelector("h3").textContent = p.name;
+        overlay.querySelector(".from").textContent = KIND.from;
+        overlay.querySelector(".msg").textContent = p.message;
+        if (transText) overlay.querySelector(".trans span").textContent = transText;
+
+        overlay.querySelector(".close").addEventListener("click", function () { closeGift(); });
+        overlay.addEventListener("click", function (ev) { if (ev.target === overlay) closeGift(); });
+
+        nyRoot.appendChild(overlay);
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(function () {
+          overlay.classList.add("open");
+          overlay.querySelector(".close").focus();
+        });
+      }
+
+      function closeGift(instant) {
+        if (!overlay) return;
+        var node = overlay;
+        overlay = null;
+        document.body.style.overflow = suspended ? "hidden" : "";
+        if (instant) {
+          node.remove();
+        } else {
+          node.classList.remove("open");
+          setTimeout(function () { node.remove(); }, 320);
+        }
+        if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+      }
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Escape") return;
+        if (overlay) closeGift();
+        else if (suspended) returnItem();
+      });
+
+      /* ----- Céu de desejos: estrelas, constelações e fogos -----
+         Canvas leve: estrelinhas douradas cintilando, constelações
+         discretas em prata e, após a abertura, fogos delicados em
+         dourado e prata ao fundo. Pausa fora da tela. */
+      (function sky() {
+        var canvas = document.getElementById("skyCanvas");
+        var stage = document.getElementById("skyStage");
+        if (!canvas || !stage) return;
+        var ctx = canvas.getContext("2d");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var W = 0, H = 0, stars = [], parts = [], visible = true, lastBurst = 0;
+
+        var CONSTELLATIONS = [
+          [[0.10, 0.16], [0.19, 0.24], [0.29, 0.20], [0.38, 0.28]],
+          [[0.62, 0.12], [0.71, 0.19], [0.80, 0.15], [0.88, 0.23]],
+          [[0.14, 0.52], [0.22, 0.59], [0.31, 0.55]]
+        ];
+
+        function resize() {
+          var r = stage.getBoundingClientRect();
+          W = canvas.width = Math.max(300, Math.round(r.width));
+          H = canvas.height = Math.max(300, Math.round(r.height));
+          stars = [];
+          var n = Math.min(150, Math.floor(W / 5));
+          for (var i = 0; i < n; i++) {
+            stars.push({
+              x: Math.random() * W, y: Math.random() * H,
+              r: 0.5 + Math.random() * 1.4,
+              ph: Math.random() * Math.PI * 2,
+              sp: 0.4 + Math.random() * 1.1,
+              gold: Math.random() < 0.72
+            });
+          }
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+          }, { threshold: 0.02 }).observe(stage);
+        }
+
+        function burst(now) {
+          var cx = W * (0.14 + Math.random() * 0.72);
+          var cy = H * (0.10 + Math.random() * 0.30);
+          var palette = ["#ecd3a0", "#d9b26a", "#f6efe1", "#c9ced4"];
+          var col = palette[Math.floor(Math.random() * palette.length)];
+          for (var i = 0; i < 30; i++) {
+            var a = (i / 30) * Math.PI * 2 + Math.random() * 0.25;
+            var v = 0.7 + Math.random() * 1.7;
+            parts.push({
+              x: cx, y: cy,
+              vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.25,
+              life: 1, decay: 0.006 + Math.random() * 0.008,
+              col: col, r: 1 + Math.random() * 1.4
+            });
+          }
+          lastBurst = now;
+        }
+
+        function draw(t) {
+          ctx.clearRect(0, 0, W, H);
+          ctx.strokeStyle = "rgba(201,206,212,0.28)";
+          ctx.lineWidth = 1;
+          CONSTELLATIONS.forEach(function (line) {
+            ctx.beginPath();
+            line.forEach(function (pt, i) {
+              var x = pt[0] * W, y = pt[1] * H;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            line.forEach(function (pt) {
+              ctx.beginPath();
+              ctx.arc(pt[0] * W, pt[1] * H, 1.8, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(236,211,160,0.9)";
+              ctx.fill();
+            });
+          });
+          stars.forEach(function (s) {
+            var a = reduced ? 0.75 : 0.3 + 0.7 * Math.abs(Math.sin(t * 0.001 * s.sp + s.ph));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.gold
+              ? "rgba(236,211,160," + a.toFixed(3) + ")"
+              : "rgba(201,206,212," + a.toFixed(3) + ")";
+            ctx.fill();
+          });
+          if (NY_OPEN && !reduced && t - lastBurst > 3000 && parts.length < 240) burst(t);
+          parts = parts.filter(function (p) { return p.life > 0; });
+          parts.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.012; p.vx *= 0.985; p.vy *= 0.99; p.life -= p.decay;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.globalAlpha = Math.max(0, p.life) * 0.9;
+            ctx.fillStyle = p.col;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          });
+        }
+
+        if (reduced) {
+          draw(0);
+        } else {
+          (function tick(t) {
+            if (visible) draw(t || 0);
+            requestAnimationFrame(tick);
+          })(0);
+        }
+      })();
+
+      /* ----- Fundo de estrelinhas cintilando -----
+         Brilhos dourados e azul-claros sobre a imagem de fundo,
+         como o céu da virada — sem cair, só cintilando. */
+      (function starfield() {
+        var canvas = document.getElementById("nyStarsBg");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var W, H, stars = [];
+        function resize() {
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+          var n = Math.min(110, Math.floor(W / 12));
+          stars = [];
+          for (var i = 0; i < n; i++) {
+            stars.push({
+              x: Math.random() * W, y: Math.random() * H,
+              r: 0.6 + Math.random() * 1.5,
+              ph: Math.random() * Math.PI * 2,
+              sp: 0.4 + Math.random() * 1.2,
+              gold: Math.random() < 0.65
+            });
+          }
+        }
+        resize();
+        window.addEventListener("resize", resize);
+        function draw(t) {
+          ctx.clearRect(0, 0, W, H);
+          stars.forEach(function (s) {
+            var a = reduced ? 0.6 : 0.18 + 0.62 * Math.abs(Math.sin(t * 0.001 * s.sp + s.ph));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.gold
+              ? "rgba(236,211,160," + a.toFixed(3) + ")"
+              : "rgba(190,228,252," + a.toFixed(3) + ")";
+            ctx.fill();
+          });
+        }
+        if (reduced) {
+          draw(0);
+        } else {
+          (function tick(t) {
+            if (!nyRoot.hidden) draw(t || 0);
+            requestAnimationFrame(tick);
+          })(0);
+        }
+      })();
+
+      /* ----- Formulário de participação (Ano Novo) -----
+         O envio acontece aqui mesmo, dentro do site, nesta seção:
+         o nome é obrigatório; imagem e mensagem são opcionais
+         cada uma, mas pelo menos uma das duas precisa ser enviada
+         (só imagem, só mensagem ou os dois). Os dados vão para o
+         backend de teste (Apps Script na conta da fanpage), que
+         guarda tudo junto para aprovação antes de aparecer.
+         O sucesso só aparece depois da resposta {ok:true} do
+         backend; se algo falhar, o aviso é honesto e tudo o que
+         foi preenchido continua no formulário para tentar de novo.
+         O corpo vai como text/plain para não disparar preflight. */
+      var SUBMIT_URL = "https://script.google.com/macros/s/AKfycby2qOxUIu9q8VJ33nd1nU14KHZSBuxLA3Wh7ngyfhBnVDRGjf0bh8QV4Rh28PR0c8tC/exec";
+
+      (function setupForm() {
+        var form = document.getElementById("nyForm");
+        if (!form) return;
+        var notice = form.querySelector(".form-notice");
+        var sendBtn = form.querySelector(".send");
+        var photoInput = form.querySelector('input[type="file"]');
+        var photoName = form.querySelector(".pick-name");
+        var photoPreview = form.querySelector(".pick-preview");
+        var sending = false;
+
+        function showNotice(key) {
+          notice.innerHTML = T[key];
+          notice.setAttribute("data-notice-key", key);
+          notice.classList.add("show");
+          notice.classList.toggle("success", key === "formSuccess");
+          if (key === "formSuccess") {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            notice.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+          }
+        }
+        var previewUrl = null;
+        if (photoInput) {
+          photoInput.addEventListener("change", function () {
+            var f = photoInput.files && photoInput.files[0];
+            if (!f) return;
+            if (f.type && f.type.indexOf("image/") !== 0) {
+              photoInput.value = "";
+              showNotice("formFileType");
+              return;
+            }
+            photoName.textContent = f.name;
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = URL.createObjectURL(f);
+            photoPreview.src = previewUrl;
+            photoPreview.style.display = "block";
+          });
+        }
+        function finishSending() {
+          sending = false;
+          if (sendBtn) sendBtn.disabled = false;
+        }
+        function sendPayload(payload) {
+          fetch(SUBMIT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            return res.text();
+          }).then(function (text) {
+            var data = null;
+            try { data = JSON.parse(text); } catch (e) { /* resposta inesperada */ }
+            finishSending();
+            if (data && data.ok === true) {
+              form.reset();
+              if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+              photoPreview.removeAttribute("src");
+              photoPreview.style.display = "none";
+              photoName.textContent = T.pickNone;
+              showNotice("formSuccess");
+            } else {
+              showNotice("formError");
+            }
+          }).catch(function () {
+            finishSending();
+            showNotice("formError");
+          });
+        }
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (sending) return;
+          var nameField = form.querySelector('input[type="text"]');
+          var msgField = form.querySelector("textarea");
+          var file = photoInput && photoInput.files && photoInput.files[0];
+          /* Nome é obrigatório. Imagem e mensagem são opcionais
+             cada uma, mas pelo menos uma das duas precisa ir:
+             dá para enviar só a imagem, só a mensagem ou os dois. */
+          if (!nameField.value.trim()) {
+            showNotice("formNameMissing");
+            nameField.focus();
+            return;
+          }
+          if (!file && !msgField.value.trim()) {
+            showNotice("formNeedOne");
+            msgField.focus();
+            return;
+          }
+          var payload = {
+            experience: "ano-novo",
+            name: nameField.value.trim(),
+            message: msgField.value.trim(),
+            lang: LANG
+          };
+          sending = true;
+          if (sendBtn) sendBtn.disabled = true;
+          showNotice("formSending");
+          if (!file) {
+            sendPayload(payload);
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function () {
+            var result = String(reader.result || "");
+            var comma = result.indexOf(",");
+            payload.photo = {
+              name: file.name,
+              mime: file.type || "image/jpeg",
+              base64: comma >= 0 ? result.slice(comma + 1) : result
+            };
+            sendPayload(payload);
+          };
+          reader.onerror = function () {
+            finishSending();
+            showNotice("formError");
+          };
+          reader.readAsDataURL(file);
+        });
+      })();
+
+      /* ----- Aplicação do idioma (seletor 한국어 | ENG | PT) -----
+         Troca todos os textos marcados na página, sem recarregar;
+         o "Página inicial" e o endereço passam a carregar o idioma
+         escolhido, para ele continuar valendo na navegação. */
+      function applyLang(lang) {
+        LANG = lang;
+        T = I18N[lang];
+        KIND.from = T.kindFrom;
+        KIND.title = T.kindTitle;
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+        nyRoot.querySelectorAll("[data-i18n]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n");
+          if (typeof T[k] !== "string") return;
+          /* Se uma foto já foi escolhida, o nome dela não é apagado */
+          if (n.classList.contains("pick-name")) {
+            var fi = document.querySelector('input[type="file"]');
+            if (fi && fi.files && fi.files.length) return;
+          }
+          n.textContent = T[k];
+        });
+        nyRoot.querySelectorAll("[data-i18n-html]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n-html");
+          if (typeof T[k] !== "string") return;
+          n.innerHTML = T[k];
+        });
+        nyRoot.querySelectorAll("[data-i18n-ph]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n-ph");
+          if (typeof T[k] === "string") n.setAttribute("placeholder", T[k]);
+        });
+        nyRoot.querySelectorAll("[data-i18n-aria]").forEach(function (n) {
+          var k = n.getAttribute("data-i18n-aria");
+          if (typeof T[k] === "string") n.setAttribute("aria-label", T[k]);
+        });
+        nyRoot.querySelectorAll(".lang-switch button").forEach(function (b) {
+          var active = b.getAttribute("data-lang") === lang;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        var shownNotice = nyRoot.querySelector(".form-notice.show");
+        if (shownNotice) {
+          var nk = shownNotice.getAttribute("data-notice-key");
+          if (nk && typeof T[nk] === "string") shownNotice.innerHTML = T[nk];
+        }
+        var back = document.getElementById("backHomeNy");
+        if (back) back.setAttribute("href", "#inicio");
+        if (typeof tickGate === "function") tickGate();
+      }
+      function setLang(lang) {
+        if (!I18N[lang]) return;
+        rememberLang(lang);
+        applyLang(lang);
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set("lang", lang);
+          window.history.replaceState(null, "", u.toString());
+        } catch (e) { /* o idioma continua valendo nesta página */ }
+      }
+      nyRoot.querySelectorAll(".lang-switch button").forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      });
+      /* Aplica o idioma inicial: a escolha já feita nesta visita,
+         o idioma do endereço, ou coreano no primeiríssimo acesso.
+         Se o endereço ainda não mostra esse idioma, ele passa a
+         mostrá-lo, para a navegação inteira falar a mesma língua. */
+      window.__anoNovoSetLang = setLang;
+      applyLang(LANG);
+      if (langFromUrl() !== LANG) {
+        try {
+          var u0 = new URL(window.location.href);
+          u0.searchParams.set("lang", LANG);
+          window.history.replaceState(null, "", u0.toString());
+        } catch (e) { /* o idioma continua valendo nesta página */ }
+      }
+
+      })();
+    </script>
+
+    <script>
+      /* Abrir e fechar a página do Ano Novo sem sair desta página:
+         CONHECER mostra a página do Ano Novo (com o fundo da
+         Golfinha com coroa e fogos) e "← voltar" retorna aos
+         cards, no mesmo idioma escolhido. */
+      (function () {
+        var anoNovo = document.getElementById("anoNovoPage");
+        var natal = document.getElementById("natalPage");
+        var home = document.getElementById("homePage");
+        var door = document.querySelector(".door.newyear");
+        var back = document.getElementById("backHomeNy");
+        if (!anoNovo || !home || !door) return;
+        var homeTitle = document.title;
+        var savedScroll = 0;
+        function setHash(h) {
+          try { window.history.pushState(null, "", h); } catch (e) { /* prévia sem endereço */ }
+        }
+        function openAnoNovo(push) {
+          savedScroll = window.scrollY || 0;
+          /* Fundo do Ano Novo só nesta página; a tela inicial
+             mantém o oceano azul original. */
+          document.body.classList.remove("natal-open");
+          document.body.classList.add("ano-novo-open");
+          home.hidden = true;
+          if (natal) natal.hidden = true;
+          document.querySelectorAll(".beams, .water-glow, #particles").forEach(function (n) { n.hidden = true; });
+          anoNovo.hidden = false;
+          document.title = "Our New Year — O Desejo Eldorphin";
+          var lang = null;
+          try { lang = window.sessionStorage.getItem("eldorphin-lang"); } catch (e) {}
+          if ((lang === "ko" || lang === "en" || lang === "pt") && window.__anoNovoSetLang) {
+            window.__anoNovoSetLang(lang);
+          }
+          window.scrollTo(0, 0);
+          if (push) setHash("#our-new-year");
+        }
+        function closeAnoNovo(push) {
+          document.body.classList.remove("ano-novo-open");
+          anoNovo.hidden = true;
+          home.hidden = false;
+          document.querySelectorAll(".beams, .water-glow, #particles").forEach(function (n) { n.hidden = false; });
+          document.title = homeTitle;
+          window.scrollTo(0, savedScroll);
+          if (push) setHash("#inicio");
+        }
+        door.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          openAnoNovo(true);
+        });
+        if (back) back.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          closeAnoNovo(true);
+        });
+        window.addEventListener("popstate", function () {
+          if (window.location.hash === "#our-new-year") openAnoNovo(false);
+          else if (!anoNovo.hidden) closeAnoNovo(false);
+        });
+        var reopen = false;
+        try {
+          reopen = window.sessionStorage.getItem("eldorphin-open-ano-novo") === "1";
+          if (reopen) window.sessionStorage.removeItem("eldorphin-open-ano-novo");
+        } catch (e) {}
+        if (reopen || window.location.hash === "#our-new-year") openAnoNovo(false);
+      })();
+    </script>
+
+    <script>
+      /* ============================================================
+         BOTÃO DE VOLUME EM TODAS AS PÁGINAS + ENTRADA DO ENVIO
+         DO ANO NOVO
+
+         O controle de som é um só — o da tela inicial, ligado à
+         mesma música de fundo. Em vez de criar cópias (que
+         poderiam dessincronizar), ele se MUDA para dentro da
+         página aberta: tela inicial, Natal ou Ano Novo, sempre
+         no mesmo canto superior direito da coluna da página, no
+         mesmo tamanho discreto, sem acompanhar a rolagem e sem
+         ficar sobre o título, a coroa ou o seletor de idiomas
+         (que são centralizados). Mover o elemento mantém os
+         ouvintes e o estado — tocando, pausado e volume
+         continuam exatamente como estavam ao trocar de página.
+         ============================================================ */
+      (function () {
+        var dock = document.getElementById("soundDock");
+        var pages = [
+          document.getElementById("homePage"),
+          document.getElementById("natalPage"),
+          document.getElementById("anoNovoPage")
+        ];
+        if (dock && pages.indexOf(null) === -1) {
+          function placeDock() {
+            var open = null;
+            for (var i = 0; i < pages.length; i++) {
+              if (!pages[i].hidden) { open = pages[i]; break; }
+            }
+            if (!open) return;
+            /* Na tela inicial a própria #homePage é a coluna; no
+               Natal e no Ano Novo, a coluna é o .page de dentro. */
+            var host = open.id === "homePage" ? open : open.querySelector(".page");
+            if (host && dock.parentNode !== host) host.appendChild(dock);
+          }
+          placeDock();
+          if (window.MutationObserver) {
+            var observer = new MutationObserver(placeDock);
+            pages.forEach(function (page) {
+              observer.observe(page, { attributes: true, attributeFilter: ["hidden"] });
+            });
+          }
+        }
+
       })();
     </script>
   </body>
