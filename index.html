@@ -561,10 +561,8 @@
           soundOff: "소리 끄기",
           volumeLabel: "볼륨",
           statusOpen: "열렸어요 — 들어와서 만나보세요 ✨",
-          opensToday: "오늘 열려요 — ",
-          cdNow: "지금이에요! ✨",
-          daysLeft: function (d) { return "오픈까지 " + d + "일"; },
-          cdDayUnit: function (d) { return "일 · "; }
+          opensToday: "오늘 열려요 ✨",
+          daysLeft: function (d) { return "오픈까지 " + d + "일"; }
         },
         en: {
           langLabel: "Language",
@@ -583,10 +581,8 @@
           soundOff: "Sound off",
           volumeLabel: "Volume",
           statusOpen: "OPEN — COME IN AND DISCOVER ✨",
-          opensToday: "OPENS TODAY — ",
-          cdNow: "It's time! ✨",
-          daysLeft: function (d) { return d + (d === 1 ? " DAY TO GO" : " DAYS TO GO"); },
-          cdDayUnit: function (d) { return d === 1 ? " day · " : " days · "; }
+          opensToday: "OPENS TODAY ✨",
+          daysLeft: function (d) { return d + (d === 1 ? " DAY TO GO" : " DAYS TO GO"); }
         },
         pt: {
           langLabel: "Idioma",
@@ -605,10 +601,8 @@
           soundOff: "Desativar som",
           volumeLabel: "Volume",
           statusOpen: "ABERTO — ENTRE E DESCUBRA ✨",
-          opensToday: "ABRE HOJE — ",
-          cdNow: "É agora! ✨",
-          daysLeft: function (d) { return "FALTAM " + d + (d === 1 ? " DIA" : " DIAS"); },
-          cdDayUnit: function (d) { return d === 1 ? " dia · " : " dias · "; }
+          opensToday: "ABRE HOJE ✨",
+          daysLeft: function (d) { return "FALTAM " + d + (d === 1 ? " DIA" : " DIAS"); }
         }
       };
 
@@ -710,53 +704,97 @@
          Aqui a página inicial só mostra o estado de cada cartão;
          as experiências completas abrem em nova aba.
          ------------------------------------------------------------ */
-      function seoulYearMonth() {
+      /* A data de hoje no calendário da Coreia, seja qual for o
+         fuso de quem visita: é essa data — e não a data local do
+         aparelho — que manda na contagem dos dois cards, porque
+         as aberturas são à meia-noite no horário da Coreia. */
+      function seoulToday(now) {
         try {
           var parts = new Intl.DateTimeFormat("en-US", {
-            timeZone: "Asia/Seoul", year: "numeric", month: "numeric"
-          }).formatToParts(new Date());
-          var y = 0, m = 0;
+            timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric"
+          }).formatToParts(new Date(now));
+          var y = 0, m = 0, d = 0;
           parts.forEach(function (pt) {
             if (pt.type === "year") y = parseInt(pt.value, 10);
             if (pt.type === "month") m = parseInt(pt.value, 10);
+            if (pt.type === "day") d = parseInt(pt.value, 10);
           });
-          if (y) return { year: y, month: m };
+          if (y && m && d) return { year: y, month: m, day: d };
         } catch (e) { /* cai para o cálculo abaixo */ }
-        var d = new Date(Date.now() + 9 * 3600 * 1000);
-        return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 };
+        /* A Coreia é sempre UTC+9, sem horário de verão: somar
+           9 horas e ler a data em UTC dá a data de Seul. */
+        var shifted = new Date(now + 9 * 3600 * 1000);
+        return {
+          year: shifted.getUTCFullYear(),
+          month: shifted.getUTCMonth() + 1,
+          day: shifted.getUTCDate()
+        };
       }
-      var _sm = seoulYearMonth();
-      /* A temporada vai de dezembro a janeiro: em janeiro, as datas
-         de abertura são as de dezembro do ano anterior. */
-      var SEASON_YEAR = _sm.month === 1 ? _sm.year - 1 : _sm.year;
-      var XMAS_OPEN_TS = Date.UTC(SEASON_YEAR, 11, 23, 15, 0, 0); /* 24/12 00:00 em Seul */
-      var NY_OPEN_TS = Date.UTC(SEASON_YEAR, 11, 29, 15, 0, 0);   /* 30/12 00:00 em Seul */
 
-      function fmtCountdown(ms) {
-        if (ms <= 0) return T.cdNow;
-        var s = Math.floor(ms / 1000);
-        var d = Math.floor(s / 86400); s -= d * 86400;
-        var h = Math.floor(s / 3600); s -= h * 3600;
-        var m = Math.floor(s / 60); s -= m * 60;
-        function p2(n) { return (n < 10 ? "0" : "") + n; }
-        var time = p2(h) + "h " + p2(m) + "m " + p2(s) + "s";
-        return d > 0 ? d + T.cdDayUnit(d) + time : time;
-      }
-      function doorText(open, ms) {
-        if (open) return T.statusOpen;
-        var d = Math.floor(ms / 86400000);
-        if (d >= 1) return T.daysLeft(d);
-        return T.opensToday + fmtCountdown(ms);
-      }
+      /* Estado simples de cada card, sem contador: só quantos
+         dias faltam para a abertura (ou que já abriu), nos três
+         idiomas. Nada de horas, minutos e segundos contando.
+         Os dias que faltam são a diferença entre as DATAS do
+         calendário coreano — hoje em Seul até 24/12, no card do
+         Natal, e até 30/12, no card do Ano Novo. Contar assim,
+         e não arredondando as horas restantes para baixo, é o
+         que evita faltar um dia na conta: na véspera da abertura
+         o card mostra 1 dia (e não "abre hoje"), e à meia-noite
+         de Seul do dia da abertura ele vira "aberto". As duas
+         datas são comparadas como dias inteiros em UTC, então
+         nenhum fuso nem horário de verão desloca o resultado. */
       var doorXmas = document.getElementById("doorStatusXmas");
       var doorNy = document.getElementById("doorStatusNy");
+      var gateTimer = null;
+      function setDoor(el, openTs, targetDateUtc, todayUtc, now) {
+        if (!el) return;
+        var text;
+        if (now >= openTs) {
+          text = T.statusOpen;
+        } else {
+          var d = Math.round((targetDateUtc - todayUtc) / 86400000);
+          text = d >= 1 ? T.daysLeft(d) : T.opensToday;
+        }
+        if (el.textContent !== text) el.textContent = text;
+      }
       function tickGate() {
         var now = Date.now();
-        if (doorXmas) doorXmas.textContent = doorText(now >= XMAS_OPEN_TS, XMAS_OPEN_TS - now);
-        if (doorNy) doorNy.textContent = doorText(now >= NY_OPEN_TS, NY_OPEN_TS - now);
+        var today = seoulToday(now);
+        /* A temporada vai de dezembro a janeiro: em janeiro, as
+           datas de abertura são as de dezembro do ano anterior.
+           O ano é recalculado a cada conferência, para a página
+           continuar certa se ficar aberta na virada do mês/ano. */
+        var seasonYear = today.month === 1 ? today.year - 1 : today.year;
+        var todayUtc = Date.UTC(today.year, today.month - 1, today.day);
+        setDoor(
+          doorXmas,
+          Date.UTC(seasonYear, 11, 23, 15, 0, 0), /* 24/12 00:00 em Seul */
+          Date.UTC(seasonYear, 11, 24),
+          todayUtc,
+          now
+        );
+        setDoor(
+          doorNy,
+          Date.UTC(seasonYear, 11, 29, 15, 0, 0), /* 30/12 00:00 em Seul */
+          Date.UTC(seasonYear, 11, 30),
+          todayUtc,
+          now
+        );
+        /* Agenda a próxima conferência para logo depois da
+           meia-noite em Seul: com a página aberta, os dias viram
+           sozinhos na data certa, dia após dia, sem recarregar e
+           sem nenhum relógio na tela. */
+        if (gateTimer) clearTimeout(gateTimer);
+        var msIntoSeoulDay = (now + 9 * 3600 * 1000) % 86400000;
+        gateTimer = setTimeout(tickGate, 86400000 - msIntoSeoulDay + 500);
       }
       tickGate();
-      setInterval(tickGate, 1000);
+      /* Ao voltar para a aba, o estado é conferido de novo — assim
+         os dias viram na data certa sem nenhum relógio na tela. */
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) tickGate();
+      });
+      window.addEventListener("focus", tickGate);
 
       /* Aplica o idioma inicial: a escolha já feita nesta visita,
          o idioma do endereço, ou coreano no primeiríssimo acesso.
