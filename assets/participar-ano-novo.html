@@ -125,7 +125,7 @@
       .intro p:last-child { margin-bottom: 0; }
       .hint {
         margin: 16px auto 0; font-size: 0.72rem; letter-spacing: 0.16em; line-height: 1.6;
-        text-transform: uppercase; color: rgba(236, 211, 160, 0.75); text-align: center;
+        text-transform: uppercase; color: rgba(236, 211, 160, 0.92); text-align: center;
       }
 
       /* ---------- Cabeçalho da experiência ---------- */
@@ -400,6 +400,7 @@
         cursor: pointer; min-height: 3.25rem;
       }
       .photo-pick:hover { border-color: var(--gold); }
+      .photo-pick:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 178, 106, 0.2); }
       .photo-pick .pick-btn {
         flex: none; background: var(--wine); color: var(--cream); border-radius: 999px;
         padding: 9px 16px; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
@@ -438,6 +439,13 @@
       }
       .form-notice.show { display: block; }
       .form-notice b { color: var(--gold-soft); font-weight: 600; }
+      /* Confirmação de envio bem visível, como na página do Natal */
+      .form-notice.success {
+        border-color: rgba(236, 211, 160, 0.7);
+        background: rgba(10, 53, 96, 0.78);
+        padding: 18px; font-size: 1rem; line-height: 1.6;
+        box-shadow: 0 10px 26px rgba(2, 10, 26, 0.45);
+      }
 
       /* ---------- Footer ---------- */
       footer { text-align: center; padding: 42px 0 34px; }
@@ -503,8 +511,8 @@
             <div class="teaser-panel" id="nyTeaser">
               <span class="tp-star" aria-hidden="true">✦</span>
               <h3 data-i18n="teaserH">우리의 하늘이 만들어지고 있어요</h3>
-              <p data-i18n="teaserP">엘도르핀들의 작품과 소원이 담긴 별들은 정성껏 보관되어 있어요 — 오픈하는 날에 반짝이며 나타납니다.</p>
-              <p class="tp-date" data-i18n-html="teaserDate">오픈: <b>12월 30일</b> 자정, <b>한국 시간</b></p>
+              <p data-i18n="teaserP">엘도르핀들의 작품과 소원이 담긴 별들은 정성껏 보관되어 있어요 — 오픈할 때 비로소 반짝이며 나타납니다.</p>
+              <p class="tp-date" data-i18n-html="teaserDate">오픈: <b>12월 30일 자정</b> · <b>한국 시간</b></p>
               <p class="countdown"><span id="cdNy">…</span><small data-i18n="cdLabel">오픈까지</small></p>
             </div>
 
@@ -529,7 +537,7 @@
           <form class="gift-form" id="nyForm" novalidate>
             <div class="field">
               <label for="nyName" data-i18n="fNameLabel">이름 또는 닉네임</label>
-              <input type="text" id="nyName" name="name" autocomplete="name" data-i18n-ph="fNamePh" placeholder="하늘에서 불리고 싶은 이름" />
+              <input type="text" id="nyName" name="name" autocomplete="name" required data-i18n-ph="fNamePh" placeholder="하늘에서 불리고 싶은 이름" />
             </div>
             <div class="field">
               <label id="nyPhotoLabel" data-i18n="photoLabel">사진 또는 새해 아트</label>
@@ -544,9 +552,9 @@
               <label for="nyMsg" data-i18n="fMsgLabel">새해 메시지</label>
               <textarea id="nyMsg" name="message" data-i18n-ph="fMsgPh" placeholder="보여주고 싶은 그대로 메시지를 적어주세요"></textarea>
             </div>
-            <button type="submit" class="send" disabled data-i18n="sendBtn">내 소원 보내기</button>
+            <button type="submit" class="send" data-i18n="sendBtn">내 소원 보내기</button>
             <p class="approval-note" data-i18n="approvalNote">모든 소원은 하늘에서 빛나기 전에 승인을 거칩니다 — 승인은 크리스마스 트리와 별개로 진행됩니다.</p>
-            <div class="form-status" data-i18n-html="formStatus"><b>소원 접수가 곧 열립니다.</b><br />커뮤니티 공식 폼(Google Forms)으로 접수하며, 사진과 메시지가 함께 안전하게 보관되고 게시 전에 승인을 거칩니다. 이 미리보기에서는 버튼이 비활성화되어 있어 <b>아무것도 전송되지 않습니다</b>.</div>
+            <div class="form-status" data-i18n-html="formStatus"><b>여기에서 바로 소원을 보내주세요.</b><br />이름과 메시지, 그리고 <b>원하시면 사진까지</b> 함께 승인 절차로 전달됩니다. 승인되기 전에는 하늘에 아무것도 나타나지 않아요.</div>
             <div class="form-notice" role="status"></div>
           </form>
         </section>
@@ -576,12 +584,12 @@
           backHome: "← 홈으로",
           expAria: "Our New Year — 엘도르핀들의 소원의 하늘",
           expSub: "엘도르핀들의 소원의 하늘",
-          intro1: "새해를 맞이하며, 카피, 당신을 위해 하늘 전체를 준비했어요. 별 하나하나에는 엘도르핀 한 사람의 작품과 당신의 새로운 한 해를 위한 소원이 담겨 있어요.",
+          intro1: "카피, 새해를 맞이하며 당신을 위해 하늘 전체를 준비했어요. 별 하나하나에는 엘도르핀 한 사람의 작품과 당신의 새로운 한 해를 위한 소원이 담겨 있어요.",
           intro2: "별 하나하나를 터치할 때마다, 오늘도 앞으로의 모든 날에도 당신 곁을 걷는 이들의 희망과 사랑, 응원을 느낄 수 있기를 바라요.",
           intro3: "새해 복 많이 받으세요, 카피! 사랑을 담아, 당신의 엘도르핀들이. 🐬👑",
           teaserH: "우리의 하늘이 만들어지고 있어요",
-          teaserP: "엘도르핀들의 작품과 소원이 담긴 별들은 정성껏 보관되어 있어요 — 오픈하는 날에 반짝이며 나타납니다.",
-          teaserDate: "오픈: <b>12월 30일</b> 자정, <b>한국 시간</b>",
+          teaserP: "엘도르핀들의 작품과 소원이 담긴 별들은 정성껏 보관되어 있어요 — 오픈할 때 비로소 반짝이며 나타납니다.",
+          teaserDate: "오픈: <b>12월 30일 자정</b> · <b>한국 시간</b>",
           cdLabel: "오픈까지",
           skyNote: "엘도르핀들의 첫 별들이 이곳에서 반짝일 거예요.<br />아래 폼으로 당신의 소원을 보내주세요. ✨",
           hint: "별을 터치하면 가까이 다가와요. 한 번 더 터치하면 그 안에 담긴 소원이 드러납니다. ✨",
@@ -590,7 +598,7 @@
           joinLead: "우리 하늘에도 당신의 별이 빛날 수 있어요! ✨",
           joinP2: "EL CAPITXN을 위한 새해 공동 선물을 준비하고 있어요. 모든 엘도르핀의 소원을 이 특별한 하늘에 모으고 싶어요.",
           joinP3: "새해 분위기의 나만의 돌고래를 만들어, 카피에게 전하는 특별한 메시지를 함께 보내보는 건 어때요? 상상력을 발휘해 원하는 모습으로 표현해 보세요!",
-          joinP4: "그런 다음 아래 정보를 입력하고 작품을 첨부해 메시지를 보내주세요. 모든 참여는 검토를 거치며, 승인되면 우리 하늘에 나만의 별이 빛나게 됩니다.",
+          joinP4: "그런 다음 이름을 입력하고, 이미지나 메시지 중 적어도 하나를 보내 주세요. 둘 다 보내셔도 좋아요. 모든 참여는 검토를 거치며, 승인되면 우리 하늘에 나만의 별이 빛나게 됩니다.",
           joinP5: "이미지를 만들기 어렵거나 다른 방식으로 참여하고 싶으신가요? 괜찮아요! 메시지만 보내주셔도, 당신을 대표할 별을 저희가 준비해 드릴게요.",
           joinP6: "카피를 위한 이 서프라이즈에서 별 하나하나가 빛날 날이 기다려져요! 🐬👑",
           fNameLabel: "이름 또는 닉네임",
@@ -601,10 +609,14 @@
           fMsgLabel: "새해 메시지",
           fMsgPh: "보여주고 싶은 그대로 메시지를 적어주세요",
           sendBtn: "내 소원 보내기",
-          approvalNote: "모든 소원은 하늘에서 빛나기 전에 승인을 거칩니다 — 승인은 크리스마스 트리와 별개로 진행됩니다.",
-          formStatus: "<b>소원 접수가 곧 열립니다.</b><br />커뮤니티 공식 폼(Google Forms)으로 접수하며, 사진과 메시지가 함께 안전하게 보관되고 게시 전에 승인을 거칩니다. 이 미리보기에서는 버튼이 비활성화되어 있어 <b>아무것도 전송되지 않습니다</b>.",
-          formStatusUrl: "<b>커뮤니티 공식 폼으로 보내주세요:</b> 사진과 메시지가 함께 안전하게 보관되며, 모든 소원은 승인된 뒤에야 하늘에서 빛납니다.",
-          formNotice: "<b>아직 접수가 열리지 않았습니다:</b> 커뮤니티 공식 폼이 이 페이지에 연결되면 여기서 보낼 수 있어요. 지금은 아무것도 전송되지 않았습니다.",
+          approvalNote: "모든 소원은 하늘에서 빛나기 전에 승인을 거칩니다 — 각 체험은 별개로 승인됩니다.",
+          formStatus: "<b>여기에서 바로 소원을 보내주세요.</b><br />이름은 필수이고, <b>이미지나 메시지 중 적어도 하나</b>를 보내 주세요. 승인되기 전에는 하늘에 아무것도 나타나지 않아요.",
+          formSending: "<b>소원을 보내고 있어요…</b> 잠시만 기다려 주세요.",
+          formSuccess: "<b>성공적으로 전송되었습니다! 🤍</b><br />참여해 주셔서 감사합니다. 보내 주신 소원은 검토를 거친 뒤에 하늘에서 빛납니다.",
+          formError: "<b>지금은 보내지 못했어요.</b><br />입력하신 내용은 그대로 남아 있어요. 연결을 확인하고 다시 보내 주세요.",
+          formNameMissing: "<b>이름만 입력하면 돼요:</b> 보내려면 이름이나 닉네임을 알려 주세요.",
+          formNeedOne: "<b>조금만 더 채워 주세요:</b> 이미지나 메시지 중 적어도 하나는 보내 주세요. 둘 다 보내셔도 좋아요.",
+          formFileType: "<b>이미지 파일만 선택할 수 있어요:</b> 사진이나 새해 아트를 선택해 주세요.",
           quote: "“이 크리스마스의 마법이, 우리가 세계 곳곳에 떨어져 있어도 같은 마음을 나눌 수 있다는 사실을 떠올리게 해주길 바랍니다.”",
           cdNow: "지금이에요! ✨",
           cdDayUnit: function (d) { return "일 · "; },
@@ -624,22 +636,22 @@
           langLabel: "Language",
           backHome: "← Home",
           expAria: "Our New Year — the Eldorphins' sky of wishes",
-          expSub: "the Eldorphins' sky of wishes",
-          intro1: "To welcome the new year, we prepared a whole sky for you, Capi. Each star holds an Eldorphin's art and wish for your new cycle.",
-          intro2: "As you touch each star, may you feel the hope, the love and the cheering of those who walk beside you — today and in all the days to come.",
+          expSub: "The Eldorphins' sky of wishes",
+          intro1: "To welcome the new year, we prepared a whole sky for you, Capi. Each star holds an Eldorphin's art and a wish for the year ahead.",
+          intro2: "As you touch each star, may you feel the hope, the love and the support of everyone who walks beside you — today and in all the days to come.",
           intro3: "Happy New Year, Capi! With love, your Eldorphins. 🐬👑",
           teaserH: "Our sky is taking shape",
           teaserP: "The stars with the Eldorphins' art and wishes are being kept with love — they will only shine when it opens.",
-          teaserDate: "Opens on <b>December 30</b>, at midnight <b>Korea time</b>",
+          teaserDate: "Opens on <b>December 30</b> at midnight, <b>Korea time</b>",
           cdLabel: "until it opens",
-          skyNote: "The first Eldorphin stars will shine here.<br />Send your wish in the form below. ✨",
-          hint: "TOUCH A STAR TO BRING IT CLOSER. TOUCH IT AGAIN TO REVEAL THE WISH IT HOLDS. ✨",
+          skyNote: "The first Eldorphin stars will shine here.<br />Send your wish using the form below. ✨",
+          hint: "Touch a star to bring it closer. Touch it again to reveal the wish it holds. ✨",
           joinAria: "Send your New Year wish",
           joinH: "BE PART OF OUR SKY OF WISHES! 🐬👑",
           joinLead: "Our sky can have a star of yours, too! ✨",
           joinP2: "We are preparing a collective New Year gift for EL CAPITXN, and we want to gather every Eldorphin's wishes in this special sky.",
-          joinP3: "How about creating your own little dolphin in a New Year mood, together with a special message for Capi? Use your creativity and choose how you would like to represent her!",
-          joinP4: "Then fill in the details below, attach your art and send your message. Every contribution will be reviewed and, once approved, will earn its own star in our sky.",
+          joinP3: "How about creating your own little dolphin in a New Year mood, together with a special message for Capi? Use your creativity and choose how you would like her to look!",
+          joinP4: "Then add your name and send an image, a message, or both — at least one of them. Every contribution will be reviewed and, once approved, will earn its own star in our sky.",
           joinP5: "Don't know how to create an image, or prefer to join in another way? No problem! You can send just your message, and we will prepare a star to represent you.",
           joinP6: "We can't wait to see every star shine in this surprise for Capi! 🐬👑",
           fNameLabel: "Name or nickname",
@@ -650,10 +662,14 @@
           fMsgLabel: "Your New Year message",
           fMsgPh: "Write your message exactly as you want it to appear",
           sendBtn: "Send my wish",
-          approvalNote: "Every wish goes through approval before it shines in the sky — approval is separate from the Christmas tree.",
-          formStatus: "<b>Wish submissions open soon.</b><br />They will be made through the community's official form (Google Forms), which keeps your photo and message together, safely, for approval before publishing. In this preview, the button is disabled and <b>nothing is sent</b>.",
-          formStatusUrl: "<b>Send it through the community's official form:</b> it keeps your photo and message together, safely — and every wish only shines in the sky after approval.",
-          formNotice: "<b>Submissions aren't open yet:</b> once the community's official form is connected to this page, you'll be able to send yours here. Nothing was sent now.",
+          approvalNote: "Every wish goes through approval before it shines in the sky — each experience is approved separately.",
+          formStatus: "<b>Send your wish right here.</b><br />Your name is required, plus <b>an image, a message, or both</b>. Nothing appears in the sky before it's approved.",
+          formSending: "<b>Sending your wish…</b> Just a moment.",
+          formSuccess: "<b>Sent successfully! 🤍</b><br />Thank you for taking part. Your wish will be reviewed before it shines in the sky.",
+          formError: "<b>We couldn't send it just now.</b><br />Everything you filled in is still here. Please check your connection and tap send again.",
+          formNameMissing: "<b>Just your name is missing:</b> please add your name or nickname to send.",
+          formNeedOne: "<b>Almost there:</b> please send an image, a message, or both — at least one is needed.",
+          formFileType: "<b>Image files only:</b> please choose a photo or a piece of New Year art.",
           quote: "“May the magic of this Christmas remind us that, even while we are in different places around the world, we can share the same love.”",
           cdNow: "It's time! ✨",
           cdDayUnit: function (d) { return d === 1 ? " day · " : " days · "; },
@@ -673,8 +689,8 @@
           langLabel: "Idioma",
           backHome: "← Página inicial",
           expAria: "Our New Year — o céu de desejos das Eldorphins",
-          expSub: "o céu de desejos das Eldorphins",
-          intro1: "Para receber o novo ano, preparamos um céu inteiro para você, Capi. Cada estrela guarda a arte e o desejo de uma Eldorphin para o seu novo ciclo.",
+          expSub: "O céu de desejos das Eldorphins",
+          intro1: "Para receber o novo ano, preparamos um céu inteiro para você, Capi. Cada estrela guarda a arte e o desejo de uma Eldorphin para o ano que começa.",
           intro2: "Que, ao tocar em cada estrela, você sinta a esperança, o carinho e a torcida de quem caminha ao seu lado — hoje e em todos os dias que virão.",
           intro3: "Feliz Ano Novo, Capi! Com carinho, suas Eldorphins. 🐬👑",
           teaserH: "Nosso céu está se formando",
@@ -682,13 +698,13 @@
           teaserDate: "Abertura em <b>30 de dezembro</b>, à meia-noite no <b>horário da Coreia</b>",
           cdLabel: "para a abertura",
           skyNote: "As primeiras estrelas das Eldorphins vão brilhar aqui.<br />Envie o seu desejo no formulário abaixo. ✨",
-          hint: "TOQUE EM UMA ESTRELA PARA TRAZÊ-LA PARA PERTO. TOQUE NOVAMENTE PARA REVELAR O DESEJO QUE ELA GUARDA. ✨",
+          hint: "Toque em uma estrela para trazê-la para perto. Toque novamente para revelar o desejo que ela guarda. ✨",
           joinAria: "Envie o seu desejo de Ano Novo",
           joinH: "FAÇA PARTE DO NOSSO CÉU DE DESEJOS! 🐬👑",
           joinLead: "Nosso céu também pode ter uma estrela sua! ✨",
           joinP2: "Estamos preparando um presente coletivo de Ano Novo para o EL CAPITXN e queremos reunir os desejos de todas as Eldorphins nesse céu especial.",
           joinP3: "Que tal criar sua própria Golfinha em clima de Ano Novo e acompanhá-la de uma mensagem especial para o Capi? Você pode usar sua criatividade e escolher como gostaria de representá-la!",
-          joinP4: "Depois, preencha as informações abaixo, anexe sua arte e envie sua mensagem. Cada contribuição será revisada e, após a aprovação, ganhará sua própria estrela no nosso céu.",
+          joinP4: "Depois, informe seu nome e envie uma imagem, uma mensagem ou os dois — pelo menos um deles. Cada contribuição será revisada e, após a aprovação, ganhará sua própria estrela no nosso céu.",
           joinP5: "Não sabe criar uma imagem ou prefere participar de outra forma? Não tem problema! Você pode enviar apenas sua mensagem, e nós cuidaremos de preparar uma estrela para representá-la.",
           joinP6: "Mal podemos esperar para ver cada estrela brilhar nessa surpresa para o Capi! 🐬👑",
           fNameLabel: "Nome ou apelido",
@@ -699,10 +715,14 @@
           fMsgLabel: "Sua mensagem de Ano Novo",
           fMsgPh: "Escreva sua mensagem exatamente como quer que ela apareça",
           sendBtn: "Enviar meu desejo",
-          approvalNote: "Cada desejo passa por aprovação antes de brilhar no céu — a aprovação é separada da árvore de Natal.",
-          formStatus: "<b>O envio de desejos abre em breve.</b><br />Ele será feito pelo formulário oficial da comunidade (Google Forms), que guarda a sua foto e a sua mensagem juntas, com segurança, para aprovação antes da publicação. Nesta prévia, o botão está desativado e <b>nada é enviado</b>.",
-          formStatusUrl: "<b>Envie pelo formulário oficial da comunidade:</b> ele guarda a sua foto e a sua mensagem juntas, com segurança — e cada desejo só brilha no céu depois de aprovado.",
-          formNotice: "<b>O envio ainda não está aberto:</b> quando o formulário oficial da comunidade for conectado a esta página, você poderá enviar por aqui. Nada foi enviado agora.",
+          approvalNote: "Cada desejo passa por aprovação antes de brilhar no céu — a aprovação de cada experiência é feita separadamente.",
+          formStatus: "<b>Envie seu desejo por aqui mesmo.</b><br />Seu nome é obrigatório, junto com <b>uma imagem, uma mensagem ou os dois</b>. Nada aparece no céu antes de ser aprovado.",
+          formSending: "<b>Enviando seu desejo…</b> Só um instante.",
+          formSuccess: "<b>Envio realizado com sucesso! 🤍</b><br />Obrigada pela sua participação. Seu desejo será revisado antes de brilhar no céu.",
+          formError: "<b>Não consegui enviar agora.</b><br />Suas informações continuam preenchidas aqui. Confira sua conexão e toque em enviar de novo.",
+          formNameMissing: "<b>Falta só o seu nome:</b> informe seu nome ou apelido para enviar.",
+          formNeedOne: "<b>Falta só um pouquinho:</b> envie uma imagem, uma mensagem ou os dois — pelo menos um deles é necessário.",
+          formFileType: "<b>Só arquivos de imagem:</b> escolha uma fotografia ou uma arte de Ano Novo.",
           quote: "“Que a magia deste Natal nos lembre que, mesmo estando em diferentes lugares do mundo, podemos compartilhar o mesmo carinho.”",
           cdNow: "É agora! ✨",
           cdDayUnit: function (d) { return d === 1 ? " dia · " : " dias · "; },
@@ -1183,44 +1203,133 @@
       })();
 
       /* ----- Formulário de participação (Ano Novo) -----
-         Sem link oficial conectado, o botão fica desativado e o
-         aviso .form-status (sempre visível) explica a situação.
-         Com a URL preenchida, o botão é ativado e abre o formulário
-         oficial (Google Forms) em nova aba. */
-      var NEW_YEAR_FORM_URL = "";   /* formulário oficial — Ano Novo */
+         O envio acontece aqui mesmo, dentro do site, nesta seção:
+         o nome é obrigatório; imagem e mensagem são opcionais
+         cada uma, mas pelo menos uma das duas precisa ser enviada
+         (só imagem, só mensagem ou os dois). Os dados vão para o
+         backend de teste (Apps Script na conta da fanpage), que
+         guarda tudo junto para aprovação antes de aparecer.
+         O sucesso só aparece depois da resposta {ok:true} do
+         backend; se algo falhar, o aviso é honesto e tudo o que
+         foi preenchido continua no formulário para tentar de novo.
+         O corpo vai como text/plain para não disparar preflight. */
+      var SUBMIT_URL = "https://script.google.com/macros/s/AKfycby2qOxUIu9q8VJ33nd1nU14KHZSBuxLA3Wh7ngyfhBnVDRGjf0bh8QV4Rh28PR0c8tC/exec";
 
       (function setupForm() {
         var form = document.getElementById("nyForm");
         if (!form) return;
-        var url = NEW_YEAR_FORM_URL;
-        var sendBtn = form.querySelector(".send");
-        var status = form.querySelector(".form-status");
         var notice = form.querySelector(".form-notice");
+        var sendBtn = form.querySelector(".send");
         var photoInput = form.querySelector('input[type="file"]');
         var photoName = form.querySelector(".pick-name");
         var photoPreview = form.querySelector(".pick-preview");
+        var sending = false;
 
-        if (url) {
-          sendBtn.disabled = false;
-          status.innerHTML = T.formStatusUrl;
+        function showNotice(key) {
+          notice.innerHTML = T[key];
+          notice.setAttribute("data-notice-key", key);
+          notice.classList.add("show");
+          notice.classList.toggle("success", key === "formSuccess");
+          if (key === "formSuccess") {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            notice.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+          }
         }
+        var previewUrl = null;
         if (photoInput) {
           photoInput.addEventListener("change", function () {
             var f = photoInput.files && photoInput.files[0];
             if (!f) return;
+            if (f.type && f.type.indexOf("image/") !== 0) {
+              photoInput.value = "";
+              showNotice("formFileType");
+              return;
+            }
             photoName.textContent = f.name;
-            photoPreview.src = URL.createObjectURL(f);
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = URL.createObjectURL(f);
+            photoPreview.src = previewUrl;
             photoPreview.style.display = "block";
+          });
+        }
+        function finishSending() {
+          sending = false;
+          if (sendBtn) sendBtn.disabled = false;
+        }
+        function sendPayload(payload) {
+          fetch(SUBMIT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            return res.text();
+          }).then(function (text) {
+            var data = null;
+            try { data = JSON.parse(text); } catch (e) { /* resposta inesperada */ }
+            finishSending();
+            if (data && data.ok === true) {
+              form.reset();
+              if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+              photoPreview.removeAttribute("src");
+              photoPreview.style.display = "none";
+              photoName.textContent = T.pickNone;
+              showNotice("formSuccess");
+            } else {
+              showNotice("formError");
+            }
+          }).catch(function () {
+            finishSending();
+            showNotice("formError");
           });
         }
         form.addEventListener("submit", function (ev) {
           ev.preventDefault();
-          if (url) {
-            window.open(url, "_blank", "noopener");
+          if (sending) return;
+          var nameField = form.querySelector('input[type="text"]');
+          var msgField = form.querySelector("textarea");
+          var file = photoInput && photoInput.files && photoInput.files[0];
+          /* Nome é obrigatório. Imagem e mensagem são opcionais
+             cada uma, mas pelo menos uma das duas precisa ir:
+             dá para enviar só a imagem, só a mensagem ou os dois. */
+          if (!nameField.value.trim()) {
+            showNotice("formNameMissing");
+            nameField.focus();
             return;
           }
-          notice.innerHTML = T.formNotice;
-          notice.classList.add("show");
+          if (!file && !msgField.value.trim()) {
+            showNotice("formNeedOne");
+            msgField.focus();
+            return;
+          }
+          var payload = {
+            experience: "ano-novo",
+            name: nameField.value.trim(),
+            message: msgField.value.trim(),
+            lang: LANG
+          };
+          sending = true;
+          if (sendBtn) sendBtn.disabled = true;
+          showNotice("formSending");
+          if (!file) {
+            sendPayload(payload);
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function () {
+            var result = String(reader.result || "");
+            var comma = result.indexOf(",");
+            payload.photo = {
+              name: file.name,
+              mime: file.type || "image/jpeg",
+              base64: comma >= 0 ? result.slice(comma + 1) : result
+            };
+            sendPayload(payload);
+          };
+          reader.onerror = function () {
+            finishSending();
+            showNotice("formError");
+          };
+          reader.readAsDataURL(file);
         });
       })();
 
@@ -1247,8 +1356,7 @@
         document.querySelectorAll("[data-i18n-html]").forEach(function (n) {
           var k = n.getAttribute("data-i18n-html");
           if (typeof T[k] !== "string") return;
-          if (k === "formStatus" && NEW_YEAR_FORM_URL) n.innerHTML = T.formStatusUrl;
-          else n.innerHTML = T[k];
+          n.innerHTML = T[k];
         });
         document.querySelectorAll("[data-i18n-ph]").forEach(function (n) {
           var k = n.getAttribute("data-i18n-ph");
@@ -1263,6 +1371,11 @@
           b.classList.toggle("active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
+        var shownNotice = document.querySelector(".form-notice.show");
+        if (shownNotice) {
+          var nk = shownNotice.getAttribute("data-notice-key");
+          if (nk && typeof T[nk] === "string") shownNotice.innerHTML = T[nk];
+        }
         var back = document.getElementById("backHome");
         if (back) back.setAttribute("href", "../index.html?lang=" + lang);
         if (typeof tickGate === "function") tickGate();
