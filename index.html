@@ -324,7 +324,7 @@
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
       }
 
-      /* ---------- Controle do som (áudio do próprio vídeo) ----------
+      /* ---------- Controle do som (música de fundo da página) ----------
          Botão circular pequeno e discreto no CANTO SUPERIOR
          DIREITO da área da página: ele fica parado ali, na
          posição absoluta dentro da coluna da página — NÃO
@@ -479,10 +479,20 @@
       </header>
 
       <!-- Vídeo do Capi rodando como plano de fundo da área inicial.
-           O áudio de fundo da página é o áudio ORIGINAL deste vídeo:
-           ele toca em loop e o controle de som (botão pequeno no
-           canto superior direito da página, que se expande ao
-           toque) liga, desliga e ajusta o volume dele. -->
+           NESTA PRÉVIA o vídeo é SOMENTE IMAGEM: o arquivo
+           capi-video.mp4 não tem mais faixa de áudio nenhuma —
+           a faixa foi removida do arquivo, então o vídeo não
+           consegue emitir som em nenhum navegador, e a música
+           nunca toca dobrada por cima de si mesma. O som de
+           fundo da página é a música de Natal escolhida pela
+           Jamila — "Merry Christmas", de Ed Sheeran e Elton
+           John (assets/musica-natal.m4a) — totalmente
+           independente do vídeo, tocando em loop CONTÍNUO e
+           SEM EMENDA: quando o trecho termina, o som recomeça na
+           mesma hora, sem travada e sem pausa, sem precisar tocar
+           em nada nem reiniciar. O controle de som (botão pequeno
+           no canto superior direito da página, que se expande ao
+           toque) liga, desliga e ajusta o volume dessa faixa. -->
       <section class="video-bg" data-i18n-aria="videoLabel" aria-label="피아노를 연주하는 EL CAPITXN의 크리스마스 분위기 영상">
         <video id="capiVideo" autoplay muted loop playsinline preload="auto" poster="assets/capi-poster.jpg" aria-hidden="true">
           <source src="assets/capi-video.mp4" type="video/mp4" />
@@ -497,7 +507,7 @@
 
       <div class="page-end" aria-hidden="true"></div>
 
-      <!-- Controle do som de fundo (o áudio do vídeo), parado no
+      <!-- Controle do som de fundo (a música de Natal), parado no
            canto superior direito da área da página — dentro da
            coluna .page, em posição absoluta, sem acompanhar a
            rolagem e sem flutuar sobre o conteúdo: no estado
@@ -762,14 +772,33 @@
       }
 
       /* ------------------------------------------------------------
-         SOM DE FUNDO — o áudio ORIGINAL do vídeo do Capi.
-         O vídeo continua o mesmo, em loop; só o som dele passa a
-         ser ouvido como fundo da página. Na primeira visita, a
-         página tenta tocar já com som; se o navegador bloquear o
-         autoplay com áudio, o vídeo segue sem som e o controle no
-         canto superior direito pulsa discretamente — um toque (no
-         controle ou em qualquer lugar da página) libera o áudio,
-         que então continua tocando enquanto o visitante estiver
+         SOM DE FUNDO — "Merry Christmas", de Ed Sheeran e
+         Elton John, a música de Natal escolhida pela Jamila,
+         independente do vídeo.
+         NESTA PRÉVIA o vídeo é somente imagem: o arquivo
+         capi-video.mp4 NÃO TEM faixa de áudio (ela foi removida
+         do arquivo), então o vídeo não emite som em nenhum
+         navegador — acabou a sobreposição da música consigo
+         mesma. Quem se ouve como fundo da página é somente a
+         música de Natal (assets/musica-natal.m4a), tocada por
+         UM ÚNICO motor de cada vez: ou a Web Audio API, ou o
+         elemento de áudio do plano B — nunca os dois juntos.
+         O LOOP DO ÁUDIO É CONTÍNUO E SEM EMENDA: a faixa é
+         decodificada em memória e repetida como um buffer em
+         loop, com uma fusão curta (crossfade) preparada entre o
+         fim e o começo do trecho — o fim se dissolve no começo
+         sem corte seco, sem travada, sem pausa e sem silêncio
+         entre uma volta e outra, para sempre, sem o visitante
+         precisar reiniciar nada. Se a Web Audio falhar em algum
+         navegador, vale o plano B: a mesma faixa toca por um
+         elemento de áudio próprio, também em loop — e, antes de
+         ele começar, qualquer fonte do motor principal é parada,
+         para o som nunca sair dobrado. Na primeira visita, a
+         página tenta tocar já com som; se o navegador bloquear
+         o autoplay com áudio, o controle no canto superior
+         direito pulsa discretamente — um toque (no controle ou
+         em qualquer lugar da página) libera o áudio, que então
+         continua tocando em loop enquanto o visitante estiver
          no site.
          ------------------------------------------------------------ */
       (function soundDock() {
@@ -781,7 +810,151 @@
         var on = false;
         var userSet = false;
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        /* Loop do vídeo (a imagem) sempre ligado; o vídeo em si
+           fica sem som — quem toca o áudio é o motor abaixo. */
+        v.loop = true;
         v.volume = (vol ? vol.value : 80) / 100;
+
+        function currentVol() { return (vol ? vol.value : 80) / 100; }
+
+        /* --------------------------------------------------------
+           MOTOR DE ÁUDIO SEM EMENDA (Web Audio API)
+           A música de fundo é carregada uma vez e decodificada em
+           memória; antes de tocar, ela passa por makeLoopBuffer,
+           que funde o fim do trecho ao começo (crossfade curto):
+           o buffer resultante repete com loop = true de forma
+           exata, amostra a amostra, e a volta não tem corte seco
+           — sem a travada que o loop do elemento de vídeo fazia
+           ao voltar ao início. Só existe UMA fonte de som neste
+           motor, criada uma única vez e protegida contra
+           duplicidade; o volume do controle é o ganho (GainNode)
+           do motor, com subidas e descidas suaves ao ligar e
+           desligar.
+           Estados: idle → loading → ready; failed = plano B
+           (a faixa toca por um elemento de áudio próprio, e só
+           depois de a fonte do motor principal ser parada —
+           os dois nunca tocam ao mesmo tempo).
+           -------------------------------------------------------- */
+        var AC = window.AudioContext || window.webkitAudioContext;
+        var engine = { state: "idle", ctx: null, gain: null, source: null };
+
+        function applyAudioState() {
+          if (engine.state === "ready") {
+            v.muted = true; /* o vídeo nunca toca junto: sem som dobrado */
+            if (on) {
+              var rr = engine.ctx.resume();
+              if (rr && rr.catch) rr.catch(function () { /* libera no próximo toque */ });
+              engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.08);
+            } else {
+              engine.gain.gain.setTargetAtTime(0, engine.ctx.currentTime, 0.05);
+            }
+          } else if (engine.state === "failed") {
+            /* Plano B: a faixa separada toca por um elemento de
+               áudio próprio, também em loop — o vídeo continua
+               sempre sem som. */
+            v.muted = true;
+            if (fallbackAudio) {
+              fallbackAudio.volume = currentVol();
+              if (on) {
+                var fp = fallbackAudio.play();
+                if (fp && fp.catch) fp.catch(function () { /* libera no próximo toque */ });
+              } else {
+                fallbackAudio.pause();
+              }
+            }
+          }
+        }
+        var fallbackAudio = null;
+        function engineFailed() {
+          if (engine.state !== "failed") {
+            engine.state = "failed";
+            /* Antes do plano B, para qualquer fonte do motor
+               principal: os dois nunca tocam juntos, então a
+               música não sai dobrada/sobreposta. */
+            if (engine.source) {
+              try { engine.source.stop(); } catch (e) { /* já parada */ }
+              try { engine.source.disconnect(); } catch (e) { /* já desligada */ }
+              engine.source = null;
+            }
+            if (!fallbackAudio) {
+              try {
+                fallbackAudio = new Audio("assets/musica-natal.m4a");
+                fallbackAudio.loop = true;
+                fallbackAudio.preload = "auto";
+              } catch (e) { fallbackAudio = null; }
+            }
+          }
+          applyAudioState();
+        }
+        /* Prepara o buffer do loop: funde os últimos ~0,45 s do
+           trecho ao começo dele, com curvas de potência igual
+           (seno/cosseno). O buffer resultante é um pouco mais
+           curto que o original e repete sem corte: na volta, o
+           que se ouve é a transição já misturada — sem travada,
+           sem clique e sem a sensação de a música pular ou se
+           sobrepor a si mesma. */
+        function makeLoopBuffer(audioBuf) {
+          try {
+            var sr = audioBuf.sampleRate;
+            var len = audioBuf.length;
+            var fade = Math.min(Math.floor(0.45 * sr), Math.floor(len / 4));
+            if (fade <= 0 || !engine.ctx) return audioBuf;
+            var outLen = len - fade;
+            var out = engine.ctx.createBuffer(audioBuf.numberOfChannels, outLen, sr);
+            for (var c = 0; c < audioBuf.numberOfChannels; c++) {
+              var inD = audioBuf.getChannelData(c);
+              var outD = out.getChannelData(c);
+              for (var i = 0; i < outLen; i++) {
+                if (i < fade) {
+                  var t = i / fade;
+                  var gHead = Math.sin(t * Math.PI / 2);
+                  var gTail = Math.cos(t * Math.PI / 2);
+                  outD[i] = inD[i] * gHead + inD[outLen + i] * gTail;
+                } else {
+                  outD[i] = inD[i];
+                }
+              }
+            }
+            return out;
+          } catch (e) { return audioBuf; }
+        }
+        function decodeAndStart(buf) {
+          engine.ctx.decodeAudioData(buf, function (audioBuf) {
+            /* Proteções contra som dobrado: se o plano B já
+               assumiu, ou se já existe uma fonte tocando, esta
+               decodificação tardia não cria outra fonte. */
+            if (engine.state === "failed" || engine.source) return;
+            var src = engine.ctx.createBufferSource();
+            src.buffer = makeLoopBuffer(audioBuf);
+            src.loop = true; /* o loop exato e já fundido: sem travada no fim */
+            src.connect(engine.gain);
+            src.start(0);
+            engine.source = src;
+            engine.state = "ready";
+            applyAudioState();
+          }, function () {
+            /* A faixa não decodificou: plano B, a mesma faixa
+               pelo elemento de áudio próprio, em loop. */
+            engineFailed();
+          });
+        }
+        function engineStart() {
+          if (!AC) { engineFailed(); return; }
+          if (engine.state === "loading" || engine.state === "ready" || engine.state === "failed") return;
+          engine.state = "loading";
+          try {
+            engine.ctx = new AC();
+            engine.gain = engine.ctx.createGain();
+            engine.gain.gain.value = 0;
+            engine.gain.connect(engine.ctx.destination);
+            var cr = engine.ctx.resume();
+            if (cr && cr.catch) cr.catch(function () { /* autoplay: libera no primeiro toque */ });
+          } catch (e) { engineFailed(); return; }
+          fetch("assets/musica-natal.m4a").then(function (r) {
+            if (!r.ok) throw new Error("audio indisponível");
+            return r.arrayBuffer();
+          }).then(decodeAndStart).catch(engineFailed);
+        }
 
         function render() {
           dock.classList.toggle("on", on);
@@ -795,13 +968,14 @@
         function setOn(next, byUser) {
           if (byUser) userSet = true;
           on = next;
-          v.muted = !next;
+          v.loop = true;
           if (next) {
-            v.volume = (vol ? vol.value : 80) / 100;
+            engineStart();
+            dock.classList.remove("invite");
             var p = v.play();
             if (p && p.catch) p.catch(function () { /* o pôster continua visível */ });
-            dock.classList.remove("invite");
           }
+          applyAudioState();
           render();
         }
 
@@ -825,7 +999,10 @@
         btn.addEventListener("click", function () { setOn(!on, true); expandDock(); });
         if (vol) {
           vol.addEventListener("input", function () {
-            v.volume = vol.value / 100;
+            if (fallbackAudio) fallbackAudio.volume = vol.value / 100;
+            if (engine.state === "ready" && on) {
+              engine.gain.gain.setTargetAtTime(vol.value / 100, engine.ctx.currentTime, 0.03);
+            }
             if (+vol.value > 0 && !on) setOn(true, true);
             else if (+vol.value === 0 && on) setOn(false, true);
             scheduleCollapse();
@@ -834,40 +1011,78 @@
         }
 
         if (reduced) {
-          /* Movimento reduzido: mantém o comportamento de antes —
-             vídeo pausado, com os controles nativos (que incluem
-             o som) — e o controle flutuante fica oculto. */
+          /* Movimento reduzido: o vídeo fica pausado e sempre
+             sem som — sem controles nativos, para ele nunca
+             emitir áudio. O controle de som continua visível e
+             comanda somente a música de fundo da página. */
           v.removeAttribute("autoplay");
+          v.muted = true;
           v.pause();
-          v.setAttribute("controls", "");
-          v.removeAttribute("aria-hidden");
-          dock.hidden = true;
           render();
           return;
         }
 
-        /* Tentativa de autoplay COM som */
-        function fallbackMuted() {
-          v.muted = true;
-          on = false;
-          var q = v.play();
-          if (q && q.catch) q.catch(function () { /* autoplay bloqueado: o pôster fica visível */ });
-          dock.classList.add("invite");
-          render();
+        /* --------------------------------------------------------
+           LOOP DA IMAGEM — o vídeo repete para sempre, sem
+           precisar reiniciar, pelo loop nativo do próprio
+           elemento. O áudio NÃO depende deste loop: ele toca no
+           motor sem emenda acima. Duas proteções discretas, sem
+           brigar com o navegador:
+           1) se algum navegador disparar "ended" em vez de
+              repetir, o vídeo volta ao início na hora;
+           2) ao voltar para a aba/página, se o vídeo estiver
+              pausado, ele retoma do mesmo jeito.
+           NÃO há mais retomada automática a cada "pause": em
+           alguns celulares essa briga de pausar/retomar a cada
+           pausa do navegador fazia a imagem travar em ciclos.
+           O vídeo é sempre sem som — o arquivo nem tem faixa
+           de áudio —, com o motor ativo ou no plano B: quem
+           toca é só a música de fundo separada, uma única vez.
+           -------------------------------------------------------- */
+        function resumeLoop() {
+          v.loop = true;
+          v.muted = true; /* reforço: o arquivo do vídeo nem tem áudio */
+          var rp = v.play();
+          if (rp && rp.catch) rp.catch(function () { /* tenta de novo no próximo fim/retorno */ });
         }
-        v.muted = false;
-        v.volume = (vol ? vol.value : 80) / 100;
-        var p0 = v.play();
-        if (p0 && p0.then) {
-          p0.then(function () {
-            setTimeout(function () {
-              if (v.paused || v.muted) fallbackMuted();
-              else { on = true; render(); }
-            }, 350);
-          }).catch(fallbackMuted);
-        } else {
-          fallbackMuted();
+        function restartLoop() {
+          try { v.currentTime = 0; } catch (e) { /* ainda sem mídia: o play abaixo resolve */ }
+          resumeLoop();
         }
+        v.addEventListener("ended", restartLoop);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden && v.paused) resumeLoop();
+        });
+
+        /* Vídeo: autoplay sempre SEM som — permitido em qualquer
+           navegador. Quem toca o áudio é o motor sem emenda. */
+        v.muted = true;
+        var pv = v.play();
+        if (pv && pv.catch) pv.catch(function () { /* o pôster continua visível */ });
+
+        /* Tentativa de autoplay COM som: o motor carrega a faixa
+           e tenta liberar o contexto de áudio. Se o navegador
+           permitir, o som já começa tocando em loop; se bloquear
+           (contexto suspenso), o vídeo segue em silêncio e o
+           controle pulsa discretamente — um toque libera o
+           áudio, que então toca em loop sem emenda enquanto o
+           visitante estiver no site. */
+        engineStart();
+        (function tryAutoplaySound() {
+          if (engine.state === "failed") return;
+          if (!engine.ctx) { setTimeout(tryAutoplaySound, 120); return; }
+          var pr = engine.ctx.resume();
+          function check() {
+            if (engine.state === "failed" || userSet) return;
+            if (engine.ctx.state === "running") {
+              if (!on) { on = true; applyAudioState(); render(); }
+            } else {
+              dock.classList.add("invite");
+            }
+          }
+          if (pr && pr.then) pr.then(function () { setTimeout(check, 80); });
+          else setTimeout(check, 80);
+        })();
 
         /* Primeiro toque ou tecla em qualquer lugar da página
            também libera o som — a menos que o visitante já o
