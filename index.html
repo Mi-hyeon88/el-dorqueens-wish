@@ -2345,6 +2345,10 @@
           a.setAttribute("href", base + "?lang=" + lang);
         });
         if (window.__soundRender) window.__soundRender();
+        /* Trocar o idioma nunca libera o som do vídeo do Capi
+           no computador: ele fica no mudo porque o site já
+           roda outra música. */
+        if (window.__keepVideoMuted) window.__keepVideoMuted();
         tickGate();
       }
 
@@ -2518,6 +2522,28 @@
            fica sem som — quem toca o áudio é o motor abaixo. */
         v.loop = true;
         v.volume = (vol ? vol.value : 80) / 100;
+        /* Trava do mudo SOMENTE no computador (aprovado em
+           12/12/2026): o vídeo do Capi fica sempre no mudo,
+           porque o site já roda outra música. A trava reaplica
+           o mudo em toda oportunidade — inclusive ao trocar o
+           idioma no topo, que era quando o som escapava — e o
+           volume fica em zero como segunda trava. No celular,
+           nada muda: a guarda de largura faz a função voltar
+           sem tocar em nada. */
+        function keepVideoMuted() {
+          if (!window.matchMedia("(min-width: 641px)").matches) return;
+          v.muted = true;
+          v.defaultMuted = true;
+          v.volume = 0;
+          v.setAttribute("muted", "");
+        }
+        window.__keepVideoMuted = keepVideoMuted;
+        keepVideoMuted();
+        /* Se qualquer coisa tentar tirar o mudo no computador,
+           ele volta na hora. */
+        v.addEventListener("volumechange", function () {
+          if (!v.muted || v.volume !== 0) keepVideoMuted();
+        });
 
         function currentVol() { return (vol ? vol.value : 80) / 100; }
 
@@ -2670,6 +2696,7 @@
         window.__soundRender = render;
 
         function setOn(next, byUser) {
+          keepVideoMuted();
           if (byUser) userSet = true;
           on = next;
           v.loop = true;
@@ -2700,7 +2727,13 @@
           scheduleCollapse();
         }
 
-        btn.addEventListener("click", function () { setOn(!on, true); expandDock(); });
+        btn.addEventListener("click", function () {
+          /* Este botão comanda só a música de fundo; o vídeo
+             do Capi continua no mudo no computador. */
+          keepVideoMuted();
+          setOn(!on, true);
+          expandDock();
+        });
         if (vol) {
           vol.addEventListener("input", function () {
             if (fallbackAudio) fallbackAudio.volume = vol.value / 100;
@@ -2744,6 +2777,7 @@
            toca é só a música de fundo separada, uma única vez.
            -------------------------------------------------------- */
         function resumeLoop() {
+          keepVideoMuted();
           v.loop = true;
           v.muted = true; /* reforço: o arquivo do vídeo nem tem áudio */
           var rp = v.play();
@@ -2754,6 +2788,11 @@
           resumeLoop();
         }
         v.addEventListener("ended", restartLoop);
+        /* Rede de segurança no computador: o mudo do vídeo é
+           conferido a cada 2 segundos, para o som nunca
+           escapar. No celular, a guarda faz isto não ter
+           efeito nenhum. */
+        setInterval(keepVideoMuted, 2000);
         document.addEventListener("visibilitychange", function () {
           if (!document.hidden && v.paused) resumeLoop();
         });
