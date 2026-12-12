@@ -551,6 +551,39 @@
         .door .door-date { font-size: 0.51rem; max-width: 172px; margin-left: auto; margin-right: auto; white-space: normal; text-align: center; text-wrap: balance; }
         .door .door-status { font-size: 0.48rem; margin: 4px 0 7px; }
         .door .door-go { font-size: 0.48rem; padding: 5px 12px; }
+        /* Cards: distribuição interna aprovada na prévia em
+           12/12/2026 (somente computador). Tamanho externo
+           mantido (~293 x 301 px cada, fileira de 596 px);
+           imagem interna mais baixa e palavras redistribuídas
+           ocupando a largura do card. */
+        .doors { max-width: 596px; gap: 10px; margin-top: 10px; }
+        .doors .door { height: 301px; min-height: 301px; max-height: 301px; }
+        .doors .door.newyear { animation-delay: 0s; }
+        .doors .door .door-media { aspect-ratio: auto; height: 136px; }
+        .doors .door.xmas .door-media img { object-position: 50% 34%; }
+        .doors .door.newyear .door-media img { object-position: 50% 32%; }
+        .doors .door .door-body { padding: 9px 14px 10px; }
+        .doors .door h3 {
+          font-size: 1.004rem; letter-spacing: .2em; text-indent: .2em;
+          line-height: 1.28; margin-bottom: 2px;
+        }
+        .doors .door .door-sub {
+          font-size: .837rem; letter-spacing: .05em; text-indent: .05em; line-height: 1.45;
+        }
+        .doors .door .door-date {
+          font-size: .744rem; letter-spacing: .02em; margin-top: 5px;
+          line-height: 1.5; max-width: 260px; text-wrap: balance;
+        }
+        .doors .door .door-status {
+          font-size: .614rem; letter-spacing: .2em; text-indent: .2em;
+          line-height: 1.45; margin: 5px 0 7px;
+        }
+        .doors .door .door-go {
+          font-size: .614rem; letter-spacing: .28em; text-indent: .28em; line-height: 1.2;
+          padding: 6px 34px; min-width: 184px; text-align: center;
+        }
+        html[lang="ko"] .doors .door .door-status { letter-spacing: .05em; text-indent: .05em; }
+        html[lang="ko"] .doors .door .door-go { letter-spacing: .08em; text-indent: .08em; }
         .video-bg {
           width: min(94vw, 596px);
           height: auto; min-height: 0;
