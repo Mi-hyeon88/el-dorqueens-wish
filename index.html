@@ -519,6 +519,56 @@
         .sound-dock.expanded .sound-vol { height: 56px; margin-top: 7px; }
       }
 
+      /* ---------- Computador: ajustes aprovados em 12/12/2026 ----------
+         SOMENTE desktop (min-width: 641px); o celular não muda.
+         Cards menores (~293 px cada, fileira de 596 px), vídeo
+         do Capi alinhado à fileira dos cards na proporção nativa
+         e legendas do topo maiores, sem fundo/borda/cantos. */
+      @media (min-width: 641px) {
+        .lang-switch {
+          background: none; border: 0; border-radius: 0;
+          font-size: 1rem; letter-spacing: 0.2em;
+        }
+        .lang-switch button {
+          background: none; border: 0; border-radius: 0;
+          padding: 4px 8px; min-height: 2rem; font-weight: 600;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 10, 30, 0.75), 0 2px 18px rgba(0, 0, 0, 0.6);
+        }
+        .lang-switch button.active {
+          color: var(--gold-soft); font-weight: 700;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 10, 30, 0.75), 0 2px 18px rgba(0, 0, 0, 0.6);
+        }
+        .lang-switch button.active::after { width: 32px; bottom: 2px; }
+        .lang-switch .sep {
+          color: rgba(255, 255, 255, 0.8); font-weight: 600;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 10, 30, 0.75);
+        }
+        .doors { max-width: 596px; gap: 10px; }
+        .door { border-radius: 14px; }
+        .door .door-body { padding: 7px 10px 9px; }
+        .door h3 { font-size: 0.71rem; }
+        .door .door-sub { font-size: 0.58rem; }
+        .door .door-date { font-size: 0.51rem; max-width: 222px; margin-left: auto; margin-right: auto; }
+        .door .door-status { font-size: 0.48rem; margin: 4px 0 7px; }
+        .door .door-go { font-size: 0.48rem; padding: 5px 12px; }
+        .video-bg {
+          width: min(94vw, 596px);
+          height: auto; min-height: 0;
+          aspect-ratio: 848 / 478;
+          border-color: rgba(217, 178, 106, 0.45);
+        }
+        .video-bg video { object-position: 50% 50%; }
+        .video-bg .video-scrim {
+          background:
+            linear-gradient(180deg, rgba(3, 12, 26, 0.22) 0%, rgba(3, 12, 26, 0.02) 30%, rgba(3, 12, 26, 0.08) 55%, rgba(2, 8, 20, 0.82) 100%),
+            radial-gradient(120% 90% at 50% 100%, rgba(2, 8, 20, 0.3), transparent 60%);
+        }
+        .video-bg .video-caption { padding: 10px 12px 12px; }
+        .video-caption .quote { font-size: 0.92rem; }
+        .video-caption .merry { font-size: 1.12rem; }
+        .video-caption .sign { font-size: 0.72rem; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .door { animation: none; }
@@ -2680,6 +2730,15 @@
         v.muted = true;
         var pv = v.play();
         if (pv && pv.catch) pv.catch(function () { /* o pôster continua visível */ });
+        /* Computador: reforço discreto do autoplay mudo do vídeo
+           (aprovado em 12/12/2026) — se ele nascer pausado no PC,
+           tenta retomar quando a mídia estiver pronta e mais duas
+           vezes logo em seguida. No celular, nada muda. */
+        if (window.matchMedia("(min-width: 641px)").matches) {
+          v.addEventListener("canplay", function () { if (v.paused) resumeLoop(); });
+          setTimeout(function () { if (v.paused) resumeLoop(); }, 600);
+          setTimeout(function () { if (v.paused) resumeLoop(); }, 1800);
+        }
 
         /* Tentativa de autoplay COM som: o motor carrega a faixa
            e tenta liberar o contexto de áudio. Se o navegador
