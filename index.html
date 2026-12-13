@@ -516,7 +516,7 @@
         .sound-btn { width: 26px; height: 26px; }
         .sound-btn svg { width: 15px; height: 15px; }
         .sound-vol { width: 16px; }
-        .sound-dock.expanded .sound-vol { height: 56px; margin-top: 7px; }
+        .sound-dock.expanded .sound-vol { height: 96px; margin-top: 7px; }
       }
 
       /* ---------- Computador: ajustes aprovados em 12/12/2026 ----------
@@ -1951,7 +1951,7 @@
             </g>
           </svg>
         </button>
-        <input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="80" data-i18n-aria="volumeLabel" aria-label="볼륨" />
+        <input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="50" data-i18n-aria="volumeLabel" aria-label="볼륨" />
       </div>
     </div>
 
@@ -2517,6 +2517,13 @@
         if (!v || !dock || !btn) return;
         var on = false;
         var userSet = false;
+        /* Verdadeiro somente quando a música foi pausada porque
+           a pessoa saiu da página (escondeu a aba, trocou de
+           aplicativo ou a página foi guardada no cache de
+           retorno). É o que autoriza retomar ao voltar — se a
+           pessoa desligou no botão, isto fica falso e nada
+           religa sozinho. */
+        var pausedByExit = false;
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         /* Loop do vídeo (a imagem) sempre ligado; o vídeo em si
            fica sem som — quem toca o áudio é o motor abaixo. */
@@ -2545,7 +2552,15 @@
           if (!v.muted || v.volume !== 0) keepVideoMuted();
         });
 
-        function currentVol() { return (vol ? vol.value : 80) / 100; }
+        /* Volume de fundo de verdade: o controle mapeia para
+           ganho = 0,5 x (valor/100)^2 — padrão 50 vira 0,125,
+           e mesmo no máximo o ganho é 0,5. A curva quadrada
+           faz a metade de baixo do controle abaixar de
+           verdade, em vez de continuar alta. */
+        function currentVol() {
+          var x = (vol ? +vol.value : 50) / 100;
+          return 0.5 * x * x;
+        }
 
         /* --------------------------------------------------------
            MOTOR DE ÁUDIO SEM EMENDA (Web Audio API)
@@ -2571,10 +2586,19 @@
         function applyAudioState() {
           if (engine.state === "ready") {
             v.muted = true; /* o vídeo nunca toca junto: sem som dobrado */
-            if (on) {
+            if (on && !document.hidden) {
               var rr = engine.ctx.resume();
               if (rr && rr.catch) rr.catch(function () { /* libera no próximo toque */ });
               engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.08);
+            } else if (on) {
+              /* Ligada, mas a página está escondida: não retoma
+                 em segundo plano; retoma quando a pessoa voltar. */
+              pausedByExit = true;
+              engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.08);
+              if (engine.ctx.state === "running") {
+                var sp = engine.ctx.suspend();
+                if (sp && sp.catch) sp.catch(function () { /* já suspenso */ });
+              }
             } else {
               engine.gain.gain.setTargetAtTime(0, engine.ctx.currentTime, 0.05);
             }
@@ -2585,10 +2609,11 @@
             v.muted = true;
             if (fallbackAudio) {
               fallbackAudio.volume = currentVol();
-              if (on) {
+              if (on && !document.hidden) {
                 var fp = fallbackAudio.play();
                 if (fp && fp.catch) fp.catch(function () { /* libera no próximo toque */ });
               } else {
+                if (on) pausedByExit = true;
                 fallbackAudio.pause();
               }
             }
@@ -2697,7 +2722,7 @@
 
         function setOn(next, byUser) {
           keepVideoMuted();
-          if (byUser) userSet = true;
+          if (byUser) { userSet = true; pausedByExit = false; }
           on = next;
           v.loop = true;
           if (next) {
@@ -2710,6 +2735,45 @@
           render();
         }
 
+        /* --------------------------------------------------------
+           PAUSA AO SAIR DA PÁGINA (celular e computador)
+           Antes, ninguém avisava o motor de áudio quando a
+           pessoa saía: no celular, a página ficava viva em
+           segundo plano e a música continuava tocando. Agora,
+           ao esconder a página (trocar de aplicativo/aba,
+           bloquear a tela) ou ao sair dela (pagehide, inclusive
+           quando ela é guardada no cache de retorno), a música
+           pausa de verdade — suspend() no motor principal e
+           pause() no plano B. Ao voltar, ela retoma somente se
+           estava ligada antes e a pessoa não a desligou no
+           botão (pausedByExit guarda exatamente isso).
+           -------------------------------------------------------- */
+        function pauseMusicOnExit() {
+          if (on) pausedByExit = true;
+          if (engine.ctx && engine.ctx.state === "running") {
+            var sp = engine.ctx.suspend();
+            if (sp && sp.catch) sp.catch(function () { /* já suspenso */ });
+          }
+          if (fallbackAudio) fallbackAudio.pause();
+        }
+        function resumeMusicOnReturn() {
+          if (!pausedByExit) return;
+          pausedByExit = false;
+          if (!on || document.hidden) return;
+          applyAudioState();
+        }
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) pauseMusicOnExit();
+          else resumeMusicOnReturn();
+        });
+        window.addEventListener("pagehide", pauseMusicOnExit);
+        window.addEventListener("pageshow", function (e) {
+          /* Retorno pelo cache do navegador (botão Voltar): a
+             página volta como estava; se a música estava
+             ligada, retoma. Na abertura normal, não faz nada. */
+          if (e.persisted && !document.hidden) resumeMusicOnReturn();
+        });
+
         /* Expansão do controle: recolhido, ele é só o botão com o
            ícone. Tocar no ícone expande suavemente e revela o
            volume na vertical; depois de alguns segundos sem
@@ -2718,6 +2782,8 @@
         var collapseTimer = null;
         function scheduleCollapse() {
           if (collapseTimer) clearTimeout(collapseTimer);
+          /* Recolhe depois de 4 segundos sem interação, no
+             celular e no computador, como era antes. */
           collapseTimer = setTimeout(function () {
             dock.classList.remove("expanded");
           }, 4000);
@@ -2736,9 +2802,9 @@
         });
         if (vol) {
           vol.addEventListener("input", function () {
-            if (fallbackAudio) fallbackAudio.volume = vol.value / 100;
+            if (fallbackAudio) fallbackAudio.volume = currentVol();
             if (engine.state === "ready" && on) {
-              engine.gain.gain.setTargetAtTime(vol.value / 100, engine.ctx.currentTime, 0.03);
+              engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.03);
             }
             if (+vol.value > 0 && !on) setOn(true, true);
             else if (+vol.value === 0 && on) setOn(false, true);
