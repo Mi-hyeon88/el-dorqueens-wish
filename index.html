@@ -7,16 +7,15 @@
     <link rel="icon" href="data:," />
     <link rel="preload" as="image" href="assets/fundo-oceano.jpg" />
     <title>DESEJO ELDORPHIN</title>
-    <meta property="og:title" content="DESEJO ELDORPHIN 🐬👑">
-    <meta property="og:description" content="OUR CHRISTMAS · OUR NEW YEAR — um presente das Eldorphins para o Capi">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mi-hyeon88.github.io/el-dorqueens-wish/">
-    <meta property="og:image" content="https://mi-hyeon88.github.io/el-dorqueens-wish/assets/og-preview.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://mi-hyeon88.github.io/el-dorqueens-wish/assets/og-preview.jpg">
-
+    <meta property="og:title" content="DESEJO ELDORPHIN 🐬👑" />
+    <meta property="og:description" content="OUR CHRISTMAS · OUR NEW YEAR — um presente das Eldorphins para o Capi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mi-hyeon88.github.io/el-dorqueens-wish/" />
+    <meta property="og:image" content="https://mi-hyeon88.github.io/el-dorqueens-wish/assets/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mi-hyeon88.github.io/el-dorqueens-wish/assets/og-preview.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -4869,6 +4868,113 @@
           }
         }
 
+      })();
+    </script>
+
+    <script>
+      /* ============================================================
+         ENVIOS ENCERRADOS — 20/12/2026, 15h00, horário de Brasília
+         Os DOIS formulários (OUR CHRISTMAS e OUR NEW YEAR) fecham
+         nesse instante: aviso nos três idiomas seguindo o seletor,
+         campos e botão desativados, nenhum envio possível e o
+         bloco de convite/instruções ("Faça parte..." + passos
+         1/2/3) ocultado nos dois.
+         Antes das 15h, nada muda. Aberturas inalteradas: 24/12 e
+         30/12 à meia-noite no horário da Coreia.
+         ============================================================ */
+      (function () {
+        var DEADLINE = new Date("2026-12-20T15:00:00-03:00").getTime();
+        var TEXTS = {
+          pt: {
+            title: "Envios encerrados",
+            btn: "Envios encerrados",
+            xmas: "O prazo para enviar mensagens terminou hoje, 20 de dezembro, às 15h (horário de Brasília). Obrigada a todas que participaram! 🐬👑 A árvore abre em 24 de dezembro, à meia-noite no horário da Coreia.",
+            ny: "O prazo para enviar mensagens terminou hoje, 20 de dezembro, às 15h (horário de Brasília). Obrigada a todas que participaram! 🐬👑 O céu de desejos abre em 30 de dezembro, à meia-noite no horário da Coreia."
+          },
+          en: {
+            title: "Submissions closed",
+            btn: "Submissions closed",
+            xmas: "The deadline to send messages ended today, December 20, at 3:00 PM (Brasília time). Thank you to everyone who took part! 🐬👑 The tree opens on December 24 at midnight, Korea time.",
+            ny: "The deadline to send messages ended today, December 20, at 3:00 PM (Brasília time). Thank you to everyone who took part! 🐬👑 The sky of wishes opens on December 30 at midnight, Korea time."
+          },
+          ko: {
+            title: "접수가 마감되었어요",
+            btn: "접수 마감",
+            xmas: "메시지 접수 기간이 오늘 12월 20일 오후 3시(브라질리아 시간)에 종료되었어요. 참여해 주신 모든 분들께 감사해요! 🐬👑 트리는 12월 24일 한국 시간 자정에 열립니다.",
+            ny: "메시지 접수 기간이 오늘 12월 20일 오후 3시(브라질리아 시간)에 종료되었어요. 참여해 주신 모든 분들께 감사해요! 🐬👑 소원의 하늘은 12월 30일 한국 시간 자정에 열립니다."
+          }
+        };
+        function currentLang() {
+          try {
+            var l = new URLSearchParams(window.location.search).get("lang");
+            if (l === "ko" || l === "en" || l === "pt") return l;
+            l = window.sessionStorage.getItem("eldorphin-lang");
+            if (l === "ko" || l === "en" || l === "pt") return l;
+          } catch (e) { /* segue no padrão */ }
+          return "ko";
+        }
+        function isClosed() { return Date.now() >= DEADLINE; }
+        var FORMS = [
+          { id: "giftForm", key: "xmas" },
+          { id: "nyForm", key: "ny" }
+        ];
+        function applyClosed() {
+          if (!isClosed()) return;
+          var t = TEXTS[currentLang()] || TEXTS.ko;
+          FORMS.forEach(function (cfg) {
+            var form = document.getElementById(cfg.id);
+            if (!form) return;
+            var notice = form.parentNode.querySelector(".closed-notice");
+            if (!notice) {
+              notice = document.createElement("div");
+              notice.className = "form-notice closed-notice show";
+              notice.setAttribute("role", "status");
+              form.parentNode.insertBefore(notice, form);
+            }
+            notice.innerHTML = "<b>" + t.title + "</b><br />" + t[cfg.key];
+            /* Convite e instruções saem junto com o fechamento:
+               título "Faça parte...", texto de convite, passos
+               1/2/3 e nota de revisão (mesmo bloco nos três
+               idiomas — o seletor só troca os textos). */
+            form.parentNode.querySelectorAll("h2, .join-copy").forEach(function (el) {
+              el.hidden = true;
+              el.style.display = "none";
+            });
+            form.querySelectorAll("input, textarea, button, select").forEach(function (el) {
+              el.disabled = true;
+            });
+            var pick = form.querySelector(".photo-pick");
+            if (pick) { pick.style.pointerEvents = "none"; pick.style.opacity = "0.55"; }
+            var btn = form.querySelector(".send");
+            if (btn) btn.textContent = t.btn;
+          });
+        }
+        /* Nenhum envio depois do prazo, mesmo se o relógio da
+           página ainda não tiver fechado o formulário. */
+        FORMS.forEach(function (cfg) {
+          var form = document.getElementById(cfg.id);
+          if (!form) return;
+          form.addEventListener("submit", function (ev) {
+            if (isClosed()) {
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+              applyClosed();
+            }
+          }, true);
+        });
+        /* Troca de idioma e abertura dos cards reaplicam os textos
+           do site; reaplica o encerramento logo depois. */
+        document.addEventListener("click", function () {
+          if (isClosed()) setTimeout(applyClosed, 0);
+        });
+        if (isClosed()) {
+          applyClosed();
+        } else {
+          /* Fecha sozinho às 15h, mesmo com a página aberta. */
+          var wait = DEADLINE - Date.now();
+          setTimeout(applyClosed, Math.min(wait + 250, 2147483647));
+          setInterval(function () { if (isClosed()) applyClosed(); }, 30000);
+        }
       })();
     </script>
     <script data-goatcounter="https://jamila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
