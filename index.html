@@ -1794,6 +1794,9 @@
       #homeMsg h2{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-weight:600;font-size:clamp(32px,6vw,52px);line-height:1.12;margin:0 0 14px;color:#fff;word-break:keep-all}
       #homeMsg p{font-size:clamp(16px,2.4vw,20px);line-height:1.55;font-weight:300;margin:0;color:rgba(246,239,225,.92);word-break:keep-all}
       html.non-phone-home #homeMsg{display:block}
+      /* Publish19: na homepage simplificada nao-celular, o icone de
+         musica permanece visivel e clicavel (nunca oculto). */
+      html.non-phone-home #homePage .sound-dock{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:60}
     </style>
   </head>
   <body>
@@ -2684,6 +2687,9 @@
         if (!v || !dock || !btn) return;
         var on = false;
         var userSet = false;
+        /* Publish19: homepage simplificada nao-celular mantem musica
+           e icone ativos; no celular, comportamento normal. */
+        var nonPhoneHome = document.documentElement.classList.contains("non-phone-home");
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         /* Loop do vídeo (a imagem) sempre ligado; o vídeo em si
            fica sem som — quem toca o áudio é o motor abaixo. */
@@ -2943,7 +2949,7 @@
            áudio, que então toca em loop sem emenda enquanto o
            visitante estiver no site. */
         engineStart();
-        (function tryAutoplaySound() { return; /* sem autoplay: som só ao tocar no botão de volume */
+        (function tryAutoplaySound() { if (!nonPhoneHome) return; /* celular normal: som só ao tocar no botão; nao-celular: tenta manter a musica ativa */
           if (engine.state === "failed") return;
           if (!engine.ctx) { setTimeout(tryAutoplaySound, 120); return; }
           var pr = engine.ctx.resume();
@@ -2969,14 +2975,14 @@
            fazendo um único toque ligar e desligar ao mesmo
            tempo. Dentro do controle, quem alterna o som é
            somente o clique do botão (uma vez por toque). */
-        function firstGesture(e) { return; /* som só ao tocar no botão de volume */
+        function firstGesture(e) { if (!nonPhoneHome) return; /* celular normal: som só ao tocar no botão; nao-celular: primeiro gesto libera a musica */
           if (e && e.target && dock.contains(e.target)) return;
           if (!userSet && !on) setOn(true, false);
           window.removeEventListener("pointerdown", firstGesture);
           window.removeEventListener("keydown", firstGesture);
         }
         window.addEventListener("pointerdown", firstGesture);
-        window.addEventListener("keydown", firstGesture); function pauseOnExit() { if (on) setOn(false, true); if (fallbackAudio) fallbackAudio.pause(); } document.addEventListener("visibilitychange", function () { if (document.hidden) pauseOnExit(); }); window.addEventListener("pagehide", pauseOnExit);
+        window.addEventListener("keydown", firstGesture); function pauseOnExit() { if (nonPhoneHome) return; /* nao-celular: nao pausar a musica */ if (on) setOn(false, true); if (fallbackAudio) fallbackAudio.pause(); } document.addEventListener("visibilitychange", function () { if (document.hidden) pauseOnExit(); }); window.addEventListener("pagehide", pauseOnExit);
 
         render();
       })();
