@@ -1818,9 +1818,9 @@
         document.documentElement.classList.add(isPhone?"phone-home":"non-phone-home");return; /* publish17: simplificada so nao-celular, celular completo */
         document.documentElement.classList.add("device-gated");
         var TEXTS={
-          ko:{title:"모바일로 즐겨 주세요.",text:"다른 기기에서도 볼 수 있도록 준비하고 있어요."},
-          en:{title:"A mobile experience.",text:"We are working to adapt it for other devices."},
-          pt:{title:"Experiência pelo celular.",text:"Estamos trabalhando para adaptar para outros dispositivos."}
+          ko:{title:"더 나은 경험을 위해 휴대폰을 이용해 주세요.",text:"다른 기기에서도 볼 수 있도록 준비하고 있어요."},
+          en:{title:"Use your mobile phone for a better experience.",text:"We are working to adapt it for other devices."},
+          pt:{title:"Utilize seu aparelho celular para uma melhor experiência.",text:"Estamos trabalhando para adaptar em outros dispositivo."}
         };
         function currentLang(){
           var l=null;
@@ -2016,7 +2016,7 @@
       </section>
       <script>
       (function(){
-        var T={ko:{t:"모바일로 즐겨 주세요.",x:"다른 기기에서도 볼 수 있도록 준비하고 있어요."},en:{t:"A mobile experience.",x:"We are working to adapt it for other devices."},pt:{t:"Experiência pelo celular.",x:"Estamos trabalhando para adaptar para outros dispositivos."}};
+        var T={ko:{t:"더 나은 경험을 위해 휴대폰을 이용해 주세요.",x:"다른 기기에서도 볼 수 있도록 준비하고 있어요."},en:{t:"Use your mobile phone for a better experience.",x:"We are working to adapt it for other devices."},pt:{t:"Utilize seu aparelho celular para uma melhor experiência.",x:"Estamos trabalhando para adaptar em outros dispositivo."}};
         function lang(){var l=null;try{l=new URLSearchParams(location.search).get("lang");}catch(e){} if(!T[l]){try{l=sessionStorage.getItem("eldorphin-lang");}catch(e){}} if(!T[l])l=(document.documentElement.lang||"ko").slice(0,2); return T[l]?l:"ko";}
         function apply(){var t=T[lang()];document.getElementById("homeMsgTitle").textContent=t.t;document.getElementById("homeMsgText").textContent=t.x;}
         apply();
