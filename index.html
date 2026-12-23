@@ -4818,19 +4818,20 @@
       body.tree-waiting-open #natalPage .exp,
       body.tree-waiting-open #natalPage .tree-prep,
       body.tree-waiting-open #natalPage footer { display: none !important; }
-      .tree-waiting { display:none; min-height: calc(100dvh - 130px); align-items:center; justify-content:center; padding:14px 6px 22px; position:relative; z-index:1; box-sizing:border-box; }
-      /* Sessão da mensagem (23/12/2026, última prévia): morcego, golfinha
-         e mensagem acompanham a formatação de qualquer aparelho — celular,
-         tablet, notebook e computador — com proporção única da área
-         (1392/1600), sempre no mesmo local em relação à mensagem, sem
-         sobrepor título/assinatura e sem cortar ou hifenizar palavras.
-         Tudo medido em cqw, relativo à área da mensagem. */
+      .tree-waiting { display:none; min-height: calc(100dvh - 130px); align-items:flex-start; justify-content:center; padding:10.78px 6px 22px; position:relative; z-index:1; box-sizing:border-box; }
+      /* Sessão da mensagem (23/12/2026): a pedido da Jamila, a mensagem
+         subiu 23% (espaço do topo reduzido em 23%: 14px→10,78px no
+         contêiner e 21,5cqw→16,555cqw na moldura, ancorada no topo) e
+         golfinha e morcego foram para o final do texto, lado a lado e
+         centrados abaixo da assinatura, nos mesmos tamanhos (27cqw e
+         35cqw). Formatação do texto intacta: fonte, tamanhos, linhas e
+         textos iguais. Tudo medido em cqw, relativo à área da mensagem. */
       .msg-frame { position:relative; container-type:inline-size; box-sizing:border-box;
         width:min(97vw, calc((100dvh - 138px) * 0.60), 680px);
-        padding:21.5cqw 0 31cqw; display:flex; align-items:center; justify-content:center; }
-      .msg-bat { position:absolute; z-index:1; top:0; right:2cqw; width:35cqw; height:auto; pointer-events:none; }
-      .msg-dolphin { position:absolute; z-index:1; left:1cqw; bottom:0; width:27cqw; height:auto; pointer-events:none; }
-      .msg-text { position:relative; z-index:2; isolation:isolate; width:87%; margin:0 auto; text-align:center; color:#f6efe1;
+        padding:16.555cqw 0 2cqw; display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; justify-content:center; column-gap:4cqw; }
+      .msg-bat { position:static; order:3; margin-top:3cqw; z-index:1; width:35cqw; height:auto; pointer-events:none; }
+      .msg-dolphin { position:static; order:2; margin-top:3cqw; z-index:1; width:27cqw; height:auto; pointer-events:none; }
+      .msg-text { position:relative; order:1; flex:0 0 87%; z-index:2; isolation:isolate; width:87%; margin:0 auto; text-align:center; color:#f6efe1;
         font-family:"Cormorant Garamond","Noto Serif KR",serif; text-shadow:0 2px 14px rgba(0,0,0,.75);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       .msg-text::before { content:""; position:absolute; z-index:-1; inset:-5cqw -6cqw;
