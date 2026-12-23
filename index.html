@@ -4828,9 +4828,9 @@
          área da mensagem, mesma composição em qualquer aparelho. */
       .msg-frame { position:relative; container-type:inline-size; box-sizing:border-box;
         width:min(99vw, calc((100dvh - 138px) * 0.62), 680px);
-        padding:17cqw 0 20cqw; display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; justify-content:center; }
-      .msg-bat { position:absolute; top:-2cqw; right:-1cqw; z-index:3; width:43cqw; height:auto; pointer-events:none; }
-      .msg-dolphin { position:absolute; bottom:-3cqw; left:-3cqw; z-index:1; width:36cqw; height:auto; pointer-events:none; }
+        padding:6cqw 0 4cqw; display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; justify-content:center; column-gap:4cqw; }
+      .msg-bat { order:3; position:relative; z-index:1; width:34cqw; height:auto; margin-top:2cqw; pointer-events:none; }
+      .msg-dolphin { order:2; position:relative; z-index:1; width:30cqw; height:auto; margin-top:2cqw; pointer-events:none; }
       .msg-text { position:relative; order:1; flex:0 0 90%; z-index:2; isolation:isolate; width:90%; margin:0 auto; text-align:center; color:#f6efe1;
         font-family:"Cormorant Garamond","Noto Serif KR",serif; text-shadow:0 2px 14px rgba(0,0,0,.75);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
@@ -4852,17 +4852,17 @@
         background:linear-gradient(180deg,#fff3cf 0%,#f0d79a 38%,#d9ae62 72%,#f6e2ac 100%);
         -webkit-background-clip:text; background-clip:text;
         -webkit-text-fill-color:transparent; color:transparent; }
-      .msg-title-our { display:block; font-size:8.5cqw; line-height:1; letter-spacing:.1em;
-        margin-left:20cqw; text-align:left; }
-      .msg-title-main { display:block; font-size:15.2cqw; line-height:.98; letter-spacing:.01em;
+      .msg-title-our { display:block; font-size:7cqw; line-height:1; letter-spacing:.1em;
+        margin-left:16cqw; text-align:left; }
+      .msg-title-main { display:block; font-size:12.8cqw; line-height:.98; letter-spacing:.01em;
         white-space:nowrap; }
       .msg-title-c { font-size:1.32em; }
-      .msg-sub { margin:.25em 0 .9em; color:#f6efe1; font-style:italic; font-size:6.2cqw; line-height:1.25;
+      .msg-sub { margin:.25em 0 .9em; color:#f6efe1; font-style:italic; font-size:5.2cqw; line-height:1.25;
         text-shadow:0 2px 14px rgba(0,0,0,.75);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       .msg-gold { display:none; }
       .msg-text p.body { margin:0 0 .9em; text-align:center; font-weight:600;
-        line-height:1.5; font-size:4.9cqw;
+        line-height:1.45; font-size:4.35cqw;
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       :lang(ko) .msg-text p.body, :lang(ko) .msg-sub, :lang(ko) .msg-sign { word-break:keep-all; }
       /* Estilo da referencia enviada pela Jamila (23/12/2026): palavras
@@ -4871,18 +4871,18 @@
          script, destaque dourado um pouco maior na serif coreana,
          sem italico falso. Textos exatos, so a tipografia muda. */
       .msg-hl { font-family:"Great Vibes","Cormorant Garamond",cursive; color:#eccf8a;
-        font-size:1.5em; line-height:1; padding:0 .05em;
+        font-size:1.42em; line-height:1; padding:0 .05em;
         text-shadow:0 2px 12px rgba(0,0,0,.65), 0 0 18px rgba(217,178,106,.35); }
       :lang(ko) .msg-hl { font-family:"Noto Serif KR",serif; font-size:1.18em;
         font-weight:600; padding:0; }
       .msg-sign1 { display:block; font-family:"Great Vibes","Cormorant Garamond",cursive;
-        font-style:normal; color:#eccf8a; font-size:1.95em; line-height:1.15; white-space:nowrap;
+        font-style:normal; color:#eccf8a; font-size:1.8em; line-height:1.15; white-space:nowrap;
         text-shadow:0 2px 14px rgba(0,0,0,.7), 0 0 22px rgba(217,178,106,.4); }
       :lang(ko) .msg-sign1 { font-family:"Noto Serif KR",serif; font-size:.95em;
         font-weight:600; line-height:1.3; white-space:normal; }
-      .msg-sign { margin-top:.55em; color:#ecd3a0; font-style:italic; font-size:7.4cqw; line-height:1.32;
+      .msg-sign { margin-top:.55em; color:#ecd3a0; font-style:italic; font-size:6.2cqw; line-height:1.32;
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
-      .msg-sign small { display:block; margin-top:.25em; padding-left:30cqw; font-size:.52em; color:#f6efe1; }
+      .msg-sign small { display:block; margin-top:.25em; padding-left:0; font-size:.58em; color:#f6efe1; }
       /* Sem formato largo separado no computador: a mesma composição
          proporcional vale em todas as telas, só crescendo/encolhendo
          junta. Único acréscimo de tela larga: detalhe dourado do
