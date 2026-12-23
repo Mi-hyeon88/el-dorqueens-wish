@@ -1856,97 +1856,6 @@
       })();
     </script>
 
-    <!-- Senha temporária (23/12/2026): proteção breve pedida pela
-         Jamila para ela visualizar o site inteiro primeiro.
-         Retirar este bloco inteiro quando ela mandar liberar. -->
-    <style>
-      body.temp-gate-locked { overflow: hidden !important; }
-      #tempGate { position: fixed; inset: 0; z-index: 10000; display: flex;
-        align-items: center; justify-content: center; padding: 24px 16px;
-        box-sizing: border-box; text-align: center;
-        background: radial-gradient(ellipse at 50% 38%, #0a3560 0%, #041633 52%, #02091a 100%); }
-      #tempGate form { width: min(88vw, 320px); }
-      #tempGate label { display: block; margin: 0 0 14px; color: #ecd3a0;
-        font-family: "Cormorant Garamond", "Noto Serif KR", serif;
-        font-size: 1.9rem; font-weight: 600; letter-spacing: .04em; }
-      #tempGate input { width: 100%; box-sizing: border-box; padding: 13px 14px;
-        border: 1px solid rgba(217,178,106,.65); border-radius: 12px;
-        background: rgba(2,9,26,.55); color: #f6efe1; text-align: center;
-        font-size: 1.35rem; letter-spacing: .45em; outline: none; }
-      #tempGate input:focus { border-color: #ecd3a0;
-        box-shadow: 0 0 0 3px rgba(217,178,106,.22); }
-      #tempGate button { width: 100%; margin-top: 14px; padding: 13px 14px;
-        border: 1px solid rgba(217,178,106,.8); border-radius: 12px;
-        background: rgba(217,178,106,.14); color: #ecd3a0; cursor: pointer;
-        font-family: "Cormorant Garamond", "Noto Serif KR", serif;
-        font-size: 1.35rem; font-weight: 600; letter-spacing: .06em; }
-      #tempGate button:hover, #tempGate button:focus-visible {
-        background: rgba(217,178,106,.26); outline: none; }
-      #tempGate .temp-gate-error { min-height: 1.4em; margin: 12px 0 0;
-        color: #f0c9c9; font-size: .98rem; }
-    </style>
-    <div id="tempGate" role="dialog" aria-modal="true" aria-labelledby="tempGateLabel">
-      <form id="tempGateForm" novalidate>
-        <label id="tempGateLabel" for="tempGateInput">비밀번호</label>
-        <input id="tempGateInput" type="password" inputmode="numeric"
-               autocomplete="off" autocapitalize="off" spellcheck="false" />
-        <button id="tempGateButton" type="submit">들어가기</button>
-        <p class="temp-gate-error" id="tempGateError" role="alert"></p>
-      </form>
-    </div>
-    <script>
-      (function () {
-        var KEY = "eldorphin-temp-gate-v1";
-        var TEXTS = {
-          pt: { label: "Senha", button: "Entrar", error: "Senha incorreta" },
-          en: { label: "Password", button: "Enter", error: "Incorrect password" },
-          ko: { label: "비밀번호", button: "들어가기", error: "비밀번호가 올바르지 않습니다" }
-        };
-        var gate = document.getElementById("tempGate");
-        var form = document.getElementById("tempGateForm");
-        var input = document.getElementById("tempGateInput");
-        var label = document.getElementById("tempGateLabel");
-        var button = document.getElementById("tempGateButton");
-        var error = document.getElementById("tempGateError");
-        function lang() {
-          var l = null;
-          try { l = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
-          if (!TEXTS[l]) { try { l = window.sessionStorage.getItem("eldorphin-lang"); } catch (e) {} }
-          if (!TEXTS[l]) l = (document.documentElement.lang || "ko").slice(0, 2);
-          return TEXTS[l] ? l : "ko";
-        }
-        function applyText() {
-          var t = TEXTS[lang()];
-          label.textContent = t.label;
-          button.textContent = t.button;
-          if (error.textContent) error.textContent = t.error;
-        }
-        function unlock() {
-          document.body.classList.remove("temp-gate-locked");
-          if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
-        }
-        var remembered = false;
-        try { remembered = window.localStorage.getItem(KEY) === "1"; } catch (e) {}
-        if (remembered) { unlock(); return; }
-        document.body.classList.add("temp-gate-locked");
-        applyText();
-        if (window.MutationObserver) {
-          new MutationObserver(applyText).observe(document.documentElement,
-            { attributes: true, attributeFilter: ["lang"] });
-        }
-        form.addEventListener("submit", function (ev) {
-          ev.preventDefault();
-          if (input.value === "0329") {
-            try { window.localStorage.setItem(KEY, "1"); } catch (e) {}
-            unlock();
-          } else {
-            error.textContent = TEXTS[lang()].error;
-            input.value = "";
-            input.focus();
-          }
-        });
-      })();
-    </script>
     <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="water-glow" aria-hidden="true"></div>
     <canvas id="particles" aria-hidden="true"></canvas>
@@ -5109,10 +5018,6 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
         var READ_MS = 40000;
         var readTimer = null, messageActive = false, treeOpened = false;
         var nextBtn = waiting.querySelector(".msg-next");
-        function gateLocked(){
-          return document.body.classList.contains("temp-gate-locked") ||
-                 !!document.getElementById("tempGate");
-        }
         function cancelTimer(){
           if(readTimer !== null){ clearTimeout(readTimer); readTimer = null; }
         }
@@ -5122,7 +5027,7 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
           waiting.style.display = "flex";
         }
         function openTree(){
-          if(natal.hidden || gateLocked() || treeOpened) return;
+          if(natal.hidden || treeOpened) return;
           cancelTimer();
           messageActive = false;
           treeOpened = true;
@@ -5139,14 +5044,6 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
             natal.classList.remove("message-open", "tree-stage");
             document.body.classList.remove("natal-tree-open", "tree-full");
             waiting.style.display = "none";
-            return;
-          }
-          if(gateLocked()){
-            /* Senha ainda na frente: o tempo de leitura só começa
-               depois de desbloquear. */
-            cancelTimer();
-            messageActive = false;
-            if(!treeOpened) waiting.style.display = "flex";
             return;
           }
           if(treeOpened){ waiting.style.display = "none"; return; }
