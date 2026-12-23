@@ -2425,18 +2425,23 @@
       var doorXmas = document.getElementById("doorStatusXmas");
       var doorNy = document.getElementById("doorStatusNy");
       var gateTimer = null;
-      function setDoor(el, openTs, targetDateUtc, todayUtc, now) {
+      function setDoor(el, openTs, targetDateUtc, todayUtc, now, emHoras) {
         if (!el) return;
         var text;
         if (now >= openTs) {
           text = T.statusOpen;
         } else {
-          var total = Math.ceil((openTs - now) / 1000);
-          var h = Math.floor(total / 3600);
-          var m = Math.floor((total % 3600) / 60);
-          var sec = total % 60;
-          function p2(n) { return (n < 10 ? "0" : "") + n; }
-          text = p2(h) + "h " + p2(m) + "m " + p2(sec) + "s";
+          if (emHoras) {
+            var total = Math.ceil((openTs - now) / 1000);
+            var h = Math.floor(total / 3600);
+            var m = Math.floor((total % 3600) / 60);
+            var sec = total % 60;
+            function p2(n) { return (n < 10 ? "0" : "") + n; }
+            text = p2(h) + "h " + p2(m) + "m " + p2(sec) + "s";
+          } else {
+            var d = Math.round((targetDateUtc - todayUtc) / 86400000);
+            text = d >= 1 ? T.daysLeft(d) : T.opensToday;
+          }
         }
         if (el.textContent !== text) el.textContent = text;
       }
@@ -2454,7 +2459,8 @@
           Date.UTC(seasonYear, 11, 23, 15, 0, 0), /* 24/12 00:00 em Seul */
           Date.UTC(seasonYear, 11, 24),
           todayUtc,
-          now
+          now,
+          true
         );
         setDoor(
           doorNy,
