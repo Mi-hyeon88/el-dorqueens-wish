@@ -516,7 +516,7 @@
         .sound-btn { width: 26px; height: 26px; }
         .sound-btn svg { width: 15px; height: 15px; }
         .sound-vol { width: 16px; }
-        .sound-dock.expanded .sound-vol { height: 56px; margin-top: 7px; }
+        .sound-dock.expanded .sound-vol { height: 96px; margin-top: 7px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1868,7 +1868,7 @@
             </g>
           </svg>
         </button>
-        <input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="80" data-i18n-aria="volumeLabel" aria-label="볼륨" />
+        <input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="50" data-i18n-aria="volumeLabel" aria-label="볼륨" />
       </div>
     </div>
 
@@ -2434,9 +2434,9 @@
         /* Loop do vídeo (a imagem) sempre ligado; o vídeo em si
            fica sem som — quem toca o áudio é o motor abaixo. */
         v.loop = true;
-        v.volume = (vol ? vol.value : 80) / 100;
+        v.volume = currentVol();
 
-        function currentVol() { return (vol ? vol.value : 80) / 100; }
+        function currentVol() { var vv = vol ? Number(vol.value) : 50; return 0.5 * Math.pow(vv / 100, 2); }
 
         /* --------------------------------------------------------
            MOTOR DE ÁUDIO SEM EMENDA (Web Audio API)
@@ -2620,9 +2620,9 @@
         btn.addEventListener("click", function () { setOn(!on, true); expandDock(); });
         if (vol) {
           vol.addEventListener("input", function () {
-            if (fallbackAudio) fallbackAudio.volume = vol.value / 100;
+            if (fallbackAudio) fallbackAudio.volume = currentVol();
             if (engine.state === "ready" && on) {
-              engine.gain.gain.setTargetAtTime(vol.value / 100, engine.ctx.currentTime, 0.03);
+              engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.03);
             }
             if (+vol.value > 0 && !on) setOn(true, true);
             else if (+vol.value === 0 && on) setOn(false, true);
@@ -2689,7 +2689,7 @@
            áudio, que então toca em loop sem emenda enquanto o
            visitante estiver no site. */
         engineStart();
-        (function tryAutoplaySound() {
+        (function tryAutoplaySound() { return; /* sem autoplay: som só ao tocar no botão de volume */
           if (engine.state === "failed") return;
           if (!engine.ctx) { setTimeout(tryAutoplaySound, 120); return; }
           var pr = engine.ctx.resume();
@@ -2715,14 +2715,14 @@
            fazendo um único toque ligar e desligar ao mesmo
            tempo. Dentro do controle, quem alterna o som é
            somente o clique do botão (uma vez por toque). */
-        function firstGesture(e) {
+        function firstGesture(e) { return; /* som só ao tocar no botão de volume */
           if (e && e.target && dock.contains(e.target)) return;
           if (!userSet && !on) setOn(true, false);
           window.removeEventListener("pointerdown", firstGesture);
           window.removeEventListener("keydown", firstGesture);
         }
         window.addEventListener("pointerdown", firstGesture);
-        window.addEventListener("keydown", firstGesture);
+        window.addEventListener("keydown", firstGesture); function pauseOnExit() { if (on) setOn(false, true); if (fallbackAudio) fallbackAudio.pause(); } document.addEventListener("visibilitychange", function () { if (document.hidden) pauseOnExit(); }); window.addEventListener("pagehide", pauseOnExit);
 
         render();
       })();
