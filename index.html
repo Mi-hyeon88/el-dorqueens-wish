@@ -2431,8 +2431,12 @@
         if (now >= openTs) {
           text = T.statusOpen;
         } else {
-          var d = Math.round((targetDateUtc - todayUtc) / 86400000);
-          text = d >= 1 ? T.daysLeft(d) : T.opensToday;
+          var total = Math.ceil((openTs - now) / 1000);
+          var h = Math.floor(total / 3600);
+          var m = Math.floor((total % 3600) / 60);
+          var sec = total % 60;
+          function p2(n) { return (n < 10 ? "0" : "") + n; }
+          text = p2(h) + "h " + p2(m) + "m " + p2(sec) + "s";
         }
         if (el.textContent !== text) el.textContent = text;
       }
@@ -2465,7 +2469,7 @@
            sem nenhum relógio na tela. */
         if (gateTimer) clearTimeout(gateTimer);
         var msIntoSeoulDay = (now + 9 * 3600 * 1000) % 86400000;
-        gateTimer = setTimeout(tickGate, 86400000 - msIntoSeoulDay + 500);
+        gateTimer = setTimeout(tickGate, 1000);
       }
       tickGate();
       /* Ao voltar para a aba, o estado é conferido de novo — assim
