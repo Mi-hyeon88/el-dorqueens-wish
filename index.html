@@ -4692,19 +4692,19 @@
             sub: "A árvore das Eldorphins está aberta.",
             date: "Toque nos enfeites, cada um carrega uma mensagem especial para você",
             go: "FELIZ NATAL",
-            waiting: "Em atualização.... Aguarde mais alguns minutos"
+            waiting: "Site em manutenção"
           },
           en: {
             sub: "The Eldorphins' tree is open.",
             date: "Tap the ornaments — each one carries a special message for you",
             go: "MERRY CHRISTMAS",
-            waiting: "Updating.... Please wait a few more minutes"
+            waiting: "Site under maintenance"
           },
           ko: {
             sub: "Eldorphins의 트리가 열렸어요.",
             date: "장식을 눌러 보세요. 하나하나에 당신을 위한 특별한 메시지가 담겨 있어요",
             go: "메리 크리스마스",
-            waiting: "업데이트 중입니다.... 잠시만 기다려 주세요"
+            waiting: "사이트 점검 중입니다"
           }
         };
         var door = document.querySelector(".door.xmas");
@@ -4722,7 +4722,7 @@
         if (page) page.appendChild(waiting);
         function apply() {
           if (Date.now() < OPEN_TS) return;
-          var lang = document.documentElement.lang;
+          var lang = (document.documentElement.lang || "ko").slice(0, 2);
           var t = TEXTS[lang] || TEXTS.ko;
           document.body.classList.add("tree-waiting-open");
           if (title && title.textContent !== "OUR CHRISTMAS:") title.textContent = "OUR CHRISTMAS:";
