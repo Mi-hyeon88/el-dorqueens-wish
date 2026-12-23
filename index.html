@@ -2482,7 +2482,9 @@
         if (now >= openTs) {
           text = T.statusOpen;
         } else {
-          var d = Math.round((targetDateUtc - todayUtc) / 86400000);
+          /* Dias inteiros restantes, igual à contagem da página:
+             5 dias e 19 horas mostra 5 no card, não 6. */
+          var d = Math.floor((openTs - now) / 86400000);
           text = d >= 1 ? T.daysLeft(d) : T.opensToday;
         }
         if (el.textContent !== text) el.textContent = text;
@@ -4833,13 +4835,28 @@
       .msg-dolphin { order:3; position:relative; z-index:1; width:30cqw; height:auto; margin-top:2cqw; pointer-events:none; }
       /* Setinha delicada no fim do texto, lado direito (23/12/2026):
          avança para a árvore sem esperar o tempo de leitura. */
-      .msg-next { order:2; flex:0 0 90%; width:90%; margin:1cqw auto 0; padding:0 1cqw;
-        background:none; border:none; cursor:pointer; text-align:right;
-        color:#eccf8a; font-family:"Cormorant Garamond","Noto Serif KR",serif;
-        font-size:8cqw; font-weight:600; line-height:1;
-        text-shadow:0 2px 12px rgba(0,0,0,.65), 0 0 18px rgba(217,178,106,.45); }
-      .msg-next:hover, .msg-next:focus-visible { color:#ffe9b0; outline:none;
-        text-shadow:0 2px 12px rgba(0,0,0,.65), 0 0 24px rgba(255,214,120,.8); }
+      .msg-next { order:2; flex:0 0 auto; width:12cqw; height:12cqw; min-width:48px; min-height:48px;
+        margin:1cqw 5% 0 auto; padding:0; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        background:rgba(10,40,80,.45); border:1px solid rgba(236,211,160,.75); cursor:pointer;
+        color:#ffe9b0; font-family:"Cormorant Garamond","Noto Serif KR",serif;
+        font-size:9cqw; font-weight:600; line-height:1;
+        box-shadow:0 4px 18px rgba(0,0,0,.45), 0 0 18px rgba(217,178,106,.35), inset 0 1px 0 rgba(255,233,176,.35);
+        text-shadow:0 2px 12px rgba(0,0,0,.65), 0 0 18px rgba(255,214,120,.75); }
+      .msg-next:hover, .msg-next:focus-visible { color:#fff3cf; outline:2px solid rgba(255,233,176,.85); outline-offset:2px;
+        background:rgba(16,56,104,.6);
+        text-shadow:0 2px 12px rgba(0,0,0,.65), 0 0 24px rgba(255,214,120,.95); }
+      /* Voltar da mensagem (23/12/2026): setinha delicada no
+         canto superior esquerdo, como a da árvore. */
+      .msg-back { position:absolute; z-index:5; top:0; left:0;
+        width:48px; height:48px; min-height:48px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        background:rgba(10,40,80,.4); border:1px solid rgba(236,211,160,.55); cursor:pointer;
+        color:#ffe9b0; font-family:"Cormorant Garamond","Noto Serif KR",serif;
+        font-size:2rem; font-weight:600; line-height:1; padding:0 0 4px;
+        box-shadow:0 4px 16px rgba(0,0,0,.4), 0 0 14px rgba(217,178,106,.3);
+        text-shadow:0 2px 10px rgba(0,0,0,.7), 0 0 14px rgba(255,214,120,.7); }
+      .msg-back:hover, .msg-back:focus-visible { color:#fff3cf; outline:2px solid rgba(255,233,176,.85); outline-offset:2px; }
       .msg-text { position:relative; order:1; flex:0 0 90%; z-index:2; isolation:isolate; width:90%; margin:0 auto; text-align:center; color:#f6efe1;
         font-family:"Cormorant Garamond","Noto Serif KR",serif; text-shadow:0 2px 14px rgba(0,0,0,.75);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
@@ -4911,24 +4928,24 @@
             msub:"A árvore das Eldorphins",
             p1:"Neste <span class='msg-hl'>Natal</span>, queremos compartilhar com você um pouco do <span class='msg-hl'>carinho</span> que sentimos. Cada mensagem nesta árvore foi preparada por uma <span class='msg-hl'>Eldorphin</span>, com palavras, sentimentos e desejos que gostaríamos de entregar a você.",
             p2:"Que, ao descobrir cada presente, você encontre motivos para <span class='msg-hl'>sorrir</span> e sinta o quanto sua <span class='msg-hl'>música</span>, seu <span class='msg-hl'>trabalho</span> e sua <span class='msg-hl'>presença</span> significam para tantas pessoas.",
-            sign:"Feliz Natal, Capi!", sign2:"Com carinho, suas Eldorphins 🐬👑", arrow:"Ver a árvore" },
+            sign:"Feliz Natal, Capi!", sign2:"Com carinho, suas Eldorphins 🐬👑", arrow:"Ver a árvore", back:"Voltar" },
           en: { sub:"The Eldorphins' tree is open.", date:"Tap the ornaments — each one carries a special message for you", go:"MERRY CHRISTMAS",
             msub:"The Eldorphins' Tree",
             p1:"This <span class='msg-hl'>Christmas</span>, we want to share with you a little of the <span class='msg-hl'>affection</span> we feel. Each message on this tree was prepared by an <span class='msg-hl'>Eldorphin</span>, with words, feelings and wishes we would like to deliver to you.",
             p2:"May, as you discover each gift, you find reasons to <span class='msg-hl'>smile</span> and feel how much your <span class='msg-hl'>music</span>, your <span class='msg-hl'>work</span> and your <span class='msg-hl'>presence</span> mean to so many people.",
-            sign:"Merry Christmas, Capi!", sign2:"With love, your Eldorphins 🐬👑", arrow:"See the tree" },
+            sign:"Merry Christmas, Capi!", sign2:"With love, your Eldorphins 🐬👑", arrow:"See the tree", back:"Back" },
           ko: { sub:"Eldorphins의 트리가 열렸어요.", date:"장식을 눌러 보세요. 하나하나에 당신을 위한 특별한 메시지가 담겨 있어요", go:"메리 크리스마스",
             msub:"Eldorphins의 트리",
             p1:"이번 <span class='msg-hl'>크리스마스</span>에는 저희가 느끼는 따뜻한 <span class='msg-hl'>마음</span>을 당신과 조금 나누고 싶어요. 이 트리의 메시지 하나하나는 <span class='msg-hl'>Eldorphin</span> 한 사람이 당신에게 전하고 싶은 말과 마음, 소원으로 준비했어요.",
             p2:"선물 하나하나를 발견하면서 <span class='msg-hl'>미소</span> 지을 이유를 찾고, 당신의 <span class='msg-hl'>음악</span>과 <span class='msg-hl'>일</span>, 그리고 <span class='msg-hl'>존재</span>가 얼마나 많은 사람에게 큰 의미인지 느낄 수 있기를 바라요.",
-            sign:"메리 크리스마스, 카피!", sign2:"사랑을 담아, 당신의 Eldorphins 🐬👑", arrow:"트리 보기" }
+            sign:"메리 크리스마스, 카피!", sign2:"사랑을 담아, 당신의 Eldorphins 🐬👑", arrow:"트리 보기", back:"돌아가기" }
         };
         var door=document.querySelector(".door.xmas"), natal=document.getElementById("natalPage");
         if(!door||!natal) return;
         var title=door.querySelector("h3"), sub=door.querySelector(".door-sub"), date=door.querySelector(".door-date"),
             status=document.getElementById("doorStatusXmas"), go=door.querySelector(".door-go");
         var waiting=document.createElement("div"); waiting.className="tree-waiting";
-        waiting.innerHTML='<div class="msg-frame"><img class="msg-bat" src="assets/mensagem-morcego.png" alt="" aria-hidden="true"><img class="msg-dolphin" src="assets/mensagem-golfinha.png" alt="" aria-hidden="true"><div class="msg-text"><h2><span class="msg-title-our">OUR</span><span class="msg-title-main"><span class="msg-title-c">C</span>HRISTMAS</span></h2><p class="msg-sub"></p><div class="msg-gold" aria-hidden="true"><span>✦</span></div><p class="body msg-p1"></p><p class="body msg-p2"></p><p class="msg-sign"><span class="msg-sign1"></span><small class="msg-sign2"></small></p></div><button class="msg-next" type="button" aria-label="트리 보기">›</button></div>';
+        waiting.innerHTML='<div class="msg-frame"><button class="msg-back" type="button" aria-label="돌아가기">‹</button><img class="msg-bat" src="assets/mensagem-morcego.png" alt="" aria-hidden="true"><img class="msg-dolphin" src="assets/mensagem-golfinha.png" alt="" aria-hidden="true"><div class="msg-text"><h2><span class="msg-title-our">OUR</span><span class="msg-title-main"><span class="msg-title-c">C</span>HRISTMAS</span></h2><p class="msg-sub"></p><div class="msg-gold" aria-hidden="true"><span>✦</span></div><p class="body msg-p1"></p><p class="body msg-p2"></p><p class="msg-sign"><span class="msg-sign1"></span><small class="msg-sign2"></small></p></div><button class="msg-next" type="button" aria-label="트리 보기">›</button></div>';
         var page=natal.querySelector(".page"); if(page){page.appendChild(waiting);}
         /* Sem manutenção (23/12/2026, a pedido da Jamila): ao abrir
            o Natal, a página da mensagem aparece direto, em qualquer
@@ -4989,6 +5006,13 @@
           }
         }
         if(nextBtn) nextBtn.addEventListener("click", openTree);
+        var msgBackBtn = waiting.querySelector(".msg-back");
+        if(msgBackBtn) msgBackBtn.addEventListener("click", function(){
+          cancelTimer(); messageActive = false; treeOpened = false;
+          resetMessage();
+          var bh = document.getElementById("backHome");
+          if(bh) bh.click();
+        });
         var backHomeBtn = document.getElementById("backHome");
         if(backHomeBtn) backHomeBtn.addEventListener("click", function(){
           cancelTimer(); messageActive = false;
@@ -5012,6 +5036,8 @@
           /* Trocar de idioma só atualiza o rótulo da setinha;
              o prazo de leitura continua o mesmo. */
           if(nextBtn && nextBtn.getAttribute("aria-label") !== t.arrow) nextBtn.setAttribute("aria-label", t.arrow);
+          var mb = waiting.querySelector(".msg-back");
+          if(mb && mb.getAttribute("aria-label") !== t.back) mb.setAttribute("aria-label", t.back);
           syncFlow();
         }
         apply(); setInterval(apply,400);
@@ -5668,13 +5694,13 @@
            que fica no canto superior direito: os dois nunca se
            juntam nem ficam sobre a arte centrada abaixo deles.
            Mesma bolha de vidro discreta do controle de som. */
-        top: max(10px, env(safe-area-inset-top, 0px));
-        left: max(12px, calc((100vw - 920px) / 2 + 4px), env(safe-area-inset-left, 0px));
+        top: max(12px, env(safe-area-inset-top, 0px));
+        left: max(12px, env(safe-area-inset-left, 0px));
         right: auto;
         z-index: 3;
-        width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
+        width: 48px; height: 48px; min-height: 48px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
-        border: 1px solid rgba(190, 228, 252, 0.26); cursor: pointer;
+        border: 1px solid rgba(236, 211, 160, 0.6); cursor: pointer;
         background: linear-gradient(180deg, rgba(56, 116, 172, 0.22), rgba(6, 26, 54, 0.3));
         -webkit-backdrop-filter: blur(10px) saturate(1.2);
         backdrop-filter: blur(10px) saturate(1.2);
