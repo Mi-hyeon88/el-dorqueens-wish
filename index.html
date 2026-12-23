@@ -4671,7 +4671,7 @@
       body.tree-waiting-open #natalPage .exp,
       body.tree-waiting-open #natalPage .tree-prep,
       body.tree-waiting-open #natalPage footer { display: none !important; }
-      .maint-screen { min-height:72vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px 16px; position:relative; z-index:1; cursor:pointer; }
+      .maint-screen { min-height:72vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px 16px; position:relative; z-index:1; }
       .maint-screen p { margin:0; max-width:34rem; color:#fff7e6; font-family:"Cormorant Garamond","Noto Sans KR",serif; font-size:clamp(1.35rem,4.5vw,2.1rem); line-height:1.45; text-shadow:0 2px 18px rgba(0,0,0,.65); }
       .tree-waiting { display:none; min-height: calc(100dvh - 130px); align-items:center; justify-content:center; padding:14px 6px 22px; position:relative; z-index:1; box-sizing:border-box; }
       /* Sessão da mensagem responsiva (23/12/2026): composição proporcional
@@ -4750,10 +4750,10 @@
         waiting.innerHTML='<div class="msg-frame"><img class="msg-bat" src="assets/mensagem-morcego.png" alt="" aria-hidden="true"><img class="msg-dolphin" src="assets/mensagem-golfinha.png" alt="" aria-hidden="true"><div class="msg-text"><h2>OUR CHRISTMAS</h2><p class="msg-sub"></p><div class="msg-gold" aria-hidden="true"><span>✦</span></div><p class="body msg-p1"></p><p class="body msg-p2"></p><p class="msg-sign"><span class="msg-sign1"></span><small class="msg-sign2"></small></p></div></div>';
         var maint=document.createElement("div"); maint.className="maint-screen"; maint.innerHTML="<p></p>";
         var page=natal.querySelector(".page"); if(page){page.appendChild(maint); page.appendChild(waiting);}
-        var maintTimer=null, shown=false;
-        function showMsg(){ if(shown) return; shown=true; clearTimeout(maintTimer); maint.style.display="none"; waiting.style.display="flex"; }
-        function showMaint(){ shown=false; maint.style.display="flex"; waiting.style.display="none"; clearTimeout(maintTimer); maintTimer=setTimeout(showMsg,8000); }
-        maint.addEventListener("click",showMsg);
+        /* Manutenção BLOQUEIA (23/12/2026): clicar, tocar ou esperar
+           NÃO avança. A mensagem continua no código, mas inacessível
+           ao público até a liberação. */
+        function showMaint(){ maint.style.display="flex"; waiting.style.display="none"; }
         if(window.MutationObserver){ new MutationObserver(function(){ if(!natal.hidden) showMaint(); }).observe(natal,{attributes:true,attributeFilter:["hidden"]}); }
         if(!natal.hidden) showMaint();
         function set(sel,txt){var el=waiting.querySelector(sel); if(el&&el.textContent!==txt) el.textContent=txt;}
