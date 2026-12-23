@@ -1771,9 +1771,77 @@
       }
 
     
+    
+      /* ---------- Experiência pelo celular (não-celular) ---------- */
+      #deviceGate{display:none}
+      html.device-gated,html.device-gated body{overflow:hidden!important;height:100%}
+      html.device-gated body>*:not(#deviceGate){display:none!important}
+      html.device-gated #deviceGate{display:flex;position:fixed;inset:0;z-index:2147483647;align-items:center;justify-content:center;text-align:center;padding:32px 24px;color:var(--cream);background:linear-gradient(rgba(2,9,26,.45),rgba(2,9,26,.68)),url("assets/fundo-oceano.jpg") center/cover no-repeat,var(--abyss);font-family:"Jost","Noto Sans KR",system-ui,sans-serif}
+      #deviceGate .gate-inner{max-width:560px}
+      #deviceGate .gate-brand{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-style:italic;font-size:clamp(22px,3vw,30px);color:var(--gold-soft);letter-spacing:.04em;margin:0 0 28px}
+      #deviceGate .gate-icons{font-size:34px;line-height:1;margin:0 0 22px}
+      #deviceGate h1{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-weight:600;font-size:clamp(34px,5.2vw,54px);line-height:1.12;margin:0 0 18px;color:#fff;word-break:keep-all}
+      #deviceGate p.gate-text{font-size:clamp(17px,2.2vw,21px);line-height:1.55;font-weight:300;margin:0;color:rgba(246,239,225,.92);word-break:keep-all}
+      #deviceGate .gate-langs{margin-top:34px;display:flex;gap:10px;justify-content:center;align-items:center;font-size:14px;letter-spacing:.08em}
+      #deviceGate .gate-langs button{background:none;border:0;color:rgba(205,236,255,.75);font:inherit;cursor:pointer;padding:6px 4px}
+      #deviceGate .gate-langs button.active{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}
+      #deviceGate .gate-langs span{color:rgba(205,236,255,.45)}
     </style>
   </head>
   <body>
+    <div id="deviceGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+      <div class="gate-inner">
+        <p class="gate-brand">Desejo Eldorphin</p>
+        <p class="gate-icons" aria-hidden="true">🐬👑</p>
+        <h1 id="gateTitle"></h1>
+        <p class="gate-text" id="gateText"></p>
+        <nav class="gate-langs" aria-label="Language">
+          <button type="button" data-gate-lang="ko">한국어</button><span>|</span>
+          <button type="button" data-gate-lang="en">ENG</button><span>|</span>
+          <button type="button" data-gate-lang="pt">PT</button>
+        </nav>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var ua=navigator.userAgent||"";
+        var uaMobile=!!(navigator.userAgentData&&navigator.userAgentData.mobile);
+        var isPhone=uaMobile||(/Android/i.test(ua)&&/Mobile/i.test(ua))||/iPhone|iPod|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini/i.test(ua);
+        if(isPhone)return;
+        document.documentElement.classList.add("device-gated");
+        var TEXTS={
+          ko:{title:"모바일로 즐겨 주세요.",text:"다른 기기에서도 볼 수 있도록 준비하고 있어요."},
+          en:{title:"A mobile experience.",text:"We are working to adapt it for other devices."},
+          pt:{title:"Experiência pelo celular.",text:"Estamos trabalhando para adaptar para outros dispositivos."}
+        };
+        function currentLang(){
+          var l=null;
+          try{l=new URLSearchParams(window.location.search).get("lang");}catch(e){}
+          if(!TEXTS[l]){try{l=window.sessionStorage.getItem("eldorphin-lang");}catch(e){}}
+          if(!TEXTS[l])l=(document.documentElement.lang||"ko").slice(0,2);
+          return TEXTS[l]?l:"ko";
+        }
+        function apply(lang){
+          document.getElementById("gateTitle").textContent=TEXTS[lang].title;
+          document.getElementById("gateText").textContent=TEXTS[lang].text;
+          document.querySelectorAll("[data-gate-lang]").forEach(function(b){
+            var on=b.getAttribute("data-gate-lang")===lang;
+            b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");
+          });
+        }
+        document.querySelectorAll("[data-gate-lang]").forEach(function(b){
+          b.addEventListener("click",function(){
+            var lang=b.getAttribute("data-gate-lang");
+            try{window.sessionStorage.setItem("eldorphin-lang",lang);}catch(e){}
+            document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+            apply(lang);
+          });
+        });
+        apply(currentLang());
+        document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("video,audio").forEach(function(m){try{m.pause();}catch(e){}});});
+      })();
+    </script>
+
     <!-- Senha temporária (23/12/2026): proteção breve pedida pela
          Jamila para ela visualizar o site inteiro primeiro.
          Retirar este bloco inteiro quando ela mandar liberar. -->
