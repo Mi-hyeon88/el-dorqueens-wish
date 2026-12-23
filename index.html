@@ -4985,6 +4985,21 @@
         background:transparent; color:#fff3cf;
         outline:1px solid rgba(255,233,176,.55); outline-offset:2px;
         text-shadow:0 1px 8px rgba(0,0,0,.65), 0 0 14px rgba(255,214,120,.6); }
+      /* Publish25 (somente celular): sem a seta de cima perto da
+         mensagem (ja ha a do topo para o inicio da pagina); a de
+         baixo ganha o texto sutil, sem circulo, mesma funcao.
+         Nao-celular intacto (regras so em html.phone-home). */
+      html.phone-home .msg-back { display:none !important; }
+      html.phone-home .msg-next {
+        width:auto; margin-right:0; padding:0 1cqw; column-gap:1.5cqw;
+        font-size:6cqw; white-space:nowrap; }
+      html.phone-home .msg-next::before {
+        content:"여기를 눌러 주세요"; font-size:2.8cqw; font-weight:400;
+        letter-spacing:.02em; line-height:1.2; white-space:nowrap; }
+      html.phone-home[lang="en"] .msg-next::before {
+        content:"click here"; font-size:3.6cqw; }
+      html.phone-home[lang^="pt"] .msg-next::before {
+        content:"clique aqui"; font-size:3.6cqw; }
       .msg-text { position:relative; order:1; flex:0 0 90%; z-index:2; isolation:isolate; width:90%; margin:0 auto; text-align:center; color:#f6efe1;
         font-family:"Cormorant Garamond","Noto Serif KR",serif; text-shadow:0 2px 14px rgba(0,0,0,.75);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
