@@ -519,6 +519,19 @@
         .sound-dock.expanded .sound-vol { height: 96px; margin-top: 7px; }
       }
 
+
+      /* Computador/notebook: cards mais baixos (248px), mesma largura; mobile intacto */
+      @media (min-width: 641px) {
+        .door { height: 248px; }
+        .door .door-media { height: 104px; aspect-ratio: auto; }
+        .door .door-body { padding: 7px 14px 9px; }
+        .door h3 { font-size: 0.98rem; line-height: 1.15; margin-bottom: 1px; }
+        .door .door-sub { font-size: 0.82rem; line-height: 1.25; }
+        .door .door-date { font-size: 0.74rem; line-height: 1.3; margin-top: 3px; }
+        .door .door-status { font-size: 0.62rem; line-height: 1.3; margin: 3px 0 5px; }
+        .door .door-go { font-size: 0.62rem; padding: 4px 13px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .door { animation: none; }
