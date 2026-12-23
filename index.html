@@ -1789,7 +1789,7 @@
 
       /* ---------- Publish17: homepage fundo+mensagem+video SOMENTE nao-celular; celular normal completo ---------- */
       html.non-phone-home #homePage .doors{display:none!important}
-      /* Publish22: nao-celular ordem coroa, Desejo Eldorphin, mensagem, video; celular normal. */
+      /* Publish23: nao-celular ordem coroa, Desejo Eldorphin, mensagem, video, sem golfinho; celular exatamente como publish19 (todas as regras abaixo so valem em html.non-phone-home). */
       html.non-phone-home #homePage #homeMsg{margin-top:22px}
       html.non-phone-home #homePage #homeMsg .hm-icons{display:none}
       #homeMsg{display:none;max-width:640px;margin:8vh auto 28px;padding:0 24px;text-align:center;color:var(--cream)}
@@ -1800,14 +1800,13 @@
       /* Publish19: na homepage simplificada nao-celular, o icone de
          musica permanece visivel e clicavel (nunca oculto). */
       html.non-phone-home #homePage .sound-dock{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:60}
-      /* Publish21: coroa/tiara do topo restaurada acima de Desejo Eldorphin; mensagem mantida somente com coroa. */
     </style>
   </head>
   <body>
     <div id="deviceGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
       <div class="gate-inner">
         <p class="gate-brand">Desejo Eldorphin</p>
-        <p class="gate-icons" aria-hidden="true">👑</p>
+        <p class="gate-icons" aria-hidden="true">🐬👑</p>
         <h1 id="gateTitle"></h1>
         <p class="gate-text" id="gateText"></p>
         <nav class="gate-langs" aria-label="Language">
@@ -2017,7 +2016,7 @@
            no canto superior direito da página, que se expande ao
            toque) liga, desliga e ajusta o volume dessa faixa. -->
       <section id="homeMsg" aria-live="polite">
-        <p class="hm-icons" aria-hidden="true">👑</p>
+        <p class="hm-icons" aria-hidden="true">🐬👑</p>
         <h2 id="homeMsgTitle"></h2>
         <p id="homeMsgText"></p>
       </section>
