@@ -4819,19 +4819,19 @@
       body.tree-waiting-open #natalPage .tree-prep,
       body.tree-waiting-open #natalPage footer { display: none !important; }
       .tree-waiting { display:none; min-height: calc(100dvh - 130px); align-items:flex-start; justify-content:center; padding:10.78px 6px 22px; position:relative; z-index:1; box-sizing:border-box; }
-      /* Sessão da mensagem (23/12/2026): a pedido da Jamila, a mensagem
-         subiu 23% (espaço do topo reduzido em 23%: 14px→10,78px no
-         contêiner e 21,5cqw→16,555cqw na moldura, ancorada no topo) e
-         golfinha e morcego foram para o final do texto, lado a lado e
-         centrados abaixo da assinatura, nos mesmos tamanhos (27cqw e
-         35cqw). Formatação do texto intacta: fonte, tamanhos, linhas e
-         textos iguais. Tudo medido em cqw, relativo à área da mensagem. */
+      /* Sessão da mensagem (23/12/2026): formatação exatamente como a
+         referência enviada pela Jamila — morcego no topo à direita,
+         título OUR menor sobre CHRISTMAS bem grande em dourado,
+         texto centrado com palavras em script dourada, assinatura
+         em script dourada grande e golfinha embaixo à esquerda.
+         Fundo do site inalterado. Tudo medido em cqw, relativo à
+         área da mensagem, mesma composição em qualquer aparelho. */
       .msg-frame { position:relative; container-type:inline-size; box-sizing:border-box;
         width:min(97vw, calc((100dvh - 138px) * 0.60), 680px);
-        padding:16.555cqw 0 2cqw; display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; justify-content:center; column-gap:4cqw; }
-      .msg-bat { position:static; order:3; margin-top:3cqw; z-index:1; width:35cqw; height:auto; pointer-events:none; }
-      .msg-dolphin { position:static; order:2; margin-top:3cqw; z-index:1; width:27cqw; height:auto; pointer-events:none; }
-      .msg-text { position:relative; order:1; flex:0 0 87%; z-index:2; isolation:isolate; width:87%; margin:0 auto; text-align:center; color:#f6efe1;
+        padding:21cqw 0 17cqw; display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; justify-content:center; }
+      .msg-bat { position:absolute; top:0; right:0; z-index:3; width:35cqw; height:auto; pointer-events:none; }
+      .msg-dolphin { position:absolute; bottom:-2cqw; left:-2cqw; z-index:1; width:30cqw; height:auto; pointer-events:none; }
+      .msg-text { position:relative; order:1; flex:0 0 92%; z-index:2; isolation:isolate; width:92%; margin:0 auto; text-align:center; color:#f6efe1;
         font-family:"Cormorant Garamond","Noto Serif KR",serif; text-shadow:0 2px 14px rgba(0,0,0,.75);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       .msg-text::before { content:""; position:absolute; z-index:-1; inset:-5cqw -6cqw;
@@ -4839,13 +4839,21 @@
         -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
         -webkit-mask-image:radial-gradient(ellipse at center, #000 55%, transparent 80%);
         mask-image:radial-gradient(ellipse at center, #000 55%, transparent 80%); pointer-events:none; }
-      .msg-text h2 { margin:0; font-size:8.2cqw; line-height:1.12; letter-spacing:.18em; font-weight:600; color:#f8f1de;
+      .msg-text h2 { margin:0; font-weight:600; color:#f0d79a; text-align:center;
+        font-family:"Cormorant Garamond","Noto Serif KR",serif;
+        text-shadow:0 2px 16px rgba(0,0,0,.7), 0 0 26px rgba(217,178,106,.4);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
-      .msg-sub { margin:.22em 0 .95em; color:#ecd3a0; font-style:italic; font-size:5.1cqw; line-height:1.25;
+      .msg-title-our { display:block; font-size:7cqw; line-height:1; letter-spacing:.1em;
+        margin-left:13cqw; text-align:left; }
+      .msg-title-main { display:block; font-size:12.7cqw; line-height:.98; letter-spacing:.015em;
+        white-space:nowrap; }
+      .msg-title-c { font-size:1.3em; }
+      .msg-sub { margin:.3em 0 1em; color:#f6efe1; font-style:italic; font-size:5.4cqw; line-height:1.25;
+        text-shadow:0 2px 14px rgba(0,0,0,.75);
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       .msg-gold { display:none; }
-      .msg-text p.body { margin:0 0 .9em; text-align:center;
-        line-height:1.58; font-size:4.75cqw;
+      .msg-text p.body { margin:0 0 .95em; text-align:center;
+        line-height:1.55; font-size:4.5cqw;
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       :lang(ko) .msg-text p.body, :lang(ko) .msg-sub, :lang(ko) .msg-sign { word-break:keep-all; }
       /* Estilo da referencia enviada pela Jamila (23/12/2026): palavras
@@ -4859,19 +4867,19 @@
       :lang(ko) .msg-hl { font-family:"Noto Serif KR",serif; font-size:1.12em;
         font-weight:600; padding:0; }
       .msg-sign1 { display:block; font-family:"Great Vibes","Cormorant Garamond",cursive;
-        font-style:normal; color:#eccf8a; font-size:1.55em; line-height:1.18;
-        text-shadow:0 2px 14px rgba(0,0,0,.7), 0 0 20px rgba(217,178,106,.35); }
-      :lang(ko) .msg-sign1 { font-family:"Noto Serif KR",serif; font-size:1.15em;
-        font-weight:600; line-height:1.3; }
-      .msg-sign { margin-top:1em; color:#ecd3a0; font-style:italic; font-size:5.9cqw; line-height:1.32;
+        font-style:normal; color:#eccf8a; font-size:1.85em; line-height:1.15; white-space:nowrap;
+        text-shadow:0 2px 14px rgba(0,0,0,.7), 0 0 22px rgba(217,178,106,.4); }
+      :lang(ko) .msg-sign1 { font-family:"Noto Serif KR",serif; font-size:1.08em;
+        font-weight:600; line-height:1.3; white-space:normal; }
+      .msg-sign { margin-top:.7em; color:#ecd3a0; font-style:italic; font-size:6.2cqw; line-height:1.32;
         hyphens:none !important; word-break:normal; overflow-wrap:normal; }
-      .msg-sign small { display:block; margin-top:.25em; font-size:.68em; color:#f6efe1; }
+      .msg-sign small { display:block; margin-top:.3em; padding-left:26cqw; font-size:.66em; color:#f6efe1; }
       /* Sem formato largo separado no computador: a mesma composição
          proporcional vale em todas as telas, só crescendo/encolhendo
          junta. Único acréscimo de tela larga: detalhe dourado do
          cabeçalho, somente no computador. */
       @media (min-width:1024px) {
-        .msg-gold { display:flex; align-items:center; gap:14px; justify-content:center; margin:.35em auto .95em; color:#d9b26a; }
+        .msg-gold { display:none; }
         .msg-gold::before,.msg-gold::after { content:""; height:3px; width:34%; background:linear-gradient(90deg,transparent,#d9b26a); border-radius:2px; box-shadow:0 0 10px rgba(217,178,106,.8); }
         .msg-gold::after { background:linear-gradient(90deg,#d9b26a,transparent); }
         .msg-gold span { font-size:2.3cqw; text-shadow:0 0 14px rgba(217,178,106,.95); }
@@ -4883,18 +4891,18 @@
         var TEXTS = {
           pt: { sub:"A árvore das Eldorphins está aberta.", date:"Toque nos enfeites, cada um carrega uma mensagem especial para você", go:"FELIZ NATAL",
             msub:"A árvore das Eldorphins",
-            p1:"Neste <span class='msg-hl'>Natal</span>, viemos compartilhar um pouco do <span class='msg-hl'>carinho</span> que sentimos. Cada mensagem nesta <span class='msg-hl'>árvore</span> foi preparada com palavras, sentimentos e desejos que gostaríamos de entregar a você.",
-            p2:"Que, ao descobrir cada enfeite, encontre motivos para <span class='msg-hl'>sorrir</span> e sinta o quanto a sua <span class='msg-hl'>música</span>, o seu <span class='msg-hl'>trabalho</span> e a sua <span class='msg-hl'>presença</span> significam para tantas pessoas.",
+            p1:"Neste <span class='msg-hl'>Natal</span>, queremos compartilhar com você um pouco do <span class='msg-hl'>carinho</span> que sentimos. Cada mensagem nesta árvore foi preparada por uma <span class='msg-hl'>Eldorphin</span>, com palavras, sentimentos e desejos que gostaríamos de entregar a você.",
+            p2:"Que, ao descobrir cada presente, você encontre motivos para <span class='msg-hl'>sorrir</span> e sinta o quanto sua <span class='msg-hl'>música</span>, seu <span class='msg-hl'>trabalho</span> e sua <span class='msg-hl'>presença</span> significam para tantas pessoas.",
             sign:"Feliz Natal, Capi!", sign2:"Com carinho, suas Eldorphins 🐬👑" },
           en: { sub:"The Eldorphins' tree is open.", date:"Tap the ornaments — each one carries a special message for you", go:"MERRY CHRISTMAS",
             msub:"The Eldorphins' Tree",
-            p1:"This <span class='msg-hl'>Christmas</span>, we came to share a little of the <span class='msg-hl'>affection</span> we feel. Each message on this <span class='msg-hl'>tree</span> was prepared with words, feelings and wishes we would like to deliver to you.",
-            p2:"May, as you discover each ornament, you find reasons to <span class='msg-hl'>smile</span> and feel how much your <span class='msg-hl'>music</span>, your <span class='msg-hl'>work</span> and your <span class='msg-hl'>presence</span> mean to so many people.",
+            p1:"This <span class='msg-hl'>Christmas</span>, we want to share with you a little of the <span class='msg-hl'>affection</span> we feel. Each message on this tree was prepared by an <span class='msg-hl'>Eldorphin</span>, with words, feelings and wishes we would like to deliver to you.",
+            p2:"May, as you discover each gift, you find reasons to <span class='msg-hl'>smile</span> and feel how much your <span class='msg-hl'>music</span>, your <span class='msg-hl'>work</span> and your <span class='msg-hl'>presence</span> mean to so many people.",
             sign:"Merry Christmas, Capi!", sign2:"With love, your Eldorphins 🐬👑" },
           ko: { sub:"Eldorphins의 트리가 열렸어요.", date:"장식을 눌러 보세요. 하나하나에 당신을 위한 특별한 메시지가 담겨 있어요", go:"메리 크리스마스",
             msub:"Eldorphins의 트리",
-            p1:"이번 <span class='msg-hl'>크리스마스</span>에는 저희가 느끼는 따뜻한 <span class='msg-hl'>마음</span>을 조금 나누고 싶어요. 이 <span class='msg-hl'>트리</span>의 메시지 하나하나는 당신에게 전하고 싶은 말과 마음, 소원으로 준비했어요.",
-            p2:"장식 하나하나를 발견하면서 <span class='msg-hl'>미소</span> 지을 이유를 찾고, 당신의 <span class='msg-hl'>음악</span>과 <span class='msg-hl'>일</span>, 그리고 <span class='msg-hl'>존재</span>가 얼마나 많은 사람에게 큰 의미인지 느낄 수 있기를 바라요.",
+            p1:"이번 <span class='msg-hl'>크리스마스</span>에는 저희가 느끼는 따뜻한 <span class='msg-hl'>마음</span>을 당신과 조금 나누고 싶어요. 이 트리의 메시지 하나하나는 <span class='msg-hl'>Eldorphin</span> 한 사람이 당신에게 전하고 싶은 말과 마음, 소원으로 준비했어요.",
+            p2:"선물 하나하나를 발견하면서 <span class='msg-hl'>미소</span> 지을 이유를 찾고, 당신의 <span class='msg-hl'>음악</span>과 <span class='msg-hl'>일</span>, 그리고 <span class='msg-hl'>존재</span>가 얼마나 많은 사람에게 큰 의미인지 느낄 수 있기를 바라요.",
             sign:"메리 크리스마스, 카피!", sign2:"사랑을 담아, 당신의 Eldorphins 🐬👑" }
         };
         var door=document.querySelector(".door.xmas"), natal=document.getElementById("natalPage");
@@ -4902,7 +4910,7 @@
         var title=door.querySelector("h3"), sub=door.querySelector(".door-sub"), date=door.querySelector(".door-date"),
             status=document.getElementById("doorStatusXmas"), go=door.querySelector(".door-go");
         var waiting=document.createElement("div"); waiting.className="tree-waiting";
-        waiting.innerHTML='<div class="msg-frame"><img class="msg-bat" src="assets/mensagem-morcego.png" alt="" aria-hidden="true"><img class="msg-dolphin" src="assets/mensagem-golfinha.png" alt="" aria-hidden="true"><div class="msg-text"><h2>OUR CHRISTMAS</h2><p class="msg-sub"></p><div class="msg-gold" aria-hidden="true"><span>✦</span></div><p class="body msg-p1"></p><p class="body msg-p2"></p><p class="msg-sign"><span class="msg-sign1"></span><small class="msg-sign2"></small></p></div></div>';
+        waiting.innerHTML='<div class="msg-frame"><img class="msg-bat" src="assets/mensagem-morcego.png" alt="" aria-hidden="true"><img class="msg-dolphin" src="assets/mensagem-golfinha.png" alt="" aria-hidden="true"><div class="msg-text"><h2><span class="msg-title-our">OUR</span><span class="msg-title-main"><span class="msg-title-c">C</span>HRISTMAS</span></h2><p class="msg-sub"></p><div class="msg-gold" aria-hidden="true"><span>✦</span></div><p class="body msg-p1"></p><p class="body msg-p2"></p><p class="msg-sign"><span class="msg-sign1"></span><small class="msg-sign2"></small></p></div></div>';
         var page=natal.querySelector(".page"); if(page){page.appendChild(waiting);}
         /* Sem manutenção (23/12/2026, a pedido da Jamila): ao abrir
            o Natal, a página da mensagem aparece direto, em qualquer
