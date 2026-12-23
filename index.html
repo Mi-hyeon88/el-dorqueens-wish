@@ -7,15 +7,6 @@
     <link rel="icon" href="data:," />
     <link rel="preload" as="image" href="assets/fundo-oceano.jpg" />
     <title>DESEJO ELDORPHIN</title>
-    <meta property="og:title" content="DESEJO ELDORPHIN 🐬👑" />
-    <meta property="og:description" content="OUR CHRISTMAS · OUR NEW YEAR — um presente das Eldorphins para o Capi" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mi-hyeon88.github.io/el-dorqueens-wish/" />
-    <meta property="og:image" content="https://mi-hyeon88.github.io/el-dorqueens-wish/assets/og-preview.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://mi-hyeon88.github.io/el-dorqueens-wish/assets/og-preview.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -525,90 +516,7 @@
         .sound-btn { width: 26px; height: 26px; }
         .sound-btn svg { width: 15px; height: 15px; }
         .sound-vol { width: 16px; }
-        .sound-dock.expanded .sound-vol { height: 96px; margin-top: 7px; }
-      }
-
-      /* ---------- Computador: ajustes aprovados em 12/12/2026 ----------
-         SOMENTE desktop (min-width: 641px); o celular não muda.
-         Cards menores (~293 px cada, fileira de 596 px), vídeo
-         do Capi alinhado à fileira dos cards na proporção nativa
-         e legendas do topo maiores, sem fundo/borda/cantos. */
-      @media (min-width: 641px) {
-        .lang-switch {
-          background: none; border: 0; border-radius: 0;
-          font-size: 1rem; letter-spacing: 0.2em;
-        }
-        .lang-switch button {
-          background: none; border: 0; border-radius: 0;
-          padding: 4px 8px; min-height: 2rem; font-weight: 600;
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 10, 30, 0.75), 0 2px 18px rgba(0, 0, 0, 0.6);
-        }
-        .lang-switch button.active {
-          color: var(--gold-soft); font-weight: 700;
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 10, 30, 0.75), 0 2px 18px rgba(0, 0, 0, 0.6);
-        }
-        .lang-switch button.active::after { width: 32px; bottom: 2px; }
-        .lang-switch .sep {
-          color: rgba(255, 255, 255, 0.8); font-weight: 600;
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 10, 30, 0.75);
-        }
-        .doors { max-width: 596px; gap: 10px; }
-        .door { border-radius: 14px; }
-        .door .door-body { padding: 7px 10px 9px; }
-        .door h3 { font-size: 0.71rem; }
-        .door .door-sub { font-size: 0.58rem; }
-        .door .door-date { font-size: 0.51rem; max-width: 172px; margin-left: auto; margin-right: auto; white-space: normal; text-align: center; text-wrap: balance; }
-        .door .door-status { font-size: 0.48rem; margin: 4px 0 7px; }
-        .door .door-go { font-size: 0.48rem; padding: 5px 12px; }
-        /* Cards: distribuição interna aprovada na prévia em
-           12/12/2026 (somente computador). Tamanho externo
-           mantido (~293 x 301 px cada, fileira de 596 px);
-           imagem interna mais baixa e palavras redistribuídas
-           ocupando a largura do card. */
-        .doors { max-width: 596px; gap: 10px; margin-top: 10px; }
-        .doors .door { height: 301px; min-height: 301px; max-height: 301px; }
-        .doors .door.newyear { animation-delay: 0s; }
-        .doors .door .door-media { aspect-ratio: auto; height: 136px; }
-        .doors .door.xmas .door-media img { object-position: 50% 34%; }
-        .doors .door.newyear .door-media img { object-position: 50% 32%; }
-        .doors .door .door-body { padding: 9px 14px 10px; }
-        .doors .door h3 {
-          font-size: 1.004rem; letter-spacing: .2em; text-indent: .2em;
-          line-height: 1.28; margin-bottom: 2px;
-        }
-        .doors .door .door-sub {
-          font-size: .837rem; letter-spacing: .05em; text-indent: .05em; line-height: 1.45;
-        }
-        .doors .door .door-date {
-          font-size: .744rem; letter-spacing: .02em; margin-top: 5px;
-          line-height: 1.5; max-width: 260px; text-wrap: balance;
-        }
-        .doors .door .door-status {
-          font-size: .614rem; letter-spacing: .2em; text-indent: .2em;
-          line-height: 1.45; margin: 5px 0 7px;
-        }
-        .doors .door .door-go {
-          font-size: .614rem; letter-spacing: .28em; text-indent: .28em; line-height: 1.2;
-          padding: 6px 34px; min-width: 184px; text-align: center;
-        }
-        html[lang="ko"] .doors .door .door-status { letter-spacing: .05em; text-indent: .05em; }
-        html[lang="ko"] .doors .door .door-go { letter-spacing: .08em; text-indent: .08em; }
-        .video-bg {
-          width: min(94vw, 596px);
-          height: auto; min-height: 0;
-          aspect-ratio: 848 / 478;
-          border-color: rgba(217, 178, 106, 0.45);
-        }
-        .video-bg video { object-position: 50% 50%; }
-        .video-bg .video-scrim {
-          background:
-            linear-gradient(180deg, rgba(3, 12, 26, 0.22) 0%, rgba(3, 12, 26, 0.02) 30%, rgba(3, 12, 26, 0.08) 55%, rgba(2, 8, 20, 0.82) 100%),
-            radial-gradient(120% 90% at 50% 100%, rgba(2, 8, 20, 0.3), transparent 60%);
-        }
-        .video-bg .video-caption { padding: 10px 12px 12px; }
-        .video-caption .quote { font-size: 0.92rem; }
-        .video-caption .merry { font-size: 1.12rem; }
-        .video-caption .sign { font-size: 0.72rem; }
+        .sound-dock.expanded .sound-vol { height: 56px; margin-top: 7px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1960,7 +1868,7 @@
             </g>
           </svg>
         </button>
-        <input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="50" data-i18n-aria="volumeLabel" aria-label="볼륨" />
+        <input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="80" data-i18n-aria="volumeLabel" aria-label="볼륨" />
       </div>
     </div>
 
@@ -2354,10 +2262,6 @@
           a.setAttribute("href", base + "?lang=" + lang);
         });
         if (window.__soundRender) window.__soundRender();
-        /* Trocar o idioma nunca libera o som do vídeo do Capi
-           no computador: ele fica no mudo porque o site já
-           roda outra música. */
-        if (window.__keepVideoMuted) window.__keepVideoMuted();
         tickGate();
       }
 
@@ -2425,23 +2329,14 @@
       var doorXmas = document.getElementById("doorStatusXmas");
       var doorNy = document.getElementById("doorStatusNy");
       var gateTimer = null;
-      function setDoor(el, openTs, targetDateUtc, todayUtc, now, emHoras) {
+      function setDoor(el, openTs, targetDateUtc, todayUtc, now) {
         if (!el) return;
         var text;
         if (now >= openTs) {
           text = T.statusOpen;
         } else {
-          if (emHoras) {
-            var total = Math.ceil((openTs - now) / 1000);
-            var h = Math.floor(total / 3600);
-            var m = Math.floor((total % 3600) / 60);
-            var sec = total % 60;
-            function p2(n) { return (n < 10 ? "0" : "") + n; }
-            text = p2(h) + "h " + p2(m) + "m " + p2(sec) + "s";
-          } else {
-            var d = Math.round((targetDateUtc - todayUtc) / 86400000);
-            text = d >= 1 ? T.daysLeft(d) : T.opensToday;
-          }
+          var d = Math.round((targetDateUtc - todayUtc) / 86400000);
+          text = d >= 1 ? T.daysLeft(d) : T.opensToday;
         }
         if (el.textContent !== text) el.textContent = text;
       }
@@ -2459,8 +2354,7 @@
           Date.UTC(seasonYear, 11, 23, 15, 0, 0), /* 24/12 00:00 em Seul */
           Date.UTC(seasonYear, 11, 24),
           todayUtc,
-          now,
-          true
+          now
         );
         setDoor(
           doorNy,
@@ -2475,7 +2369,7 @@
            sem nenhum relógio na tela. */
         if (gateTimer) clearTimeout(gateTimer);
         var msIntoSeoulDay = (now + 9 * 3600 * 1000) % 86400000;
-        gateTimer = setTimeout(tickGate, 1000);
+        gateTimer = setTimeout(tickGate, 86400000 - msIntoSeoulDay + 500);
       }
       tickGate();
       /* Ao voltar para a aba, o estado é conferido de novo — assim
@@ -2536,50 +2430,13 @@
         if (!v || !dock || !btn) return;
         var on = false;
         var userSet = false;
-        /* Verdadeiro somente quando a música foi pausada porque
-           a pessoa saiu da página (escondeu a aba, trocou de
-           aplicativo ou a página foi guardada no cache de
-           retorno). É o que autoriza retomar ao voltar — se a
-           pessoa desligou no botão, isto fica falso e nada
-           religa sozinho. */
-        var pausedByExit = false;
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         /* Loop do vídeo (a imagem) sempre ligado; o vídeo em si
            fica sem som — quem toca o áudio é o motor abaixo. */
         v.loop = true;
         v.volume = (vol ? vol.value : 80) / 100;
-        /* Trava do mudo SOMENTE no computador (aprovado em
-           12/12/2026): o vídeo do Capi fica sempre no mudo,
-           porque o site já roda outra música. A trava reaplica
-           o mudo em toda oportunidade — inclusive ao trocar o
-           idioma no topo, que era quando o som escapava — e o
-           volume fica em zero como segunda trava. No celular,
-           nada muda: a guarda de largura faz a função voltar
-           sem tocar em nada. */
-        function keepVideoMuted() {
-          if (!window.matchMedia("(min-width: 641px)").matches) return;
-          v.muted = true;
-          v.defaultMuted = true;
-          v.volume = 0;
-          v.setAttribute("muted", "");
-        }
-        window.__keepVideoMuted = keepVideoMuted;
-        keepVideoMuted();
-        /* Se qualquer coisa tentar tirar o mudo no computador,
-           ele volta na hora. */
-        v.addEventListener("volumechange", function () {
-          if (!v.muted || v.volume !== 0) keepVideoMuted();
-        });
 
-        /* Volume de fundo de verdade: o controle mapeia para
-           ganho = 0,5 x (valor/100)^2 — padrão 50 vira 0,125,
-           e mesmo no máximo o ganho é 0,5. A curva quadrada
-           faz a metade de baixo do controle abaixar de
-           verdade, em vez de continuar alta. */
-        function currentVol() {
-          var x = (vol ? +vol.value : 50) / 100;
-          return 0.5 * x * x;
-        }
+        function currentVol() { return (vol ? vol.value : 80) / 100; }
 
         /* --------------------------------------------------------
            MOTOR DE ÁUDIO SEM EMENDA (Web Audio API)
@@ -2605,19 +2462,10 @@
         function applyAudioState() {
           if (engine.state === "ready") {
             v.muted = true; /* o vídeo nunca toca junto: sem som dobrado */
-            if (on && !document.hidden) {
+            if (on) {
               var rr = engine.ctx.resume();
               if (rr && rr.catch) rr.catch(function () { /* libera no próximo toque */ });
               engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.08);
-            } else if (on) {
-              /* Ligada, mas a página está escondida: não retoma
-                 em segundo plano; retoma quando a pessoa voltar. */
-              pausedByExit = true;
-              engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.08);
-              if (engine.ctx.state === "running") {
-                var sp = engine.ctx.suspend();
-                if (sp && sp.catch) sp.catch(function () { /* já suspenso */ });
-              }
             } else {
               engine.gain.gain.setTargetAtTime(0, engine.ctx.currentTime, 0.05);
             }
@@ -2628,11 +2476,10 @@
             v.muted = true;
             if (fallbackAudio) {
               fallbackAudio.volume = currentVol();
-              if (on && !document.hidden) {
+              if (on) {
                 var fp = fallbackAudio.play();
                 if (fp && fp.catch) fp.catch(function () { /* libera no próximo toque */ });
               } else {
-                if (on) pausedByExit = true;
                 fallbackAudio.pause();
               }
             }
@@ -2740,8 +2587,7 @@
         window.__soundRender = render;
 
         function setOn(next, byUser) {
-          keepVideoMuted();
-          if (byUser) { userSet = true; pausedByExit = false; }
+          if (byUser) userSet = true;
           on = next;
           v.loop = true;
           if (next) {
@@ -2754,45 +2600,6 @@
           render();
         }
 
-        /* --------------------------------------------------------
-           PAUSA AO SAIR DA PÁGINA (celular e computador)
-           Antes, ninguém avisava o motor de áudio quando a
-           pessoa saía: no celular, a página ficava viva em
-           segundo plano e a música continuava tocando. Agora,
-           ao esconder a página (trocar de aplicativo/aba,
-           bloquear a tela) ou ao sair dela (pagehide, inclusive
-           quando ela é guardada no cache de retorno), a música
-           pausa de verdade — suspend() no motor principal e
-           pause() no plano B. Ao voltar, ela retoma somente se
-           estava ligada antes e a pessoa não a desligou no
-           botão (pausedByExit guarda exatamente isso).
-           -------------------------------------------------------- */
-        function pauseMusicOnExit() {
-          if (on) pausedByExit = true;
-          if (engine.ctx && engine.ctx.state === "running") {
-            var sp = engine.ctx.suspend();
-            if (sp && sp.catch) sp.catch(function () { /* já suspenso */ });
-          }
-          if (fallbackAudio) fallbackAudio.pause();
-        }
-        function resumeMusicOnReturn() {
-          if (!pausedByExit) return;
-          pausedByExit = false;
-          if (!on || document.hidden) return;
-          applyAudioState();
-        }
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) pauseMusicOnExit();
-          else resumeMusicOnReturn();
-        });
-        window.addEventListener("pagehide", pauseMusicOnExit);
-        window.addEventListener("pageshow", function (e) {
-          /* Retorno pelo cache do navegador (botão Voltar): a
-             página volta como estava; se a música estava
-             ligada, retoma. Na abertura normal, não faz nada. */
-          if (e.persisted && !document.hidden) resumeMusicOnReturn();
-        });
-
         /* Expansão do controle: recolhido, ele é só o botão com o
            ícone. Tocar no ícone expande suavemente e revela o
            volume na vertical; depois de alguns segundos sem
@@ -2801,8 +2608,6 @@
         var collapseTimer = null;
         function scheduleCollapse() {
           if (collapseTimer) clearTimeout(collapseTimer);
-          /* Recolhe depois de 4 segundos sem interação, no
-             celular e no computador, como era antes. */
           collapseTimer = setTimeout(function () {
             dock.classList.remove("expanded");
           }, 4000);
@@ -2812,18 +2617,12 @@
           scheduleCollapse();
         }
 
-        btn.addEventListener("click", function () {
-          /* Este botão comanda só a música de fundo; o vídeo
-             do Capi continua no mudo no computador. */
-          keepVideoMuted();
-          setOn(!on, true);
-          expandDock();
-        });
+        btn.addEventListener("click", function () { setOn(!on, true); expandDock(); });
         if (vol) {
           vol.addEventListener("input", function () {
-            if (fallbackAudio) fallbackAudio.volume = currentVol();
+            if (fallbackAudio) fallbackAudio.volume = vol.value / 100;
             if (engine.state === "ready" && on) {
-              engine.gain.gain.setTargetAtTime(currentVol(), engine.ctx.currentTime, 0.03);
+              engine.gain.gain.setTargetAtTime(vol.value / 100, engine.ctx.currentTime, 0.03);
             }
             if (+vol.value > 0 && !on) setOn(true, true);
             else if (+vol.value === 0 && on) setOn(false, true);
@@ -2862,7 +2661,6 @@
            toca é só a música de fundo separada, uma única vez.
            -------------------------------------------------------- */
         function resumeLoop() {
-          keepVideoMuted();
           v.loop = true;
           v.muted = true; /* reforço: o arquivo do vídeo nem tem áudio */
           var rp = v.play();
@@ -2873,11 +2671,6 @@
           resumeLoop();
         }
         v.addEventListener("ended", restartLoop);
-        /* Rede de segurança no computador: o mudo do vídeo é
-           conferido a cada 2 segundos, para o som nunca
-           escapar. No celular, a guarda faz isto não ter
-           efeito nenhum. */
-        setInterval(keepVideoMuted, 2000);
         document.addEventListener("visibilitychange", function () {
           if (!document.hidden && v.paused) resumeLoop();
         });
@@ -2887,15 +2680,6 @@
         v.muted = true;
         var pv = v.play();
         if (pv && pv.catch) pv.catch(function () { /* o pôster continua visível */ });
-        /* Computador: reforço discreto do autoplay mudo do vídeo
-           (aprovado em 12/12/2026) — se ele nascer pausado no PC,
-           tenta retomar quando a mídia estiver pronta e mais duas
-           vezes logo em seguida. No celular, nada muda. */
-        if (window.matchMedia("(min-width: 641px)").matches) {
-          v.addEventListener("canplay", function () { if (v.paused) resumeLoop(); });
-          setTimeout(function () { if (v.paused) resumeLoop(); }, 600);
-          setTimeout(function () { if (v.paused) resumeLoop(); }, 1800);
-        }
 
         /* Tentativa de autoplay COM som: o motor carrega a faixa
            e tenta liberar o contexto de áudio. Se o navegador
@@ -4880,111 +4664,77 @@
 
       })();
     </script>
-
+    <!-- Tela de espera da árvore (23/12/2026): cartão aberto +
+         mensagem de atualização só na área da árvore, nos três
+         idiomas. A árvore com os 21 enfeites continua guardada
+         na prévia e entra depois da aprovação da Jamila,
+         substituindo este bloco. -->
+    <style>
+      .tree-waiting {
+        min-height: 72vh; display: flex; align-items: center; justify-content: center;
+        text-align: center; padding: 24px 16px; position: relative; z-index: 1;
+      }
+      .tree-waiting p {
+        margin: 0; max-width: 34rem; color: #fff7e6;
+        font-family: "Cormorant Garamond", "Noto Sans KR", serif;
+        font-size: clamp(1.35rem, 4.5vw, 2.1rem); line-height: 1.45;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+      }
+      body.tree-waiting-open #natalPage .exp,
+      body.tree-waiting-open #natalPage .tree-prep,
+      body.tree-waiting-open #natalPage footer { display: none !important; }
+    </style>
     <script>
-      /* ============================================================
-         ENVIOS ENCERRADOS — 20/12/2026, 15h00, horário de Brasília
-         Os DOIS formulários (OUR CHRISTMAS e OUR NEW YEAR) fecham
-         nesse instante: aviso nos três idiomas seguindo o seletor,
-         campos e botão desativados, nenhum envio possível e o
-         bloco de convite/instruções ("Faça parte..." + passos
-         1/2/3) ocultado nos dois.
-         Antes das 15h, nada muda. Aberturas inalteradas: 24/12 e
-         30/12 à meia-noite no horário da Coreia.
-         ============================================================ */
       (function () {
-        var DEADLINE = new Date("2026-12-20T15:00:00-03:00").getTime();
+        var OPEN_TS = Date.UTC(2026, 11, 23, 15, 0, 0); /* 24/12 00:00 KST = 23/12 12:00 Brasil */
         var TEXTS = {
           pt: {
-            title: "Envios encerrados",
-            btn: "Envios encerrados",
-            xmas: "O prazo para enviar mensagens terminou hoje, 20 de dezembro, às 15h (horário de Brasília). Obrigada a todas que participaram! 🐬👑 A árvore abre em 24 de dezembro, à meia-noite no horário da Coreia.",
-            ny: "O prazo para enviar mensagens terminou hoje, 20 de dezembro, às 15h (horário de Brasília). Obrigada a todas que participaram! 🐬👑 O céu de desejos abre em 30 de dezembro, à meia-noite no horário da Coreia."
+            sub: "A árvore das Eldorphins está aberta.",
+            date: "Toque nos enfeites, cada um carrega uma mensagem especial para você",
+            go: "FELIZ NATAL",
+            waiting: "Em atualização.... Aguarde mais alguns minutos"
           },
           en: {
-            title: "Submissions closed",
-            btn: "Submissions closed",
-            xmas: "The deadline to send messages ended today, December 20, at 3:00 PM (Brasília time). Thank you to everyone who took part! 🐬👑 The tree opens on December 24 at midnight, Korea time.",
-            ny: "The deadline to send messages ended today, December 20, at 3:00 PM (Brasília time). Thank you to everyone who took part! 🐬👑 The sky of wishes opens on December 30 at midnight, Korea time."
+            sub: "The Eldorphins' tree is open.",
+            date: "Tap the ornaments — each one carries a special message for you",
+            go: "MERRY CHRISTMAS",
+            waiting: "Updating.... Please wait a few more minutes"
           },
           ko: {
-            title: "접수가 마감되었어요",
-            btn: "접수 마감",
-            xmas: "메시지 접수 기간이 오늘 12월 20일 오후 3시(브라질리아 시간)에 종료되었어요. 참여해 주신 모든 분들께 감사해요! 🐬👑 트리는 12월 24일 한국 시간 자정에 열립니다.",
-            ny: "메시지 접수 기간이 오늘 12월 20일 오후 3시(브라질리아 시간)에 종료되었어요. 참여해 주신 모든 분들께 감사해요! 🐬👑 소원의 하늘은 12월 30일 한국 시간 자정에 열립니다."
+            sub: "Eldorphins의 트리가 열렸어요.",
+            date: "장식을 눌러 보세요. 하나하나에 당신을 위한 특별한 메시지가 담겨 있어요",
+            go: "메리 크리스마스",
+            waiting: "업데이트 중입니다.... 잠시만 기다려 주세요"
           }
         };
-        function currentLang() {
-          try {
-            var l = new URLSearchParams(window.location.search).get("lang");
-            if (l === "ko" || l === "en" || l === "pt") return l;
-            l = window.sessionStorage.getItem("eldorphin-lang");
-            if (l === "ko" || l === "en" || l === "pt") return l;
-          } catch (e) { /* segue no padrão */ }
-          return "ko";
+        var door = document.querySelector(".door.xmas");
+        var natal = document.getElementById("natalPage");
+        if (!door || !natal) return;
+        var title = door.querySelector("h3");
+        var sub = door.querySelector(".door-sub");
+        var date = door.querySelector(".door-date");
+        var status = document.getElementById("doorStatusXmas");
+        var go = door.querySelector(".door-go");
+        var waiting = document.createElement("div");
+        waiting.className = "tree-waiting";
+        waiting.innerHTML = "<p></p>";
+        var page = natal.querySelector(".page");
+        if (page) page.appendChild(waiting);
+        function apply() {
+          if (Date.now() < OPEN_TS) return;
+          var lang = document.documentElement.lang;
+          var t = TEXTS[lang] || TEXTS.ko;
+          document.body.classList.add("tree-waiting-open");
+          if (title && title.textContent !== "OUR CHRISTMAS:") title.textContent = "OUR CHRISTMAS:";
+          if (sub) { sub.removeAttribute("data-i18n"); if (sub.textContent !== t.sub) sub.textContent = t.sub; }
+          if (date) { date.removeAttribute("data-i18n-html"); if (date.textContent !== t.date) date.textContent = t.date; }
+          if (status) status.style.display = "none";
+          if (go) { go.removeAttribute("data-i18n"); if (go.textContent !== t.go) go.textContent = t.go; }
+          var p = waiting.querySelector("p");
+          if (p && p.textContent !== t.waiting) p.textContent = t.waiting;
         }
-        function isClosed() { return Date.now() >= DEADLINE; }
-        var FORMS = [
-          { id: "giftForm", key: "xmas" },
-          { id: "nyForm", key: "ny" }
-        ];
-        function applyClosed() {
-          if (!isClosed()) return;
-          var t = TEXTS[currentLang()] || TEXTS.ko;
-          FORMS.forEach(function (cfg) {
-            var form = document.getElementById(cfg.id);
-            if (!form) return;
-            var notice = form.parentNode.querySelector(".closed-notice");
-            if (!notice) {
-              notice = document.createElement("div");
-              notice.className = "form-notice closed-notice show";
-              notice.setAttribute("role", "status");
-              form.parentNode.insertBefore(notice, form);
-            }
-            notice.innerHTML = "<b>" + t.title + "</b><br />" + t[cfg.key];
-            /* Convite e instruções saem junto com o fechamento:
-               título "Faça parte...", texto de convite, passos
-               1/2/3 e nota de revisão (mesmo bloco nos três
-               idiomas — o seletor só troca os textos). */
-            form.parentNode.querySelectorAll("h2, .join-copy").forEach(function (el) {
-              el.hidden = true;
-              el.style.display = "none";
-            });
-            form.querySelectorAll("input, textarea, button, select").forEach(function (el) {
-              el.disabled = true;
-            });
-            var pick = form.querySelector(".photo-pick");
-            if (pick) { pick.style.pointerEvents = "none"; pick.style.opacity = "0.55"; }
-            var btn = form.querySelector(".send");
-            if (btn) btn.textContent = t.btn;
-          });
-        }
-        /* Nenhum envio depois do prazo, mesmo se o relógio da
-           página ainda não tiver fechado o formulário. */
-        FORMS.forEach(function (cfg) {
-          var form = document.getElementById(cfg.id);
-          if (!form) return;
-          form.addEventListener("submit", function (ev) {
-            if (isClosed()) {
-              ev.preventDefault();
-              ev.stopImmediatePropagation();
-              applyClosed();
-            }
-          }, true);
-        });
-        /* Troca de idioma e abertura dos cards reaplicam os textos
-           do site; reaplica o encerramento logo depois. */
-        document.addEventListener("click", function () {
-          if (isClosed()) setTimeout(applyClosed, 0);
-        });
-        if (isClosed()) {
-          applyClosed();
-        } else {
-          /* Fecha sozinho às 15h, mesmo com a página aberta. */
-          var wait = DEADLINE - Date.now();
-          setTimeout(applyClosed, Math.min(wait + 250, 2147483647));
-          setInterval(function () { if (isClosed()) applyClosed(); }, 30000);
-        }
+        apply();
+        setInterval(apply, 400);
       })();
     </script>
     <script data-goatcounter="https://jamila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
