@@ -5268,7 +5268,7 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
       #natalPage.message-open .lang-switch,
       #natalPage.message-open .back-link,
       #natalPage.message-open footer,
-      #natalPage.message-open #arvoreEldorphin .reveal { pointer-events: auto; }
+      #natalPage.message-open #arvoreEldorphin .reveal { pointer-events: auto; } /* O botão de som mora dentro de .page, que na mensagem/árvore recebe pointer-events:none (a lista acima reativava idioma, voltar, rodapé e reveal, mas esquecia o som — por isso ele não respondia nessas telas). Reativa o dock e seus controles em qualquer página, sem mudar posição nem visual. */ .sound-dock, .sound-dock * { pointer-events: auto !important; }
       #natalPage.message-open .exp {
         display: flex; flex-direction: column; align-items: center;
         padding-top: 10px;
@@ -6237,7 +6237,7 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
          Enquanto uma leitura está aberta, a fila espera, para
          não roubar conexão da arte que está surgindo. */
       var artPreloadStarted = false;
-      function startArtPreload() {
+      /* Pré-carga leve dos essenciais da árvore (fundo, recorte e miniaturas dos enfeites) em tempo ocioso, antes de abrir, para a transição mensagem->árvore não travar esperando imagem; montar os enfeites aqui também tira esse trabalho síncrono do clique. As artes grandes de leitura continuam fora daqui. */ var treeEssentialsPreloaded = false; function preloadTreeEssentials() { if (treeEssentialsPreloaded) return; treeEssentialsPreloaded = true; var urls = ["assets/fundo-arvore.jpg?v=20261223c", "assets/arvore-recorte.webp?v=20261223c"]; TREE_PARTICIPANTS.forEach(function (p) { urls.push("assets/enfeites-mini/" + p.kind + ".webp?v=20261223d"); if (p.photo) urls.push(miniPhoto(p.photo)); }); urls.forEach(function (u, i) { var im = new Image(); im.decoding = "async"; im.src = u; if (i < 2 && im.decode) im.decode().catch(function () {}); }); try { initTree(); } catch (e) {} } function scheduleTreePreload() { if (treeEssentialsPreloaded) return; if (navigator.connection && navigator.connection.saveData) return; if (window.requestIdleCallback) requestIdleCallback(preloadTreeEssentials, { timeout: 4000 }); else setTimeout(preloadTreeEssentials, 1200); } window.__arvorePreloadTree = scheduleTreePreload; if (natalPage && window.MutationObserver) { new MutationObserver(function () { if (!natalPage.hidden) scheduleTreePreload(); }).observe(natalPage, { attributes: true, attributeFilter: ["hidden"] }); } scheduleTreePreload(); function startArtPreload() {
         if (artPreloadStarted || !XMAS_OPEN) return;
         artPreloadStarted = true;
         var withPhoto = TREE_PARTICIPANTS.filter(function (p) { return p.photo; });
@@ -6817,7 +6817,7 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
           wrapper.hidden = false;
           wrapper.removeAttribute("aria-hidden");
           treeSceneEl.hidden = false;
-          startArtPreload();
+          /* Artes grandes de leitura só depois que a árvore já apareceu (em segundo plano, uma a uma), para não competir com fundo/recorte/miniaturas na abertura; tocar num enfeite antes disso carrega a arte dele sob demanda. */ setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(startArtPreload, { timeout: 3000 }); else startArtPreload(); }, 1500);
           window.scrollTo(0, 0);
         }
         function exitTree() {
