@@ -4673,30 +4673,53 @@
       body.tree-waiting-open #natalPage footer { display: none !important; }
       .maint-screen { min-height:72vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px 16px; position:relative; z-index:1; cursor:pointer; }
       .maint-screen p { margin:0; max-width:34rem; color:#fff7e6; font-family:"Cormorant Garamond","Noto Sans KR",serif; font-size:clamp(1.35rem,4.5vw,2.1rem); line-height:1.45; text-shadow:0 2px 18px rgba(0,0,0,.65); }
-      .tree-waiting { display:none; min-height: calc(100dvh - 130px); align-items:center; justify-content:center; padding:18px 8px 28px; position:relative; z-index:1; }
-      .msg-frame { position:relative; width:min(97vw,560px); min-height:min(78dvh,640px); display:flex; align-items:center; justify-content:center; }
-      .msg-bat { position:absolute; top:0; right:1%; width:42%; transform:translateY(-12%); pointer-events:none; }
-      .msg-dolphin { position:absolute; left:0; bottom:0; width:31%; pointer-events:none; }
-      .msg-text { position:relative; z-index:2; width:78%; transform:translateY(-9%); text-align:center; color:#f6efe1; font-family:"Cormorant Garamond","Noto Serif KR",serif; text-shadow:0 2px 14px rgba(0,0,0,.75); }
-      .msg-text h2 { margin:0; font-size:clamp(1.7rem,7vw,2.6rem); letter-spacing:.14em; font-weight:600; }
-      .msg-sub { margin:.15em 0 1em; color:#ecd3a0; font-style:italic; font-size:clamp(1.05rem,4.4vw,1.45rem); }
+      .tree-waiting { display:none; min-height: calc(100dvh - 130px); align-items:center; justify-content:center; padding:14px 6px 22px; position:relative; z-index:1; box-sizing:border-box; }
+      /* Sessão da mensagem responsiva (23/12/2026): composição proporcional
+         à largura da área (cqw) e limitada pela altura da tela, para caber
+         em celular, tablet, notebook e computador sem sobrepor título/
+         assinatura e sem cortar ou hifenizar palavras. */
+      .msg-frame { position:relative; container-type:inline-size; box-sizing:border-box;
+        width:min(97vw, calc((100dvh - 138px) * 0.60), 620px);
+        padding:21.5cqw 0 31cqw; display:flex; align-items:center; justify-content:center; }
+      .msg-bat { position:absolute; z-index:1; top:0; right:2cqw; width:35cqw; pointer-events:none; }
+      .msg-dolphin { position:absolute; z-index:1; left:1cqw; bottom:0; width:27cqw; pointer-events:none; }
+      .msg-text { position:relative; z-index:2; isolation:isolate; width:87%; margin:0 auto; text-align:center; color:#f6efe1;
+        font-family:"Cormorant Garamond","Noto Serif KR",serif; text-shadow:0 2px 14px rgba(0,0,0,.75);
+        hyphens:none !important; word-break:normal; overflow-wrap:normal; }
+      .msg-text::before { content:""; position:absolute; z-index:-1; inset:-5cqw -6cqw;
+        background:radial-gradient(ellipse at center, rgba(7,32,68,.36) 0%, rgba(7,32,68,.22) 55%, rgba(7,32,68,0) 78%);
+        -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+        -webkit-mask-image:radial-gradient(ellipse at center, #000 55%, transparent 80%);
+        mask-image:radial-gradient(ellipse at center, #000 55%, transparent 80%); pointer-events:none; }
+      .msg-text h2 { margin:0; font-size:8.2cqw; line-height:1.12; letter-spacing:.13em; font-weight:600;
+        hyphens:none !important; word-break:normal; overflow-wrap:normal; }
+      .msg-sub { margin:.18em 0 .95em; color:#ecd3a0; font-style:italic; font-size:4.9cqw; line-height:1.25;
+        hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       .msg-gold { display:none; }
-      .msg-text p.body { margin:0 0 .9em; text-align:justify; text-align-last:center; line-height:1.52; font-size:clamp(1.02rem,4.3vw,1.3rem); }
-      .msg-sign { margin-top:1.1em; color:#ecd3a0; font-style:italic; font-size:clamp(1.25rem,5.4vw,1.8rem); line-height:1.35; }
+      .msg-text p.body { margin:0 0 .85em; text-align:justify; text-align-last:center; text-justify:inter-word;
+        line-height:1.46; font-size:4.75cqw;
+        hyphens:none !important; word-break:normal; overflow-wrap:normal; }
+      :lang(ko) .msg-text p.body, :lang(ko) .msg-sub, :lang(ko) .msg-sign { word-break:keep-all; }
+      .msg-sign { margin-top:1em; color:#ecd3a0; font-style:italic; font-size:5.9cqw; line-height:1.32;
+        hyphens:none !important; word-break:normal; overflow-wrap:normal; }
       .msg-sign small { display:block; font-size:.72em; color:#f6efe1; }
+      @media (min-width:700px) and (max-width:1023px) {
+        .msg-frame { width:min(94vw, calc((100dvh - 138px) * 0.68), 700px); }
+      }
       @media (min-width:1024px) {
-        .msg-frame { width:min(92vw,1280px); height:min(80dvh,740px); min-height:0; }
-        .msg-bat { width:23%; right:2%; top:2%; transform:none; }
-        .msg-dolphin { width:18.4%; left:3%; bottom:2%; }
-        .msg-text { width:min(58%,760px); transform:none; }
-        .msg-text h2 { font-size:3rem; }
-        .msg-sub { font-size:1.7rem; margin-bottom:.35em; }
-        .msg-gold { display:flex; align-items:center; gap:14px; justify-content:center; margin:.4em auto 1.1em; color:#d9b26a; }
+        .msg-frame { width:min(94vw, 1280px, calc((100dvh - 138px) * 1.72)); padding:8.5cqw 0 12cqw; }
+        .msg-bat { width:20.5cqw; right:2.5cqw; top:0; }
+        .msg-dolphin { width:15.5cqw; left:3cqw; bottom:0; }
+        .msg-text { width:min(62%,760px); }
+        .msg-text::before { inset:-3.2cqw -4.5cqw; }
+        .msg-text h2 { font-size:4.1cqw; }
+        .msg-sub { font-size:2.35cqw; margin-bottom:.3em; }
+        .msg-gold { display:flex; align-items:center; gap:14px; justify-content:center; margin:.35em auto .95em; color:#d9b26a; }
         .msg-gold::before,.msg-gold::after { content:""; height:3px; width:34%; background:linear-gradient(90deg,transparent,#d9b26a); border-radius:2px; box-shadow:0 0 10px rgba(217,178,106,.8); }
         .msg-gold::after { background:linear-gradient(90deg,#d9b26a,transparent); }
-        .msg-gold span { font-size:1.7rem; text-shadow:0 0 14px rgba(217,178,106,.95); }
-        .msg-text p.body { font-size:1.45rem; line-height:1.55; }
-        .msg-sign { font-size:2.1rem; }
+        .msg-gold span { font-size:2.3cqw; text-shadow:0 0 14px rgba(217,178,106,.95); }
+        .msg-text p.body { font-size:2.02cqw; line-height:1.5; }
+        .msg-sign { font-size:2.9cqw; }
       }
     </style>
     <script>
