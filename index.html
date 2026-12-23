@@ -1994,6 +1994,62 @@
         <p class="sign">Central LittleGirlsofCapi</p>
       </footer>
     </div>
+    <!-- Árvore das Eldorphins (23/12/2026): sessão aprovada na
+         prévia, atrás das camadas — oculta e inacessível ao
+         visitante enquanto a manutenção estiver na frente.
+         Fica como filha direta da página do Natal, fora da
+         seção antiga (.exp), para a liberação futura não ficar
+         presa atrás dela. Inicial, manutenção e mensagem
+         intactas. -->
+    <div id="arvoreEldorphin" hidden aria-hidden="true">
+        <div class="tree-scene" id="treeScene" role="group" aria-label="엘도르핀들의 크리스마스 트리" hidden>
+          <div class="sky-stars" id="arvoreSkyStars" aria-hidden="true"></div>
+          <div class="shooting-star ss-1" aria-hidden="true"></div>
+          <div class="shooting-star ss-2" aria-hidden="true"></div>
+          <div class="shooting-star ss-3" aria-hidden="true"></div>
+          <div class="tree-center" id="treeCenter">
+            <img class="tree-art" data-src="assets/arvore-natal-recorte.webp" alt="눈 내리는 겨울밤, 황금빛 조명과 황금 리본, 꼭대기의 빛나는 별, 선물과 랜턴으로 장식된 눈 덮인 크리스마스 트리" />
+            <div class="tree-ornaments" id="treeOrnaments"></div>
+            <p class="tree-remaining" id="treeRemaining" aria-live="polite">21</p>
+          </div>
+          <button class="tree-back" id="treeBack" type="button" aria-label="홈으로 돌아가기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Sem mensagem inicial: o CONHECER abre direto na
+             árvore em tela cheia, com os 21 enfeites. -->
+
+        <!-- Revelação em etapas: o enfeite se destaca na árvore,
+             a imagem surge pequena e depois se expande, e só
+             então nome e mensagem aparecem na área de texto com
+             moldura. Fechar volta para a árvore. -->
+        <!-- Revelação em etapas: o enfeite vem inteiro para
+             perto, sem fio e sem haste, nome em texto simples;
+             depois de um pouquinho a arte surge já carregada,
+             o enfeite some e o texto dela vem
+             embaixo da imagem, sem caixa e sem borda. -->
+        <div class="reveal" id="giftReveal" role="dialog" aria-modal="true" aria-labelledby="revealName" hidden>
+          <div class="reveal-backdrop" id="revealBackdrop"></div>
+          <div class="reveal-scroll">
+            <div class="reveal-inner">
+              <div class="reveal-stage">
+                <div class="reveal-orn" id="revealOrn">
+                  <img class="reveal-orn-img" id="revealOrnImg" alt="" decoding="async" />
+                  <img class="reveal-orn-art" id="revealOrnArt" alt="" decoding="async" hidden />
+                </div>
+                <img class="reveal-img" id="revealImg" alt="" decoding="async" fetchpriority="high" />
+              </div>
+              <div class="reveal-text">
+                <h3 class="reveal-name" id="revealName"></h3>
+                <p class="reveal-msg" id="revealMsg"></p>
+                <p class="reveal-trans" id="revealTrans" hidden></p>
+              </div>
+              <button class="reveal-close" id="revealClose" type="button" aria-label="메시지를 닫고 트리로 돌아가기">✕</button>
+            </div>
+          </div>
+        </div>
+    </div>
     </section>
 
     <!-- ================= PÁGINA DO CARD DE ANO NOVO (OUR NEW YEAR) =================
@@ -4763,6 +4819,1659 @@
           var mp=maint.querySelector("p"); if(mp&&mp.textContent!==t.waiting) mp.textContent=t.waiting; set(".msg-sub",t.msub); set(".msg-p1",t.p1); set(".msg-p2",t.p2); set(".msg-sign1",t.sign); set(".msg-sign2",t.sign2);
         }
         apply(); setInterval(apply,400);
+      })();
+    </script>
+    <!-- ÁRVORE DAS ELDORPHINS (23/12/2026) — sessão aprovada na
+         prévia, subida ATRÁS das camadas, como a Jamila pediu:
+         página inicial, tela de manutenção na frente e página de
+         mensagem continuam exatamente como estavam; a árvore fica
+         oculta e inacessível ao visitante (sem botão, sem link,
+         sem abertura automática por data ou horário) até a
+         liberação manual dela. Nada além da árvore foi adicionado:
+         este bloco e o HTML da árvore na página do Natal são
+         só inserções; nenhuma linha existente mudou. -->
+    <style>
+      /* Atrás das camadas: a sessão inteira nasce oculta e só a
+         liberação manual (enterTree, no script abaixo) a mostra. */
+      #arvoreEldorphin[hidden] { display: none !important; }
+      /* ---------- Natal aberto: fundo do cenário da árvore ----------
+         O fundo do cenário é a imagem enviada pela Jamila: céu
+         noturno estrelado azul-marinho, estrela cadente, neve
+         caindo e campo de neve embaixo, cobrindo a tela inteira
+         de ponta a ponta. Por cima dela, a árvore atual fica
+         centralizada (ver .tree-scene), recortada da arte
+         original com os presentes e lanternas da base — sem
+         card, sem caixa e sem moldura. Ancorado para o horizonte
+         do campo de neve ficar atrás da base da árvore também
+         nas telas largas. Vale só com o Natal aberto; antes da
+         abertura, a página mantém o fundo do site com a prévia
+         elegante. */
+      body.natal-open.natal-tree-open::before {
+        background-image: url("assets/fundo-arvore-natal.jpg?v=20261223");
+        background-size: cover;
+        background-position: 50% 78%;
+        background-repeat: no-repeat;
+        /* Sem o desfoque e o escurecimento da página do Natal:
+           o fundo do cenário é a imagem enviada, nítida e nas
+           cores originais dela. */
+        filter: none;
+      }
+      @media (max-width: 640px) {
+        body.natal-open.natal-tree-open::before {
+          background-image: url("assets/fundo-arvore-natal.jpg?v=20261223");
+          background-size: cover;
+          background-position: 50% 78%;
+          filter: none;
+        }
+      }
+      /* ---------- Natal aberto: a árvore das Eldorphins ----------
+         Mesma interface do site ao vivo: seletor de idiomas
+         한국어 | ENG | PT centrado no topo, seta de voltar
+         centrada logo abaixo, título OUR CHRISTMAS com o
+         subtítulo dourado, coluna de 920px, botão de volume
+         pequeno e translúcido no canto superior direito e
+         rodapé com a saudação e a assinatura. A nova arte da
+         árvore
+         nevada é o cenário principal. Sem instrução de
+         arrastar ou tocar e sem textos de participação nesta
+         tela — o formulário continua no site para antes da
+         abertura, apenas não aparece aqui. */
+      /* --tree-top: altura do topo da interface (idiomas, seta
+         e título); a árvore do fundo começa logo abaixo dele,
+         com a estrela inteira e visível em qualquer aparelho. */
+      #natalPage.message-open { --tree-top: 160px; }
+      #natalPage.message-open .join { display: none !important; }
+      #natalPage.message-open .page {
+        max-width: 920px;
+        padding: 0 16px;
+        z-index: 2;
+        /* A interface flutua sobre o cenário da árvore: só os
+           itens interativos capturam o toque; nas áreas livres
+           o toque chega aos enfeites pendurados no fundo. */
+        pointer-events: none;
+      }
+      #natalPage.message-open .lang-switch,
+      #natalPage.message-open .back-link,
+      #natalPage.message-open footer,
+      #natalPage.message-open #arvoreEldorphin .reveal { pointer-events: auto; }
+      #natalPage.message-open .exp {
+        display: flex; flex-direction: column; align-items: center;
+        padding-top: 10px;
+      }
+      /* Ao entrar em OUR CHRISTMAS pelo CONHECER, a árvore com
+         os enfeites abre direto em tela cheia (etapa
+         tree-stage, mais abaixo) — sem mensagem inicial e sem
+         setinha intermediária. */
+      #natalPage.message-open .exp-head { margin-bottom: 0; }
+      #natalPage.message-open:not(.tree-stage) #arvoreEldorphin .tree-scene { display: none !important; }
+      #natalPage.message-open footer {
+        padding: 18px 0 calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+
+      /* ---------- Cenário da árvore ----------
+         O fundo do cenário é a imagem do céu estrelado com o
+         campo de neve (body.natal-tree-open::before), ocupando
+         a tela toda de ponta a ponta: nada de card, caixa,
+         moldura ou borda ao redor da árvore. A árvore atual,
+         recortada da arte original com os presentes e lanternas
+         da base, fica centralizada no centro da página em todos
+         os tamanhos, inteira (estrela, galhos, presentes e
+         lanternas), na proporção original da arte (941 × 1672).
+         Os enfeites das Eldorphins penduram sobre ela, alinhados
+         à árvore central. */
+      #natalPage #arvoreEldorphin .tree-scene {
+        position: fixed; inset: 0; z-index: 0;
+        overflow: hidden; pointer-events: none;
+      }
+      /* Véu suave no topo e na base do cenário, para o título,
+         a mensagem e o rodapé continuarem legíveis sobre a
+         neve e o céu, sem esconder a árvore. */
+      #natalPage #arvoreEldorphin .tree-scene::after {
+        content: ""; position: absolute; inset: 0; z-index: 3;
+        background: linear-gradient(180deg, rgba(2, 10, 26, 0.22) 0%, transparent 20%, transparent 82%, rgba(2, 10, 26, 0.3) 100%);
+        pointer-events: none;
+      }
+      #natalPage #arvoreEldorphin .tree-center {
+        /* Sem borda, sem cantos, sem sombra: só a árvore da
+           imagem enviada pela Jamila, inteira e centralizada,
+           na proporção original dela (941 × 1672). No celular
+           ela encosta nas laterais; no computador, a altura
+           manda e o cenário nevado preenche o resto da tela. */
+        position: absolute; left: 50%; top: 50%; z-index: 2;
+        width: min(122vw, 56.28dvh);
+        aspect-ratio: 941 / 1672;
+        transform: translate(-50%, -50%);
+      }
+      #natalPage #arvoreEldorphin .tree-art {
+        position: absolute; inset: 0; z-index: 1;
+        width: 100%; height: 100%;
+        object-fit: cover; display: block;
+        /* Recorte com transparência ao redor da árvore: nenhum
+           retângulo se desenha ao redor dela e o fundo do
+           cenário aparece em volta. */
+      }
+      #natalPage #arvoreEldorphin .tree-center.has-highlight .tree-art { filter: brightness(0.78) saturate(0.92); }
+      #natalPage #arvoreEldorphin .tree-ornaments { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+      /* Quantidade de enfeites a serem lidos: só o número,
+         centralizado logo acima da estrela do topo (a ponta
+         dela fica entre os algarismos, como a Jamila marcou),
+         em texto simples dourado, sem caixa e sem borda.
+         Começa em 21 e diminui a cada enfeite lido. Ao
+         concluir todas as 21 leituras, a numeração some de
+         vez — não volta para 21 nem reaparece quando os
+         enfeites retornam à árvore. */
+      #natalPage #arvoreEldorphin .tree-remaining {
+        position: absolute; left: 50%; top: 15.4%; z-index: 6;
+        transform: translate(-50%, -100%);
+        margin: 0; padding: 0; pointer-events: none;
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: min(7.6vw, 3.6dvh); line-height: 1;
+        letter-spacing: 0.1em; margin-right: -0.1em;
+        color: var(--gold-soft); font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 14px rgba(236, 211, 160, 0.75), 0 0 30px rgba(217, 178, 106, 0.45), 0 2px 8px rgba(1, 6, 18, 0.8);
+        transition: opacity 0.6s ease, visibility 0s;
+      }
+      /* Leituras concluídas: o número esmaece e sai de cena
+         para sempre neste ciclo, mesmo com o retorno dos
+         enfeites (ver updateProgress). */
+      #natalPage #arvoreEldorphin .tree-remaining.is-done {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+      }
+      #natalPage #arvoreEldorphin .tree-progress {
+        position: absolute; left: 50%;
+        bottom: calc(54px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 6;
+        transform: translateX(-50%);
+        margin: 0; padding: 7px 14px; white-space: nowrap;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(3, 20, 44, 0.82);
+        color: var(--gold-soft);
+        font-size: 0.72rem; letter-spacing: 0.13em; line-height: 1.4;
+        text-transform: uppercase;
+        max-width: 94vw;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      /* Ao rolar para a mensagem, o progresso sai de cena. */
+      #natalPage #arvoreEldorphin .tree-progress.is-away { opacity: 0; }
+
+      /* ---------- Enfeites das Eldorphins ----------
+         Miniaturas físicas pequenas e delicadas — golfinho,
+         floco de neve, chapéu do Noel e os demais objetos,
+         reconhecíveis pela silhueta; o cristal/vidro é só o
+         material. Cada uma pende de um fio fino ligado ao
+         galho e à argola dourada do objeto, nenhuma flutuando:
+         o balanço gira em torno do ponto do galho, então fio,
+         argola e objeto se movem juntos. Não lida: luz própria
+         suave e a arte dela dentro do objeto. Já lida: some
+         completamente da árvore, fio incluído, e só retorna
+         quando todas as 21 forem lidas. */
+      #natalPage #arvoreEldorphin .ornament {
+        position: absolute; z-index: 2;
+        /* 5% menores que o tamanho anterior na árvore
+           (37,3–51,8px → 35,4–49,2px), nas mesmas posições,
+           redistribuídos em fileiras de 1 a 6 seguindo o cone
+           da árvore, do topo à base, todos dentro da silhueta
+           dos galhos. O tamanho de perto, ao clicar, não muda. */
+        width: clamp(35.4px, 9.99%, 49.2px); height: 73.8px;
+        min-height: 44px;
+        pointer-events: auto;
+        transform: translate(-50%, 0);
+        padding: 0; border: 0; border-radius: 0;
+        background: none; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        /* Toque responde na hora, sem espera de duplo toque. */
+        touch-action: manipulation;
+        transition: opacity 0.45s ease, visibility 0s;
+      }
+      #natalPage #arvoreEldorphin .orn-hanger {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center;
+        transform-origin: 50% 0;
+        will-change: transform;
+        animation: ornSwing var(--dur, 4.2s) ease-in-out var(--delay, 0s) infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes ornSwing {
+        from { transform: rotate(-2.6deg); }
+        to { transform: rotate(2.6deg); }
+      }
+      #natalPage #arvoreEldorphin .orn-thread {
+        /* fio visível, ligado ao galho (topo, com o nó
+           dourado) e à argola do objeto: nenhum enfeite
+           flutua, todos pendem do galho acima */
+        position: relative;
+        width: 1.5px; height: var(--thread, 20px); flex: none;
+        background: linear-gradient(180deg, rgba(236, 211, 160, 0.6), rgba(236, 211, 160, 1));
+        box-shadow: 0 0 5px rgba(236, 211, 160, 0.65);
+      }
+      #natalPage #arvoreEldorphin .orn-thread::before {
+        /* nó onde o fio se prende ao galho */
+        content: ""; position: absolute; top: -2px; left: 50%;
+        width: 5px; height: 5px; border-radius: 50%;
+        transform: translateX(-50%);
+        background: radial-gradient(circle at 35% 35%, #fff3d6, #d9b26a 72%);
+        box-shadow: 0 0 6px rgba(236, 211, 160, 0.85);
+      }
+      #natalPage #arvoreEldorphin .orn-wrap {
+        position: relative; width: 100%;
+        display: grid; place-items: center;
+        margin-top: -3px;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #natalPage #arvoreEldorphin .orn-glow {
+        position: absolute; left: 50%; top: 50%; z-index: 0;
+        width: 128%; aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(250, 219, 148, 0.5) 0%, rgba(246, 205, 118, 0.22) 46%, transparent 72%);
+        animation: ornGlowPulse 3.2s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes ornGlowPulse {
+        from { opacity: 0.59; }
+        to { opacity: 1; }
+      }
+      #natalPage #arvoreEldorphin .orn-obj {
+        position: relative; z-index: 1;
+        display: block; width: 100%; height: auto;
+        max-height: 47.7px; object-fit: contain;
+        /* 7% mais visível: brilho, contraste e luz própria
+           um pouco maiores, sem mudar o desenho do objeto. */
+        filter: brightness(1.07) contrast(1.07) drop-shadow(0 7px 11px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 11.8px rgba(246, 205, 118, 0.48));
+        transition: filter 0.6s ease, opacity 0.6s ease;
+      }
+      #natalPage #arvoreEldorphin .orn-art {
+        /* a arte dela dentro do objeto, com as bordas
+           dissolvidas no cristal */
+        position: absolute; left: 50%; top: 54%; z-index: 2;
+        width: 36%; aspect-ratio: 1; object-fit: cover;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        -webkit-mask-image: radial-gradient(circle, #000 36%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 36%, transparent 68%);
+        opacity: 0.94;
+        transition: opacity 0.6s ease;
+        pointer-events: none;
+      }
+      #natalPage #arvoreEldorphin .ornament:hover .orn-wrap,
+      #natalPage #arvoreEldorphin .ornament:focus-visible .orn-wrap { transform: scale(1.08); }
+      #natalPage #arvoreEldorphin .ornament:focus-visible { outline: none; }
+      #natalPage #arvoreEldorphin .ornament:focus-visible .orn-obj {
+        filter: brightness(1.07) contrast(1.07) drop-shadow(0 7px 11px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 21.4px rgba(250, 219, 148, 0.95));
+      }
+      /* Já lida: some completamente da árvore — objeto, arte,
+         luz e fio juntos — e não recebe mais toque. Só retorna
+         quando todas as 21 forem lidas (ver restoreAllOrnaments).
+         O visibility espera o esmaecimento terminar; ao voltar,
+         ele reaparece na hora e esmaece para dentro. */
+      #natalPage #arvoreEldorphin .ornament.is-read {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+      }
+      /* Toque: o enfeite se destaca e os outros recuam */
+      #natalPage #arvoreEldorphin .tree-center.has-highlight .ornament:not(.is-highlighted) { opacity: 0.35; }
+      #natalPage #arvoreEldorphin .ornament.is-highlighted { z-index: 5; }
+      #natalPage #arvoreEldorphin .ornament.is-highlighted .orn-wrap { transform: scale(1.2); }
+      /* Ao ler as 21, todas retornam de uma vez, nas mesmas
+         posições, com arte, luz e balanço, num clarão suave */
+      #natalPage #arvoreEldorphin .tree-center.restored .ornament { animation: ornReturn 1.2s ease-out; }
+      #natalPage #arvoreEldorphin .tree-center.restored .orn-glow { animation: ornRestore 2.4s ease-out; }
+      #natalPage #arvoreEldorphin .tree-center.restored .orn-obj { animation: ornRestoreObj 2.4s ease-out; }
+      @keyframes ornReturn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      @keyframes ornRestore {
+        0% { opacity: 0; }
+        35% { opacity: 1; }
+        100% { opacity: 0.75; }
+      }
+      @keyframes ornRestoreObj {
+        0% { filter: brightness(1.07) contrast(1.07) drop-shadow(0 7px 11px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 11.8px rgba(246, 205, 118, 0.48)); }
+        45% { filter: brightness(1.35) drop-shadow(0 0 24px rgba(250, 219, 148, 0.95)); }
+        100% { filter: brightness(1.07) contrast(1.07) drop-shadow(0 7px 11px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 11.8px rgba(246, 205, 118, 0.48)); }
+      }
+      /* Estrela (Jeanne Marban) e anjinho (Sabrina Godoi)
+         estavam camuflados entre as fitas douradas, as luzes
+         e a neve dos galhos: só estes dois ganham mais
+         contraste, luz própria mais forte e um contorno
+         delicado escuro ao redor da silhueta, para se
+         separarem do fundo. Posição e tamanho não mudam, e
+         os outros 19 enfeites ficam como estavam. */
+      #natalPage #arvoreEldorphin .ornament.orn-estrela .orn-glow,
+      #natalPage #arvoreEldorphin .ornament.orn-anjo .orn-glow {
+        width: 152%;
+        background: radial-gradient(circle, rgba(255, 246, 205, 0.78) 0%, rgba(255, 214, 120, 0.34) 44%, transparent 72%);
+      }
+      #natalPage #arvoreEldorphin .ornament.orn-estrela .orn-obj {
+        filter: brightness(1.2) contrast(1.16) saturate(1.14)
+          drop-shadow(1.5px 0 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(-1.5px 0 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(0 1.5px 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(0 -1.5px 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(0 7px 11px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 0 17px rgba(255, 216, 112, 0.9));
+      }
+      #natalPage #arvoreEldorphin .ornament.orn-anjo .orn-obj {
+        filter: brightness(1.16) contrast(1.15) saturate(1.12)
+          drop-shadow(1.5px 0 0 rgba(72, 42, 8, 0.85))
+          drop-shadow(-1.5px 0 0 rgba(72, 42, 8, 0.85))
+          drop-shadow(0 1.5px 0 rgba(72, 42, 8, 0.85))
+          drop-shadow(0 -1.5px 0 rgba(72, 42, 8, 0.85))
+          drop-shadow(0 7px 11px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 0 16px rgba(255, 238, 192, 0.88));
+      }
+      /* No retorno de todos, estrela e anjinho mantêm o
+         contorno durante o clarão, sem voltar a se camuflar. */
+      #natalPage #arvoreEldorphin .tree-center.restored .ornament.orn-estrela .orn-obj,
+      #natalPage #arvoreEldorphin .tree-center.restored .ornament.orn-anjo .orn-obj {
+        animation: ornRestoreObjStrong 2.4s ease-out;
+      }
+      @keyframes ornRestoreObjStrong {
+        0%, 100% { filter: brightness(1.18) contrast(1.15) saturate(1.13)
+          drop-shadow(1.5px 0 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(-1.5px 0 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(0 1.5px 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(0 -1.5px 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(0 7px 11px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 0 16px rgba(255, 226, 150, 0.88)); }
+        45% { filter: brightness(1.42) contrast(1.16) saturate(1.14)
+          drop-shadow(1.5px 0 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(-1.5px 0 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(0 1.5px 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(0 -1.5px 0 rgba(60, 34, 4, 0.87))
+          drop-shadow(0 0 26px rgba(255, 232, 160, 1)); }
+      }
+      #natalPage #arvoreEldorphin .ornament.orn-estrela:focus-visible .orn-obj,
+      #natalPage #arvoreEldorphin .ornament.orn-anjo:focus-visible .orn-obj {
+        filter: brightness(1.22) contrast(1.16) saturate(1.14)
+          drop-shadow(1.5px 0 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(-1.5px 0 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(0 1.5px 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(0 -1.5px 0 rgba(56, 30, 2, 0.88))
+          drop-shadow(0 7px 11px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 0 24px rgba(255, 228, 150, 1));
+      }
+
+      /* ---------- Revelação em etapas ----------
+         1) O enfeite vem inteiro para perto, sem fio e sem
+            haste, com o nome em texto simples — sem fundo e
+            sem borda.
+         2) Depois de um pouquinho (cerca de 1 segundo), a arte
+            dela surge já carregada e o enfeite some da tela;
+            o texto dela vem embaixo da imagem, sem fundo azul
+            e sem borda dourada. Quem enviou só mensagem vê o
+            texto no lugar da arte. */
+      #natalPage #arvoreEldorphin .reveal {
+        position: fixed; inset: 0; z-index: 900;
+      }
+      #natalPage #arvoreEldorphin .reveal[hidden] { display: none !important; }
+      #natalPage #arvoreEldorphin .reveal-backdrop {
+        /* Estendido além das bordas para o desfoque forte não
+           deixar faixa nítida nas laterais da tela. */
+        position: absolute; inset: -28px;
+        /* Fundo limpo e escuro atrás do enfeite de perto,
+           igual para TODOS os 21: véu azul-marinho bem fechado
+           e desfoque forte com brilho bem reduzido, para a
+           árvore dourada atrás sumir por completo — sem a
+           mancha de luz oval que ela ainda formava atrás do
+           sino, do coração e dos demais enfeites com o véu
+           leve de antes. A única luz em volta do enfeite é o
+           fio sutil rente ao contorno dele (.reveal-orn-img).
+           Vale na etapa de perto e na leitura da arte e da
+           mensagem. */
+        background: rgba(2, 10, 26, 0.93);
+        -webkit-backdrop-filter: blur(8px) brightness(0.55) saturate(0.7);
+        backdrop-filter: blur(8px) brightness(0.55) saturate(0.7);
+        opacity: 0; transition: opacity 0.55s ease;
+      }
+      #natalPage #arvoreEldorphin .reveal.is-in .reveal-backdrop { opacity: 1; }
+      #natalPage #arvoreEldorphin .reveal-scroll {
+        position: relative; height: 100%; height: 100dvh;
+        overflow-y: auto; display: flex; justify-content: center;
+        scrollbar-width: none;
+        /* Rolagem vertical responde já no toque, sem esperar a
+           arte terminar de surgir nem arrastar a página atrás. */
+        touch-action: pan-y;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        /* Respiro no topo para a fileira dos botoes (X no canto
+           esquerdo, volume no direito): a arte comeca bem abaixo
+           deles, centrada, sem nenhum icone sobre ela. */
+        padding: calc(80px + env(safe-area-inset-top, 0px)) 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      #natalPage #arvoreEldorphin .reveal-scroll::-webkit-scrollbar { display: none; }
+      #natalPage #arvoreEldorphin .reveal-inner {
+        /* --reveal-emerge-shift: deslocamento calculado ao
+           abrir cada enfeite para o conjunto visível na etapa
+           de perto (enfeite + nome) ficar no centro vertical
+           da tela, sem contar a arte e a mensagem ainda
+           invisíveis, que reservam espaço abaixo do nome. */
+        --reveal-emerge-shift: 0px;
+        position: relative; margin: auto;
+        display: flex; flex-direction: column; align-items: center;
+        width: min(92vw, 540px);
+        text-align: center;
+      }
+      #natalPage #arvoreEldorphin .reveal-stage {
+        display: grid; place-items: center; justify-items: center;
+        width: 100%;
+        transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      /* Etapa de perto: enfeite e nome descem juntos até o
+         centro da tela; quando a arte surge (stage-open), o
+         deslocamento sai suavemente e o conjunto final volta
+         à posição de leitura, sem salto. */
+      #natalPage #arvoreEldorphin .reveal.stage-emerge:not(.stage-open) .reveal-stage {
+        transform: translateY(var(--reveal-emerge-shift, 0px));
+      }
+      #natalPage #arvoreEldorphin .reveal-orn, #natalPage #arvoreEldorphin .reveal-img { grid-area: 1 / 1; }
+      #natalPage #arvoreEldorphin .reveal-orn {
+        position: relative;
+        display: grid; place-items: center;
+        opacity: 0; transform: scale(0.72) translateY(14px);
+        transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.22, 1.15, 0.36, 1);
+      }
+      #natalPage #arvoreEldorphin .reveal.stage-emerge .reveal-orn { opacity: 1; transform: scale(1) translateY(0); }
+      #natalPage #arvoreEldorphin .reveal.stage-open .reveal-orn {
+        /* O enfeite se dissolve devagar enquanto a arte surge,
+           num cruzamento suave — sem troca brusca de um pelo
+           outro. */
+        opacity: 0; transform: scale(0.9) translateY(-12px);
+        transition: opacity 1.45s cubic-bezier(0.22, 0.61, 0.21, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+      #natalPage #arvoreEldorphin .reveal.stage-text .reveal-orn { display: none; }
+      /* Sem halo nenhum atrás do enfeite de perto: nenhum
+         elemento de brilho atrás dele — a única luz é o fio
+         rente ao contorno da imagem, logo abaixo. */
+      #natalPage #arvoreEldorphin .reveal-orn-img {
+        /* De perto, 3% menor que o tamanho anterior
+           (50,22vw/243,66px e 39,06dvh → 48,71vw/236,35px e
+           37,89dvh), para todos os enfeites; na árvore, nada
+           muda. A luz dourada acompanha o contorno do objeto:
+           sombras projetadas a partir da própria silhueta dele
+           (transparência da imagem) — um fio de luz rente à
+           borda e um brilho suave logo em volta dela, sem
+           círculo de luz atrás. */
+        position: relative; z-index: 1;
+        display: block; margin-inline: auto;
+        width: min(48.71vw, 236.35px); height: auto;
+        max-height: 37.89dvh; object-fit: contain;
+        /* Linha de luz dourada delicada desenhando a silhueta,
+           visível no celular mas ainda sutil: sombras projetadas
+           da própria transparência da imagem nos quatro lados
+           (1,2px, dourado claro bem presente) formam o fio rente
+           ao contorno; um resplendor curtinho de 6px e outro
+           ainda mais leve de 12px acompanham só a forma do
+           enfeite — sem mancha oval nem círculo de luz atrás.
+           Vale igual para todos os 21. */
+        filter:
+          drop-shadow(1.2px 0 0 rgba(255, 226, 158, 0.85))
+          drop-shadow(-1.2px 0 0 rgba(255, 226, 158, 0.85))
+          drop-shadow(0 1.2px 0 rgba(255, 226, 158, 0.85))
+          drop-shadow(0 -1.2px 0 rgba(255, 226, 158, 0.85))
+          drop-shadow(0 0 6px rgba(250, 212, 124, 0.45))
+          drop-shadow(0 0 12px rgba(246, 205, 118, 0.2))
+          drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+      }
+      #natalPage #arvoreEldorphin .reveal-orn-art {
+        position: absolute; left: 50%; top: 54%; z-index: 2;
+        width: 30%; aspect-ratio: 1; object-fit: cover;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        -webkit-mask-image: radial-gradient(circle, #000 36%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 36%, transparent 68%);
+        opacity: 0.88;
+        pointer-events: none;
+      }
+      #natalPage #arvoreEldorphin .reveal-img {
+        display: block; margin-inline: auto;
+        width: auto; height: auto;
+        /* Centrada e afastada dos botoes dos cantos: um pouco
+           mais estreita e baixa que antes, com respiro dos
+           lados e do topo em qualquer formato de arte. */
+        max-width: min(84vw, 430px); max-height: 50dvh;
+        width: min(84vw, 430px, calc(50dvh * var(--art-ar, 1)));
+        aspect-ratio: var(--art-ar, auto);
+        object-fit: contain;
+        border: 0; border-radius: 4px;
+        box-shadow: none;
+        /* Surgimento delicado e mais calmo: a arte já vem
+           carregada e começa a aparecer na hora (sem espera
+           nem atraso de carregamento — é só a transição mais
+           lenta), mas bem aos poucos — transparente, um
+           pouquinho menor e levemente abaixo, aproximando-se
+           devagar até o tamanho final, enquanto o enfeite se
+           dissolve no mesmo ritmo. Nada surge de repente. Só
+           transparência e aproximação, que o celular anima
+           sem pesar. */
+        filter: drop-shadow(0 26px 52px rgba(0, 0, 0, 0.62));
+        opacity: 0; transform: scale(0.93) translateY(14px);
+        transition:
+          opacity 1.65s cubic-bezier(0.22, 0.61, 0.21, 1),
+          transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+        pointer-events: none;
+      }
+      /* A arte só surge quando a imagem DESTE enfeite já está
+         pronta (art-ready, marcada no JS ao carregar/decodificar
+         a imagem atual): nunca aparece uma prévia rápida da arte
+         do enfeite anterior ao abrir o próximo. */
+      #natalPage #arvoreEldorphin .reveal.stage-open.art-ready .reveal-img { opacity: 1; transform: scale(1) translateY(0); }
+      #natalPage #arvoreEldorphin .reveal.no-art .reveal-img { display: none; }
+      /* Troca de enfeite sem resíduo: enquanto is-resetting está
+         presente (ao fechar e na preparação da próxima abertura),
+         nada da leitura anterior fica visível nem anima a partir
+         do estado dela — arte, mensagem, enfeite de perto, nome
+         e véu partem do zero, sem transição herdada. A classe sai
+         antes da emergência delicada, que segue como estava. */
+      #natalPage #arvoreEldorphin .reveal.is-resetting .reveal-backdrop,
+      #natalPage #arvoreEldorphin .reveal.is-resetting .reveal-orn,
+      #natalPage #arvoreEldorphin .reveal.is-resetting .reveal-img,
+      #natalPage #arvoreEldorphin .reveal.is-resetting .reveal-text,
+      #natalPage #arvoreEldorphin .reveal.is-resetting .reveal-msg,
+      #natalPage #arvoreEldorphin .reveal.is-resetting .reveal-trans,
+      #natalPage #arvoreEldorphin .reveal.is-resetting .reveal-close {
+        opacity: 0 !important;
+        transition: none !important;
+      }
+      #natalPage #arvoreEldorphin .reveal-text {
+        /* texto simples sobre o cenário: sem fundo azul,
+           sem borda dourada, sem caixa */
+        width: min(92vw, 480px);
+        margin-top: 14px; margin-inline: auto; padding: 0 6px;
+        background: none; border: 0; box-shadow: none;
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95), 0 0 26px rgba(2, 14, 34, 0.9), 0 2px 4px rgba(0, 0, 0, 0.85);
+        opacity: 0; transform: translateY(10px);
+        transition: opacity 0.6s ease, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      /* O nome acompanha o enfeite no centro da tela na etapa
+         de perto; ao surgir a arte, volta com ele, sem salto. */
+      #natalPage #arvoreEldorphin .reveal.stage-emerge .reveal-text {
+        opacity: 1; transform: translateY(var(--reveal-emerge-shift, 0px));
+      }
+      #natalPage #arvoreEldorphin .reveal.stage-open .reveal-text { transform: translateY(0); }
+      #natalPage #arvoreEldorphin .reveal-name {
+        font-family: "Cormorant Garamond", "Noto Serif KR", serif; font-weight: 700;
+        font-size: 1.55rem; line-height: 1.15; letter-spacing: 0.03em;
+        margin: 0; color: var(--gold-soft);
+        background: none; border: 0;
+      }
+      #natalPage #arvoreEldorphin .reveal-msg, #natalPage #arvoreEldorphin .reveal-trans {
+        /* A mensagem acompanha o surgimento delicado da arte:
+           começa só milésimos depois dela (80ms, quase junto,
+           sem esperar a arte terminar de surgir) e também
+           entra aos poucos, no mesmo ritmo calmo. */
+        opacity: 0; transform: translateY(12px);
+        transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.21, 1) 0.08s, transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+      }
+      /* A mensagem acompanha a arte deste enfeite: só entra
+         (milésimos depois dela, pelo atraso acima) quando a
+         imagem atual está pronta — nunca a mensagem anterior. */
+      #natalPage #arvoreEldorphin .reveal.stage-open.art-ready .reveal-msg,
+      #natalPage #arvoreEldorphin .reveal.stage-open.art-ready .reveal-trans { opacity: 1; transform: translateY(0); }
+      /* Mensagens grandes, que usam rolagem: o bloco de texto é
+         alto e animar a subida dele junto com o esmaecimento
+         pesava no celular — o texto demorava a aparecer, bem
+         depois da arte, diferente das mensagens curtas. Nestas,
+         o texto surge só na transparência, começando os mesmos
+         milésimos depois da arte (80ms) e já visível logo em
+         seguida, sem subir; a camada é preparada durante o
+         segundo do enfeite de perto (will-change), então nada
+         precisa ser desenhado na hora em que a arte surge. A
+         sombra do texto fica um pouco mais leve só nestas, para
+         a rolagem não pesar — a leitura continua a mesma sobre
+         o véu escuro. Arte, posições e tempos das mensagens
+         curtas não mudam. */
+      #natalPage #arvoreEldorphin .reveal.is-long .reveal-msg,
+      #natalPage #arvoreEldorphin .reveal.is-long .reveal-trans {
+        transform: none;
+        transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) 0.08s;
+        will-change: opacity;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9), 0 2px 4px rgba(0, 0, 0, 0.85);
+      }
+      /* Nestas, o conjunto também assenta rápido na posição de
+         leitura quando a arte surge, para a rolagem funcionar
+         de imediato, sem o texto continuar deslizando sozinho
+         enquanto a pessoa já está rolando. */
+      #natalPage #arvoreEldorphin .reveal.is-long .reveal-stage,
+      #natalPage #arvoreEldorphin .reveal.is-long .reveal-text { will-change: transform; }
+      #natalPage #arvoreEldorphin .reveal.is-long.stage-open .reveal-stage,
+      #natalPage #arvoreEldorphin .reveal.is-long.stage-open .reveal-text {
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+      }
+      #natalPage #arvoreEldorphin .reveal-msg {
+        font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+        /* 5% menor que antes (1.14rem) e linhas mais juntas
+           (1.55 -> 1.42), em todos os idiomas. */
+        font-size: 1.083rem; line-height: 1.42;
+        margin: 10px auto 0; max-width: 420px; color: var(--cream);
+        white-space: pre-line; overflow-wrap: break-word;
+      }
+      #natalPage #arvoreEldorphin .reveal-trans {
+        margin: 14px auto 0; max-width: 420px;
+        border: 0;
+        font-size: 0.893rem; font-style: italic; line-height: 1.42;
+        color: var(--cream-dim);
+      }
+      #natalPage #arvoreEldorphin .reveal-trans b {
+        display: block; font-style: normal; font-weight: 500;
+        font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+        color: rgba(236, 211, 160, 0.75); margin-bottom: 6px;
+      }
+      #natalPage #arvoreEldorphin .reveal-close {
+        position: fixed;
+        /* Canto superior ESQUERDO, bem longe do botao de volume,
+           que fica no canto superior direito: os dois nunca se
+           juntam nem ficam sobre a arte centrada abaixo deles.
+           Mesma bolha de vidro discreta do controle de som. */
+        top: max(10px, env(safe-area-inset-top, 0px));
+        left: max(12px, calc((100vw - 920px) / 2 + 4px), env(safe-area-inset-left, 0px));
+        right: auto;
+        z-index: 3;
+        width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        border: 1px solid rgba(190, 228, 252, 0.26); cursor: pointer;
+        background: linear-gradient(180deg, rgba(56, 116, 172, 0.22), rgba(6, 26, 54, 0.3));
+        -webkit-backdrop-filter: blur(10px) saturate(1.2);
+        backdrop-filter: blur(10px) saturate(1.2);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(220, 240, 255, 0.18);
+        color: var(--gold-soft);
+        font-size: 1.3rem; line-height: 1;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.45s ease 0.3s, color 0.25s ease;
+      }
+      #natalPage #arvoreEldorphin .reveal.stage-emerge .reveal-close { opacity: 0.92; pointer-events: auto; }
+      #natalPage #arvoreEldorphin .reveal-close:hover { color: #ffffff; }
+      #natalPage #arvoreEldorphin .reveal-close:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 3px; }
+      body.reveal-locked { overflow: hidden; }
+      /* Leitura aberta: balanço, luz pulsante, estrelas e estrela
+         cadente pausam atrás do véu desfocado — a abertura e a
+         leitura ficam leves no celular; ao fechar, tudo retoma
+         de onde estava. Visual e tempos não mudam. */
+      body.reveal-locked #natalPage #arvoreEldorphin .orn-hanger,
+      body.reveal-locked #natalPage #arvoreEldorphin .orn-glow,
+      body.reveal-locked #natalPage #arvoreEldorphin .sky-stars i,
+      body.reveal-locked #natalPage #arvoreEldorphin .shooting-star { animation-play-state: paused; }
+      #natalPage #arvoreEldorphin .reveal-close, #natalPage #arvoreEldorphin .tree-back { touch-action: manipulation; }
+
+      /* Celular em pé, como no site: idiomas centrados no
+         topo, seta centrada abaixo, título, e a árvore do
+         fundo ocupando a tela toda, de ponta a ponta. */
+      @media (max-width: 640px) {
+        #natalPage.message-open .page { padding: 0 12px; }
+        #natalPage.message-open { --tree-top: 152px; }
+        #natalPage #arvoreEldorphin .reveal-name { font-size: 1.5rem; }
+        #natalPage #arvoreEldorphin .reveal-msg { font-size: 1.026rem; }
+        #natalPage #arvoreEldorphin .reveal-close {
+          top: max(8px, env(safe-area-inset-top, 0px));
+          left: max(12px, env(safe-area-inset-left, 0px));
+        }
+      }
+      /* Tablet em pé: árvore central maior. */
+      @media (min-width: 641px) and (max-width: 1023px) and (orientation: portrait) {
+        #natalPage.message-open { --tree-top: 164px; }
+      }
+      /* Celular deitado: a árvore continua centralizada no
+         fundo, com enfeites proporcionais à altura menor. */
+      @media (orientation: landscape) and (max-height: 560px) {
+        #natalPage.message-open { --tree-top: 104px; }
+        #natalPage.message-open .lang-switch { margin-top: 2px; }
+        #natalPage.message-open .lang-switch button { min-height: 2.25rem; padding: 4px 9px; }
+        #natalPage.message-open .back-link { margin-top: 0; }
+        #natalPage.message-open .back-link a { padding: 6px 4px 4px; }
+        #natalPage.message-open .exp { padding-top: 6px; }
+        #natalPage.message-open .exp-head h2 { font-size: 1.1rem; }
+        #natalPage.message-open .exp-head .exp-sub { font-size: 0.9rem; }
+        #natalPage #arvoreEldorphin .ornament { width: clamp(32.3px, 8.46%, 41.5px); height: 64.6px; }
+        #natalPage #arvoreEldorphin .orn-obj { max-height: 40px; }
+        /* Deitado, também 3% menor (31,62vw/186px e 35,34dvh →
+           30,67vw/180,42px e 34,28dvh). */
+        #natalPage #arvoreEldorphin .reveal-orn-img { width: min(30.67vw, 180.42px); max-height: 34.28dvh; }
+        #natalPage #arvoreEldorphin .reveal-scroll { padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+        #natalPage #arvoreEldorphin .reveal-img { max-height: 42dvh; width: min(84vw, 430px, calc(42dvh * var(--art-ar, 1))); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #natalPage #arvoreEldorphin .ornament, #natalPage #arvoreEldorphin .tree-art,
+        #natalPage #arvoreEldorphin .tree-remaining,
+        #natalPage #arvoreEldorphin .reveal-backdrop, #natalPage #arvoreEldorphin .reveal-img,
+        #natalPage #arvoreEldorphin .reveal-orn, #natalPage #arvoreEldorphin .reveal-msg,
+        #natalPage #arvoreEldorphin .reveal-trans,
+        #natalPage #arvoreEldorphin .reveal-stage,
+        #natalPage #arvoreEldorphin .reveal-text, #natalPage #arvoreEldorphin .reveal-close { transition: none !important; }
+        #natalPage #arvoreEldorphin .orn-hanger, #natalPage #arvoreEldorphin .orn-glow,
+        #natalPage #arvoreEldorphin .sky-stars i,
+        #natalPage #arvoreEldorphin .shooting-star { animation: none !important; }
+        #natalPage #arvoreEldorphin .shooting-star { display: none; }
+      }
+
+
+      /* ---------- Direto na árvore ----------
+         Sem mensagem inicial e sem setinha: ao entrar em OUR
+         CHRISTMAS, só a árvore ocupa a tela — cenário de neve
+         a céu aberto, céu estrelado com estrela cadente de vez
+         em quando, sem barra de rolagem. */
+      /* Etapa da árvore: só a árvore ocupa a tela */
+      body.tree-full { overflow: hidden; }
+      #natalPage.tree-stage .lang-switch,
+      #natalPage.tree-stage .back-link,
+      #natalPage.tree-stage .exp-head,
+      #natalPage.tree-stage footer,
+      #natalPage.tree-stage .join,
+      #natalPage.tree-stage .tree-prep { display: none !important; }
+      #natalPage.tree-stage .page { pointer-events: none; }
+      #natalPage.tree-stage #arvoreEldorphin .reveal { pointer-events: auto; }
+      #natalPage #arvoreEldorphin .tree-back {
+        display: none;
+        position: absolute; z-index: 8;
+        left: max(6px, env(safe-area-inset-left, 0px));
+        top: calc(6px + env(safe-area-inset-top, 0px));
+        width: 44px; height: 44px; min-height: 44px;
+        align-items: center; justify-content: center;
+        background: none; border: 0; cursor: pointer; padding: 0;
+        color: rgba(236, 211, 160, 0.8);
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #natalPage.tree-stage #arvoreEldorphin .tree-back { display: flex; }
+      #natalPage #arvoreEldorphin .tree-back svg {
+        width: 20px; height: 20px; display: block;
+        filter: drop-shadow(0 0 6px rgba(236, 211, 160, 0.6)) drop-shadow(0 1px 5px rgba(0, 0, 0, 0.8));
+      }
+      #natalPage #arvoreEldorphin .tree-back:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 2px; }
+      /* Céu estrelado sobre o cenário de neve — camada do céu
+         atrás da árvore (tree-center z-index 2): estrelas do
+         céu e cadentes nunca passam na frente da árvore nem
+         dos enfeites. */
+      #natalPage #arvoreEldorphin .sky-stars { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+      #natalPage #arvoreEldorphin .sky-stars i {
+        position: absolute; border-radius: 50%;
+        background: #eaf4ff;
+        box-shadow: 0 0 6px rgba(210, 235, 255, 0.9);
+        animation: starTwinkle var(--tw, 3s) ease-in-out var(--td, 0s) infinite alternate;
+      }
+      @keyframes starTwinkle {
+        from { opacity: 0.25; }
+        to { opacity: 0.95; }
+      }
+      /* Estrelas cadentes de vez em quando — três, espaçadas.
+         SUTIS e bem ao FUNDO do céu, como se estivessem longe:
+         pequenas, transparentes e suaves, com a cauda fina e
+         apagada, sem competir com a árvore. Estrela cadente
+         de verdade, reconhecível: uma estrelinha COM PONTAS
+         na frente (cabeça, ::after recortada em estrela de
+         cinco pontas, dourada bem clarinha) e a CAUDA atrás
+         dela (::before, faixa afunilada fina que se apaga até
+         sumir na ponta). Nada de ponto de luz.
+         Movimento: a estrela fica na ponta ESQUERDA e mais
+         BAIXA, a cauda se estende para trás, subindo para a
+         direita; o deslocamento é ao longo desse eixo,
+         descendo em diagonal para a esquerda, com a cauda
+         atrás, no sentido contrário ao movimento — nunca
+         andando ao contrário nem voltando para trás.
+         NUNCA na frente da árvore: a camada das cadentes é a
+         do céu (z-index 1), ATRÁS da árvore e dos enfeites
+         (tree-center z-index 2); e os caminhos ficam só no
+         céu — no alto e nas laterais, sem cruzar a copa.
+         Cada uma surge e some de forma delicada (esmaece para
+         dentro, segura um instante e esmaece para fora
+         enquanto cruza o céu). As três dividem o mesmo ciclo
+         de 27s, defasadas de 9s: uma aparece, o céu descansa
+         uns 7s, aparece a próxima — nunca várias juntas nem o
+         tempo todo, enquanto a página da árvore estiver
+         aberta. */
+      #natalPage #arvoreEldorphin .shooting-star {
+        position: absolute; z-index: 1;
+        top: var(--ss-top, 6%); left: var(--ss-left, 80%);
+        width: var(--ss-len, 76px); height: var(--ss-head, 13px);
+        /* Só um halo bem fraquinho e um leve desfoque, como
+           uma estrela distante ao fundo do céu */
+        filter: blur(0.5px) drop-shadow(0 0 3px rgba(255, 233, 175, 0.35)) drop-shadow(0 0 9px rgba(255, 214, 120, 0.14));
+        transform: rotate(var(--ss-angle, -24deg));
+        transform-origin: left center;
+        opacity: 0;
+        pointer-events: none;
+        animation: shootingStar 27s cubic-bezier(0.22, 0.61, 0.36, 1) var(--ss-delay, 0s) infinite backwards;
+      }
+      #natalPage #arvoreEldorphin .shooting-star::before {
+        /* A cauda: fina e apagada, afunila se apagando até a
+           ponta, atrás da estrela */
+        content: ""; position: absolute; left: 0; top: 50%;
+        width: 100%; height: calc(var(--ss-head, 13px) * 0.18);
+        transform: translateY(-50%);
+        clip-path: polygon(0 0, 100% 45%, 100% 55%, 0 100%);
+        background: linear-gradient(90deg, rgba(255, 246, 210, 0.5), rgba(255, 232, 170, 0.26) 30%, rgba(255, 232, 170, 0.08) 62%, rgba(255, 232, 170, 0) 100%);
+      }
+      #natalPage #arvoreEldorphin .shooting-star::after {
+        /* A estrelinha com pontas, na frente, liderando a
+           queda — em pé, mesmo com a cauda em diagonal */
+        content: ""; position: absolute; left: 0; top: 50%;
+        width: var(--ss-head, 13px); height: var(--ss-head, 13px);
+        transform: translate(-50%, -50%) rotate(calc(var(--ss-angle, -24deg) * -1));
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        background: radial-gradient(circle at 50% 42%, rgba(255, 253, 240, 0.95) 0%, rgba(255, 243, 196, 0.85) 45%, rgba(255, 222, 140, 0.7) 78%, rgba(240, 200, 110, 0.55) 100%);
+      }
+      /* Primeira: no alto do céu à direita, descendo em
+         diagonal sem chegar à copa da árvore */
+      #natalPage #arvoreEldorphin .shooting-star.ss-1 {
+        --ss-top: 4%; --ss-left: 80%;
+        --ss-len: clamp(58px, 14vmin, 88px);
+        --ss-angle: -24deg; --ss-travel: -18vmin;
+        --ss-delay: 0s; --ss-peak: 0.42; --ss-head: clamp(11px, 3vmin, 15px);
+      }
+      /* Segunda: menor ainda, no alto do céu à esquerda, 9s depois */
+      #natalPage #arvoreEldorphin .shooting-star.ss-2 {
+        --ss-top: 3%; --ss-left: 36%;
+        --ss-len: clamp(50px, 12vmin, 76px);
+        --ss-angle: -27deg; --ss-travel: -16vmin;
+        --ss-delay: 9s; --ss-peak: 0.36; --ss-head: clamp(9px, 2.5vmin, 12.5px);
+      }
+      /* Terceira: pelo alto do céu da lateral direita, 18s depois */
+      #natalPage #arvoreEldorphin .shooting-star.ss-3 {
+        --ss-top: 9%; --ss-left: 90%;
+        --ss-len: clamp(54px, 13vmin, 80px);
+        --ss-angle: -30deg; --ss-travel: -15vmin;
+        --ss-delay: 18s; --ss-peak: 0.4; --ss-head: clamp(10px, 2.8vmin, 14px);
+      }
+      @keyframes shootingStar {
+        /* Invisível esperando a vez; surge esmaecendo já em
+           queda, cruza descendo em diagonal e some esmaecendo
+           no fim do caminho — sem retorno: o ciclo só recomeça
+           invisível, na posição inicial. */
+        0%, 11% { opacity: 0; transform: rotate(var(--ss-angle, -24deg)) translateX(0); }
+        13%, 15.5% { opacity: var(--ss-peak, 0.42); }
+        17.5%, 100% { opacity: 0; transform: rotate(var(--ss-angle, -24deg)) translateX(var(--ss-travel, -24vmin)); }
+      }
+    </style>
+    <script>
+      /* ============================================================
+         ÁRVORE DAS ELDORPHINS — atrás das camadas (23/12/2026)
+         Sessão aprovada na prévia (21 enfeites, artes e mensagens
+         exatas, tradução coreana só na sessão em coreano), subida
+         por trás da página inicial, da tela de manutenção (que
+         continua na frente) e da página de mensagem. Inacessível
+         ao visitante: nenhum botão ou link chama enterTree, não
+         há abertura automática por data/horário, nenhuma imagem
+         da árvore baixa e nada é lido/gravado no aparelho antes
+         da liberação manual da Jamila. Na liberação, basta ligar
+         o caminho da mensagem para window.__arvoreEnterTree() e
+         retirar a manutenção — a árvore já está inteira aqui.
+         ============================================================ */
+      (function () {
+        var natalRoot = document.getElementById("natalPage");
+        var wrapper = document.getElementById("arvoreEldorphin");
+        var treeSceneEl = document.getElementById("treeScene");
+        if (!natalRoot || !wrapper || !treeSceneEl) return;
+
+        /* Rótulos da árvore nos 3 idiomas (os mesmos da prévia). */
+        var TEXTS = {
+          ko: { stageAria: "엘도르핀들의 크리스마스 트리", backToMessage: "홈으로 돌아가기",
+            treeAlt: "눈 내리는 겨울밤, 황금빛 조명과 황금 리본, 꼭대기의 빛나는 별, 선물과 랜턴으로 장식된 눈 덮인 크리스마스 트리",
+            ornAria: "{name}의 크리스마스 오너먼트 — 터치하면 가까이 다가오고 메시지가 열립니다",
+            giftClose: "메시지를 닫고 트리로 돌아가기", imgOf: "{name}의 이미지" },
+          en: { stageAria: "The Eldorphins' Christmas tree", backToMessage: "Back to home",
+            treeAlt: "Snow-covered Christmas tree with golden lights and ribbons, a glowing star on top, gifts and lanterns, on a snowy winter night",
+            ornAria: "Christmas ornament of {name} — touch to bring it closer and open the message",
+            giftClose: "Close the message and return to the tree", imgOf: "Image of {name}" },
+          pt: { stageAria: "Árvore de Natal das Eldorphins", backToMessage: "Voltar ao início",
+            treeAlt: "Árvore de Natal nevada com iluminação dourada, laços e fitas douradas, estrela luminosa no topo, presentes e lanternas, em uma noite de inverno com neve",
+            ornAria: "Enfeite de Natal de {name} — toque para aproximá-lo e abrir a mensagem",
+            giftClose: "Fechar a mensagem e voltar para a árvore", imgOf: "Imagem de {name}" }
+        };
+        function currentLang() {
+          var l = (document.documentElement.lang || "ko").slice(0, 2);
+          return TEXTS[l] ? l : "ko";
+        }
+        var LANG = currentLang();
+        var T = TEXTS[LANG];
+        function fill(str, name) { return String(str).split("{name}").join(name); }
+
+        /* Sem abertura automática: XMAS_OPEN só libera o
+           funcionamento interno DEPOIS que enterTree é chamado
+           na liberação manual; atrás das camadas, nada abre. */
+        var XMAS_OPEN = true;
+
+      /* ============================================================
+         DADOS DAS PARTICIPANTES DE NATAL — as mensagens são
+         exibidas exatamente como foram enviadas.
+         ============================================================ */
+      /* As 21 participantes, na ordem, cada uma com o seu
+         enfeite: miniatura delicada reconhecível pela
+         silhueta, pendurada pelo fio ligado ao galho e à
+         argola. x/y são o ponto do galho na imagem da árvore
+         (em %); thread é o comprimento do fio. A distribuição
+         segue o cone da árvore em fileiras de 1, 2, 3, 4, 5 e
+         6 enfeites, do topo (logo abaixo da estrela) à base
+         (acima dos presentes), equilibrando esquerda e
+         direita: todos os pontos ficam sobre os galhos,
+         dentro da silhueta, sem aglomerar e sem vazios
+         grandes. A arte e a
+         mensagem de cada uma entram nos campos photo/message
+         exatamente como foram enviadas e aprovadas — nada é
+         inventado aqui. Todas as 21 têm arte: Daiah, Jeanne
+         Marban, Maria Celino e Maria Clara Celino com as
+         artes em moldura aprovadas, e niki e Letissia com os
+         cartões aprovados (antes só mensagem).
+         Regra do texto embaixo da arte (correção da Jamila):
+         quem enviou imagem (com ou sem texto escrito nela) E
+         também escreveu mensagem continua com o texto da
+         mensagem embaixo da imagem — a mensagem exata
+         (traduzida na sessão coreana). Só NÃO repete o texto
+         embaixo quem enviou só texto, sem imagem — niki e
+         Letissia (textOnlyCard: true) — porque o texto delas
+         já está no cartão. Quem enviou só imagem, sem
+         mensagem — Lissa — mostra só a arte. */
+      var ORNAMENTS = [
+        { id: "jamistoker", kind: "golfinho", name: "JamiStoker 🌸", x: 56, y: 69.9, thread: 16,
+          photo: "assets/natal/jamistoker.webp", message: "Feliz Natal, Capi! Tenho muito amor, carinho e admiração por você. Você tem uma alma doce e, até quando está bravo, consegue me arrancar sorrisos com esse seu jeito manhoso de se expressar.\nCom as Eldorphins, você é sempre tão gentil e amável. É bonito perceber como seus olhos brilham quando está perto da gente.\nContinue sonhando grande, se expressando e seguindo o caminho que seu coração escolher. Nunca deixe de acreditar em si mesmo, nem permita que as dificuldades apaguem essa luz tão sua. E, quando o caminho parecer difícil, espero que você se lembre de todo o carinho que recebe, mesmo de tão longe. Talvez nem sempre possamos estar ao seu lado fisicamente, mas estaremos com você em cada torcida, em cada palavra de apoio e em cada desejo sincero de vê-lo feliz. Obrigada por ser alguém que torna nossos dias mais especiais. Que a vida seja gentil com você, Capi, e que nunca lhe faltem motivos para sorrir. Nós estaremos aqui, torcendo por você, hoje e em todos os Natais que ainda virão. 🐬👑" },
+        { id: "nessa-morelli", kind: "floco-de-neve", name: "Nessa Morelli", x: 40.5, y: 33.9, thread: 18,
+          photo: "assets/natal/nessa-morelli.png", message: "Feliz  Natal Capi o Brasil Te Ama" },
+        { id: "lissa", kind: "chapeu-noel", name: "Lissa", x: 59.5, y: 34.7, thread: 15,
+          photo: "assets/natal/lissa.jpg", message: "" },
+        { id: "maria-clara-celino", kind: "bengala-doce", name: "Maria Clara Celino", x: 34, y: 42.7, thread: 17,
+          photo: "assets/natal/maria-clara-celino-moldura.jpg", message: "브라질에서 저희가 당신을 얼마나 사랑하는지 절대 잊지 마시고, 당신의 고통은 우리 것이며, 당신의 본질을 절대 바꾸지 마십시오. 우리는 그렇게 당신과 사랑에 빠졌기 때문이며, 완벽한 아이돌 고정관념 없이 모든 두려움과 불안을 동일시하고 당신의 힘에 영감을 받습니다. 행복하세요! 그리고 부정적인 생각이 있을 때는, 지구 반대편에 진정한 팬들이 있다는 것을 기억하시고, 그들은 당신을 위해 세상을 줄 것입니다. 메리 크리스마스와 많은 빛을 기원합니다!" },
+        { id: "maria-celino", kind: "mini-arvore", name: "Maria Celino", x: 50, y: 43.5, thread: 20,
+          photo: "assets/natal/maria-celino-moldura.jpg", message: "귀하의 새로운 인생 여정에 참여하게 된 것을 영광으로 생각합니다. 그리고 브라질에서 첫 공연을 시작으로 여러분을 지원해 왔으며, 많은 사랑과 성공을 기원합니다! 당신을 위해 우리는 머리를 높이 들고 매일 당신의 노래에 구원받으며 계속 전진합니다, 영원히 당신의 여왕들!" },
+        { id: "jeanne-marban", kind: "estrela", name: "Jeanne Marban", x: 66, y: 42.7, thread: 16,
+          photo: "assets/natal/jeanne-marban-moldura.jpg", message: "Oi Capi conhecer vc foi o melhor presente que ganhei esse ano, vc não faz ideia de como faz meus dias mais felizes, vc é um artista completo, lindo, talentoso, um amor de pessoa que admiro cada vez mais e me orgulho de ser sua fã, estou aqui torcendo pelo seu sucesso e sua felicidade, te amo, Feliz Natal 🎄🦇🖤🖤🫂❤️🇧🇷" },
+        { id: "julia-m", kind: "presente", name: "Julia M", x: 28, y: 51.5, thread: 18,
+          photo: "assets/natal/julia-m.jpg", message: "Neste Natal, eu desejo é que a vida seja gentil com você. Que todo o esforço, dedicação e amor que você coloca naquilo que faz retornem para você em forma de conquistas maravilhosas. Mais do que desejar sucesso, desejo que você seja verdadeiramente feliz em cada etapa da sua caminhada. Que nunca perca o entusiasmo de criar, a liberdade de experimentar e a vontade de descobrir até onde seu talento pode te levar. Que venham muitos anos de sonhos realizados e histórias bonitas para contar. Feliz Natal! 🐬🎄🦇" },
+        { id: "kate", kind: "coroa", name: "Kate", x: 42.7, y: 52.3, thread: 15,
+          photo: "assets/natal/kate.jpeg", message: "Wishing you a cozy Christmas surrounded by those who love you as much as we do! 🎄🦇🩵🐬🎄" },
+        { id: "capitxngi", kind: "lua-crescente", name: "Capitxngi", x: 57.3, y: 52.3, thread: 19,
+          photo: "assets/natal/capitxngi.png", message: "내 사랑하는 박쥐,\n\n메리 크리스마스! \n\n오늘은 당신에게 제 마음을 조금 전하고 싶어요.\n\n진심으로, 이번 크리스마스가 당신에게 다정한 시간이 되기를 바라요. 모든 날이 편안하지만은 않다는 것과, 시간이 흘러도 어떤 기억들은 여전히 우리 안에 남아 있다는 걸 알아요.\n\n당신이 힘들었던 일들을 그저 잊어버리기를 바라는 건 아니에요. 하지만 그와 함께 다른 순간들을 살아갈 여유도 찾고, 새로운 것들을 경험하고, 새로운 추억들을 만들어 가기를 바라요. 삶이 지루하고, 힘들고, 때로는 실망스러울 수 있다는 걸 알아요. 하지만 우리는 여기 있고, 계속 나아가야 해요.\n\n그리고 당신은 정말 빛나는 사람이에요! 당신만의 흔적을 남기고, 수많은 사람들의 마음을 정말 놀라운 방식으로 움직이고 있어요. 어쩌면 당신 자신도 상상하지 못하는 방식으로 말이에요. 앞으로도 당신이 얼마나 많은 것을 살아가고, 만들어 내고, 느끼고, 나눌 수 있는지 계속 발견해 나가기를 바라요.\n\n가끔은 무너질 때도 있어요. 우리는 언제나 강할 필요도 없고, 항상 모든 답을 알고 있을 필요도 없어요. 하지만 우리는 계속 나아갈 거예요. 우리는 저항하는 사람들이고, 고집스러운 사람들이며, 여전히 앞으로 나아갈 이유를 찾는 사람들이니까요. 우리는 포기하지 않을 거예요!\n\n제가 당신을 정말 아끼고 있다는 걸 알아주었으면 해요. 당신이 걸어가는 길을 지켜보고, 당신의 생각을 조금씩 알아가고, 당신이 자신을 표현하는 다양한 방식을 발견하는 것이 좋아요. 그리고 모든 음악과 프로젝트, 팬으로서 우리가 함께 나누는 모든 것들 뒤에는 보살핌과 이해와 애정을 받을 자격이 있는 한 사람이 있다는 사실을 기억하는 것도 좋아요.\n\n아마 당신은 상상도 못 하겠지만, 제가 당신에게서 보는 그 불꽃은 제 안에서도 무언가를 깨웠어요. 바로 그 불꽃을 보았기에 A Chama EL Capitxn을 만들고 싶다는 마음이 생겼어요. 그곳은 당신과 당신의 음악, 당신의 여정과 작업에 대해 제가 발견하고 배우는 모든 것을 나눌 수 있는 작은 공간이에요. 그곳에 당신에 관한 가능한 모든 것을 모으고 싶어요. Eldorphins와 당신을 더 알고 싶어 하는 모든 사람들이 그 정보를 찾고, 당신의 이야기를 발견하고, 당신의 세계를 조금 더 알아갈 수 있도록 말이에요. 또한 제 생각과 이야기, 이 애정의 일부인 작은 것들도 나누고 싶어요. 그것은 당신의 예술에서 제가 발견한 것들과 그것이 제 안에 불러일으키는 모든 것을 다른 사람들과 나누는 저만의 방식이에요. 결국 어떤 불꽃들은 그것을 품고 있는 사람에게만 머무르지 않으니까요. 그 불꽃들은 지나가는 길에 다른 불꽃들도 밝혀 주니까요.\n\n어쩌면 저는 멀리 떨어져 있고, 이런 말들을 전하는 것 외에는 해줄 수 있는 일이 많지 않을지도 몰라요. 그래도 이 말들이 당신에게 닿기를 바라요. 그리고 당신이 제 마음속에 있다는 것, 제가 당신을 정말 존경하고 아끼고 있다는 것을 알아주었으면 해요.\n\n몸 잘 챙겨요, 내 사랑하는 박쥐. 이번 크리스마스가 당신에게 애정과 행복한 순간들, 그리고 당신이 사랑받는 사람이라는 사실을 기억하게 해 주는 시간이 되기를 바라요.\n\n사랑을 담아, 당신의 브라질 Queen이.\n\n당신의 크리스마스가 좋기를 바라요.\n\n사랑해요! 🖤" },
+        { id: "niki", textOnlyCard: true, kind: "sino", name: "niki", x: 72, y: 51.5, thread: 16,
+          photo: "assets/natal/niki-cartao.jpg", message: "Merry Christmas my king, I live to serve you" },
+        { id: "daiah", kind: "borboleta", name: "Daiah", x: 24.5, y: 60.3, thread: 17,
+          photo: "assets/natal/daiah-moldura.jpg", message: "My little Bat, Merry Christmas🖤\nYou are very special." },
+        { id: "letissia", textOnlyCard: true, kind: "coracao", name: "Letissia", x: 37.5, y: 61.1, thread: 20,
+          photo: "assets/natal/letissia-cartao.jpg", message: "Merry Christmas! \nHope this Christmas brings you warmth, peace, and happiness. \nThank you for everything you’ve shared with us throughout the year. \nPlease take some time to rest and surround yourself with people who make you happy. You deserve all the good things in the world. Sending lots of love!" },
+        { id: "bella-souza", kind: "camera", name: "Bella Souza 🌹", x: 50, y: 60.3, thread: 15,
+          photo: "assets/natal/bella-souza.jpg", message: "Yijeong.....\n\nPor meio dessa mensagem  de Boas Festas eu gostaria de expressar  meu desejo de que você seja muito feliz, que você possa estar em meio as pessoas que te amam e a quem você ama. Que no próximo ano seja a continuidade de suas realizações, que você possa continuar se realizando e dividindo conosco cada momento, cada conquista,  sou grata por poder ter tido a oportunidade de conhecer uma pessoa tão forte e admirável com uma trajetória tão linda e vitoriosa quanto à sua, e que acabou se tornando minha Zona de Conforto, e minha maior inspiração, desejo do fundo do coração que possamos continuar lado a lado por anos e anos. Te Amo e te admiro imensamente...   Bella Souza 🌹 \n @julia.bella2011" },
+        { id: "gaby", kind: "nota-musical", name: "Gaby", x: 62.5, y: 61.1, thread: 18,
+          photo: "assets/natal/gaby.png", message: "Feliz Natal, Capi! 🎄🖤\n\nObrigada por tornar meu ano mais especial, pelas risadas, pelas músicas e por tantos momentos felizes. Que seu Natal seja repleto de amor, paz e alegria ao lado de quem você ama. Você merece tudo de mais lindo nesse mundo! 🥹🫶🏼🐬🦇" },
+        { id: "pam-pam", kind: "rena", name: "Pam Pam", x: 75.5, y: 60.3, thread: 16,
+          photo: "assets/natal/pam-pam.png", message: "My poet, I am here to wish you a Merry Christmas—may your wishes come true, and may this be a season filled with happiness and fond memories. My request to Santa Claus this year is that you continue to be exactly who you are, and that you remain happy and in good health. I love you, Mr. Jeong. Merry Christmas, little bat." },
+        { id: "inae", kind: "bola-natalina", name: "Inaê", x: 20, y: 69.1, thread: 18,
+          photo: "assets/natal/inae.jpeg", message: "Dear Capi,\n\nI hope this Christmas brings you warmth, peace, and beautiful moments. May you find time to rest, smile, and enjoy the little things that make life special.\n\nThank you for being part of so many people’s lives through your music. I hope you feel all the love and affection that your fans around the world are sending your way.\n\nWishing you a Christmas as special as the joy you bring to others.\n\nSending you a warm hug all the way from Brasil.\n\nMerry Christmas, my dear little bat! ❤️" },
+        { id: "sabrina-godoi", kind: "anjo", name: "Sabrina Godoi", x: 32, y: 69.9, thread: 15,
+          photo: "assets/natal/sabrina-godoi.png", message: "Merry Christmas, El Capitxn! 🎄❤️ Que seu Natal seja cheio de alegria, carinho e momentos especiais. Espero que em breve possamos ter você aqui no Brasil novamente. Já estamos com muitas saudades! 🇧🇷🦇👑 Um abraço cheio de carinho!" },
+        { id: "fran-matias", kind: "laco", name: "Fran Matias", x: 44, y: 69.1, thread: 19,
+          photo: "assets/natal/fran-matias.webp", message: "Meu capitão,\n\nEu não sei se um dia você vai ler isso, mas eu precisava dizer: obrigada. Obrigada por existir, por cantar, por colocar em música aquilo que eu não conseguia dizer nem pra mim mesma.\n\nFoi num dos dias mais escuros da minha vida que “Breaking Through” chegou até mim, e a sua voz atravessou a minha noite como uma luz. Você me salvou sem nem saber meu nome. E agora, com seu álbum, você me surpreendeu mais uma vez, do jeitinho que só você sabe.\n\nHoje eu continuo aqui, lutando, sonhando, tentando construir um futuro melhor pra mim e pra minha família. E em cada passo, levo sua música comigo como um abraço.\n\nVocê não é só um ídolo pra mim. Você é a prova de que a arte salva, de que uma canção pode segurar a mão de alguém no pior momento e guiar de volta pra vida.\n\nCom todo meu amor, respeito e gratidão,\nLua 🌙💜" },
+        { id: "malex", kind: "chave", name: "Malex", x: 50, y: 25.5, thread: 16,
+          photo: "assets/natal/malex.jpg", message: "Capi🖤\n\nThank you for being my safe place, the place I always want to come back to.\n\nAs we welcome a new year, I wish that all the joy and love you give us find their way back to you in the most beautiful ways.\n\nWishing you good health, endless happiness, and great success in 2027. ❤️" },
+        { id: "satamays", kind: "flor-de-natal", name: "satamays", x: 68, y: 69.1, thread: 20,
+          photo: "assets/natal/satamays.png", message: "메리 크리스마스, Bat! ♡\n\n올해 너는 나에게 가장 큰 선물이었어 ♡\n\n네가 최선을 다한 만큼, 따뜻한 마음으로 올해를 마무리할 수 있으면 좋겠어! 나는 네가 정말 자랑스러워!\n\n선물도 많이 받고, 맛있는 것도 많이 먹고, 가족들과 함께 행복한 시간을 마음껏 보내길 바라.\n\nTe amo! ♡" },
+        { id: "monique", kind: "meia-natalina", name: "Monique", x: 80, y: 69.9, thread: 17,
+          photo: "assets/natal/monique.png", message: "BuuBuu, é natal. \nComo você está? \nEspero seu dia seja incrível. \nLembre-se de comer bem, ok? \nDesejo um dia bom e feliz. \nQue a mágica do natal aqueça seu coração e que você passe momentos felizes ao lado de quem te ama.\n\nTe amo, BuuBuu. \nSeja feliz. @ieldorphi " }
+      ];
+      /* Tradução coreana de cada mensagem, só para a sessão em
+         coreano (ko), para ele entender o texto de cada
+         participante. null = a mensagem original já está em
+         coreano (Maria Clara Celino, Maria Celino e Capitxngi)
+         ou não há mensagem (Lissa): nesses casos o original
+         aparece como está. Nas sessões em português e inglês,
+         o texto continua exatamente o original, sem tradução. */
+      var KO_MESSAGES = {
+              "jamistoker": "메리 크리스마스, Capi! 당신을 향한 사랑과 애정, 그리고 존경이 정말 커요. 당신은 다정한 영혼을 가졌고, 화가 났을 때조차 그 애교스러운 표현 방식으로 저를 웃게 만들어요.\nEldorphins와 함께 있을 때 당신은 언제나 다정하고 친절해요. 우리 곁에 있을 때 당신의 눈이 반짝이는 모습을 보는 게 참 아름다워요.\n계속 크게 꿈꾸고, 자신을 표현하고, 당신의 마음이 선택한 길을 걸어가 주세요. 스스로를 믿는 마음을 절대 잃지 말고, 어려움이 당신만의 그 빛을 지우게 두지 마세요. 그리고 길이 힘들게 느껴질 때, 멀리서도 당신이 받는 모든 애정을 기억해 주면 좋겠어요. 늘 곁에 있을 수는 없을지 몰라도, 우리는 모든 응원 속에서, 모든 지지의 말 속에서, 당신이 행복하기를 바라는 모든 진심 어린 소원 속에서 당신과 함께할 거예요. 우리의 하루를 더 특별하게 만들어 주는 사람이어서 고마워요. 삶이 당신에게 다정하기를, Capi, 그리고 웃을 이유가 절대 부족하지 않기를 바라요. 우리는 오늘도, 앞으로 올 모든 크리스마스에도 여기에서 당신을 응원할 거예요. 🐬👑",
+              "nessa-morelli": "메리 크리스마스, Capi. 브라질이 당신을 사랑해요",
+              "lissa": null,
+              "maria-clara-celino": null,
+              "maria-celino": null,
+              "jeanne-marban": "안녕, Capi. 당신을 알게 된 건 올해 제가 받은 가장 좋은 선물이에요. 당신이 제 하루를 얼마나 더 행복하게 만드는지 상상도 못 하실 거예요. 당신은 완전한 아티스트이고, 아름답고, 재능 있고, 정말 사랑스러운 사람이라 저는 날마다 더 존경하게 되고 당신의 팬인 게 자랑스러워요. 당신의 성공과 행복을 응원하고 있어요. 사랑해요, 메리 크리스마스 🎄🦇🖤🖤🫂❤️🇧🇷",
+              "julia-m": "이번 크리스마스에 제가 바라는 건 삶이 당신에게 다정하기를 바라는 거예요. 당신이 하는 일에 쏟는 모든 노력과 헌신과 사랑이 멋진 성취의 모습으로 당신에게 돌아오기를 바라요. 성공을 바라는 것보다, 당신이 걸어가는 모든 단계에서 진정으로 행복하기를 바라요. 창조하는 열정과, 실험하는 자유와, 당신의 재능이 어디까지 데려갈 수 있는지 발견하려는 마음을 절대 잃지 마세요. 꿈이 이루어지는 많은 해와 들려줄 아름다운 이야기들이 오기를 바라요. 메리 크리스마스! 🐬🎄🦇",
+              "kate": "우리만큼 당신을 사랑하는 사람들에 둘러싸여 아늑한 크리스마스를 보내기를 바라요! 🎄🦇🩵🐬🎄",
+              "capitxngi": null,
+              "niki": "메리 크리스마스, 나의 왕이여. 저는 당신을 섬기기 위해 살아요",
+              "daiah": "나의 작은 박쥐, 메리 크리스마스🖤\n당신은 정말 특별해요.",
+              "letissia": "메리 크리스마스!\n이번 크리스마스가 당신에게 따뜻함과 평화와 행복을 가져다주기를 바라요.\n올해 내내 우리와 나눠 준 모든 것에 감사해요.\n잠시 쉬면서 당신을 행복하게 해 주는 사람들과 함께 시간을 보내세요. 당신은 세상 모든 좋은 것을 받을 자격이 있어요. 사랑을 가득 보내요!",
+              "bella-souza": "Yijeong.....\n\n이 연말 인사 메시지를 통해 당신이 아주 행복하기를, 당신을 사랑하는 사람들과 당신이 사랑하는 사람들 곁에 있기를 바라는 마음을 전하고 싶어요. 내년이 당신의 성취의 연속이 되고, 계속 성취해 나가며 모든 순간과 모든 승리를 우리와 나눌 수 있기를 바라요. 당신처럼 강하고 존경스러운, 아름답고 승리로 가득한 여정을 가진 사람을 알게 될 기회를 가져서 감사해요. 당신은 제 안식처이자 가장 큰 영감이 되었어요. 앞으로도 오랫동안 곁에 함께할 수 있기를 진심으로 바라요. 당신을 사랑하고 정말 존경해요... Bella Souza 🌹\n @julia.bella2011",
+              "gaby": "메리 크리스마스, Capi! 🎄🖤\n\n제 한 해를 더 특별하게 만들어 줘서, 웃음과 음악과 행복한 순간들을 줘서 고마워요. 당신의 크리스마스가 사랑하는 사람 곁에서 사랑과 평화와 기쁨으로 가득하기를 바라요. 당신은 이 세상에서 가장 아름다운 모든 것을 받을 자격이 있어요! 🥹🫶🏼🐬🦇",
+              "pam-pam": "나의 시인, 메리 크리스마스를 전하러 왔어요. 당신의 소원이 이루어지고, 행복과 소중한 추억으로 가득한 계절이 되기를 바라요. 올해 산타클로스에게 바라는 제 소원은 당신이 지금 모습 그대로 계속 있어 주는 것, 그리고 행복하고 건강하게 지내는 거예요. 사랑해요, 정 씨. 메리 크리스마스, 작은 박쥐.",
+              "inae": "사랑하는 Capi에게,\n\n이번 크리스마스가 당신에게 따뜻함과 평화와 아름다운 순간들을 가져다주기를 바라요. 쉬고, 웃고, 삶을 특별하게 만드는 작은 것들을 즐길 시간을 찾기를 바라요.\n\n당신의 음악으로 많은 사람들의 삶에 함께해 줘서 고마워요. 전 세계 팬들이 보내는 모든 사랑과 애정을 당신이 느끼기를 바라요.\n\n당신이 다른 사람들에게 주는 기쁨만큼 특별한 크리스마스를 보내기를 바라요.\n\n브라질에서 따뜻한 포옹을 보내요.\n\n메리 크리스마스, 나의 사랑하는 작은 박쥐! ❤️",
+              "sabrina-godoi": "메리 크리스마스, El Capitxn! 🎄❤️ 당신의 크리스마스가 기쁨과 애정과 특별한 순간들로 가득하기를 바라요. 곧 다시 브라질에서 당신을 볼 수 있기를 바라요. 벌써 많이 그리워요! 🇧🇷🦇👑 애정 가득한 포옹을 보내요!",
+              "fran-matias": "나의 선장님,\n\n언젠가 당신이 이걸 읽을지는 모르겠지만, 꼭 말해야 했어요. 고마워요. 존재해 줘서, 노래해 줘서, 저조차 제 자신에게 말할 수 없던 것들을 음악에 담아 줘서 고마워요.\n\n제 삶에서 가장 어두운 날 중 하루에 “Breaking Through”가 저에게 왔고, 당신의 목소리는 빛처럼 제 밤을 가로질렀어요. 당신은 제 이름도 모른 채 저를 구했어요. 그리고 지금, 당신의 앨범으로 당신은 당신만이 할 수 있는 방식으로 저를 다시 한 번 놀라게 했어요.\n\n오늘도 저는 여기에서 싸우고, 꿈꾸고, 저와 제 가족을 위한 더 나은 미래를 만들려고 노력하고 있어요. 그리고 모든 걸음마다 당신의 음악을 포옹처럼 함께 데려가요.\n\n당신은 저에게 단순한 아이돌이 아니에요. 당신은 예술이 사람을 구한다는 증거이고, 노래 한 곡이 가장 힘든 순간에 누군가의 손을 잡고 삶으로 다시 이끌 수 있다는 증거예요.\n\n모든 사랑과 존경과 감사를 담아,\nLua 🌙💜",
+              "malex": "Capi🖤\n\n제 안전한 장소가 되어 줘서, 언제나 돌아가고 싶은 장소가 되어 줘서 고마워요.\n\n새해를 맞이하며, 당신이 우리에게 주는 모든 기쁨과 사랑이 가장 아름다운 방식으로 당신에게 돌아오기를 바라요.\n\n2027년에 건강과 끝없는 행복과 큰 성공을 바라요. ❤️",
+              "satamays": "메리 크리스마스, Bat! ♡\n\n올해 너는 나에게 가장 큰 선물이었어 ♡\n\n네가 최선을 다한 만큼, 따뜻한 마음으로 올해를 마무리할 수 있으면 좋겠어! 나는 네가 정말 자랑스러워!\n\n선물도 많이 받고, 맛있는 것도 많이 먹고, 가족들과 함께 행복한 시간을 마음껏 보내길 바라.\n\n사랑해요! ♡",
+              "monique": "BuuBuu, 크리스마스예요.\n어떻게 지내요?\n당신의 하루가 멋지기를 바라요.\n잘 먹는 것 잊지 마세요, 알겠죠?\n좋고 행복한 하루를 바라요.\n크리스마스의 마법이 당신의 마음을 따뜻하게 하고, 당신을 사랑하는 사람들 곁에서 행복한 순간들을 보내기를 바라요.\n\n사랑해요, BuuBuu.\n행복하세요. @ieldorphi"
+      };
+      var TREE_PARTICIPANTS = ORNAMENTS;
+
+      /* Artes da leitura em versão leve: a mesma arte, inteira
+         e sem corte, em WebP de até 1280px no lado maior —
+         resolução de sobra para o tamanho em que ela surge na
+         tela do celular, sem perda visível, pesando uma fração
+         do arquivo original (até 3 MB). É essa versão que a
+         leitura mostra; a original não é mais baixada aqui. */
+      function readingPhoto(photo) {
+        return photo.replace("assets/natal/", "assets/natal-leve/").replace(/\.[^.]+$/, ".webp");
+      }
+      /* Assim que a árvore abre, as artes leves pré-carregam em
+         segundo plano, uma a uma e com prioridade baixa, para
+         não pesar o toque nem competir com a árvore: quando
+         tocar num enfeite, a arte dele já está no aparelho e
+         surge já carregada. As ainda não lidas vêm primeiro.
+         Enquanto uma leitura está aberta, a fila espera, para
+         não roubar conexão da arte que está surgindo. */
+      var artPreloadStarted = false;
+      function startArtPreload() {
+        if (artPreloadStarted || !XMAS_OPEN) return;
+        artPreloadStarted = true;
+        var withPhoto = TREE_PARTICIPANTS.filter(function (p) { return p.photo; });
+        var unread = withPhoto.filter(function (p) { return openedIds.indexOf(p.id) === -1; });
+        var alreadyRead = withPhoto.filter(function (p) { return openedIds.indexOf(p.id) !== -1; });
+        var queue = unread.concat(alreadyRead).map(function (p) { return readingPhoto(p.photo); });
+        var i = 0;
+        function schedule() {
+          if (window.requestIdleCallback) window.requestIdleCallback(next, { timeout: 1500 });
+          else window.setTimeout(next, 60);
+        }
+        function next() {
+          if (i >= queue.length) return;
+          if (typeof revealBusy !== "undefined" && revealBusy) {
+            window.setTimeout(next, 400);
+            return;
+          }
+          var img = new Image();
+          img.decoding = "async";
+          if ("fetchPriority" in img) img.fetchPriority = "low";
+          img.onload = img.onerror = schedule;
+          img.src = queue[i++];
+          if (img.decode) img.decode().catch(function () {});
+        }
+        schedule();
+      }
+
+      /* Mensagens já descobertas: guardadas neste aparelho para
+         continuarem marcadas ao reabrir a página. Um enfeite só
+         é marcado depois que a mensagem dele aparece de fato
+         (última etapa da revelação) — nunca antes. */
+      /* v26: zera de novo as leituras salvas nos testes, para
+         esta prévia reabrir com os 21 enfeites visíveis no
+         celular dela e o número sobre a estrela em 21. Daí em
+         diante vale exatamente o comportamento pedido: leu e
+         fechou, o enfeite some da árvore e o número diminui;
+         ao ler as 21, todos retornam e a numeração some de
+         vez — não volta para 21. */
+      var OPENED_KEY = "eldorphin-natal-lidos-v26";
+      /* Marca separada, na mesma versão da chave de leituras:
+         depois que as 21 forem concluídas uma vez, o número
+         não reaparece mais neste aparelho, mesmo com os
+         enfeites de volta à árvore e novas leituras. */
+      var NUMBER_DONE_KEY = "eldorphin-natal-numero-v26";
+      var numberDone = false;
+      function saveNumberDone() {
+        try { window.localStorage.setItem(NUMBER_DONE_KEY, "1"); }
+        catch (e) { /* sem guardar: vale nesta visita */ }
+      }
+      var openedIds = [];
+      /* Leitura do progresso guardado: só na liberação da árvore
+         (initTree), nunca atrás das camadas. */
+      function loadProgress() {
+        try { numberDone = window.localStorage.getItem(NUMBER_DONE_KEY) === "1"; }
+        catch (e) { numberDone = false; }
+        try {
+          var raw = window.localStorage.getItem(OPENED_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          openedIds = Array.isArray(arr) ? arr.filter(function (id) {
+            return TREE_PARTICIPANTS.some(function (p) { return p.id === id; });
+          }) : [];
+        } catch (e) { openedIds = []; }
+        if (openedIds.length >= TREE_PARTICIPANTS.length) {
+          openedIds = [];
+          saveOpened();
+          numberDone = true;
+          saveNumberDone();
+        }
+      }
+      function saveOpened() {
+        try { window.localStorage.setItem(OPENED_KEY, JSON.stringify(openedIds)); }
+        catch (e) { /* sem guardar: a marca vale nesta visita */ }
+      }
+
+      var treeCenter = document.getElementById("treeCenter");
+      var treeOrnaments = document.getElementById("treeOrnaments");
+      var reveal = document.getElementById("giftReveal");
+      var revealScroll = reveal ? reveal.querySelector(".reveal-scroll") : null;
+      var revealInner = reveal ? reveal.querySelector(".reveal-inner") : null;
+      var revealOrn = document.getElementById("revealOrn");
+      var revealImg = document.getElementById("revealImg");
+      var revealOrnImg = document.getElementById("revealOrnImg");
+      var revealOrnArt = document.getElementById("revealOrnArt");
+      var revealName = document.getElementById("revealName");
+      var revealMsg = document.getElementById("revealMsg");
+      var revealTrans = document.getElementById("revealTrans");
+      var revealClose = document.getElementById("revealClose");
+      var ornamentBtns = {};
+      var revealTimers = [];
+      var revealBusy = false;
+      var revealReturnTo = null;
+      var revealCurrent = null;
+
+      /* Número sobre a estrela: quantos enfeites faltam ler.
+         Acompanha o estado salvo — 21 no começo e diminui a
+         cada leitura. Ao concluir as 21, some de vez: não
+         mostra 0, não volta para 21 no retorno dos enfeites
+         e não reaparece nas leituras seguintes. */
+      var treeRemaining = document.getElementById("treeRemaining");
+      function updateProgress() {
+        if (!treeRemaining) return;
+        var remaining = TREE_PARTICIPANTS.length - openedIds.length;
+        if (numberDone || remaining <= 0) {
+          treeRemaining.classList.add("is-done");
+          treeRemaining.setAttribute("aria-hidden", "true");
+          treeRemaining.textContent = "";
+        } else {
+          treeRemaining.classList.remove("is-done");
+          treeRemaining.removeAttribute("aria-hidden");
+          treeRemaining.textContent = String(remaining);
+        }
+      }
+      function paintOrnament(p) {
+        var btn = ornamentBtns[p.id];
+        if (!btn) return;
+        /* Lida: some completamente da árvore, fio incluído, e
+           sai do toque e da navegação por teclado. Não lida:
+           luz própria, balanço suave e arte dentro. */
+        var isRead = openedIds.indexOf(p.id) !== -1;
+        btn.classList.toggle("is-read", isRead);
+        btn.tabIndex = isRead ? -1 : 0;
+        if (isRead) btn.setAttribute("aria-hidden", "true");
+        else btn.removeAttribute("aria-hidden");
+        btn.setAttribute("aria-label", fill(T.ornAria, p.name));
+      }
+      function markOpened(p) {
+        if (openedIds.indexOf(p.id) === -1) {
+          openedIds.push(p.id);
+          saveOpened();
+        }
+        /* Última leitura concluída: a numeração some de vez
+           já agora, antes mesmo de os enfeites retornarem. */
+        if (openedIds.length >= TREE_PARTICIPANTS.length && !numberDone) {
+          numberDone = true;
+          saveNumberDone();
+        }
+        paintOrnament(p);
+        updateProgress();
+      }
+
+      /* Proporções das artes e dos enfeites: reservam o espaço
+         exato antes de a imagem original carregar, sem salto
+         de layout nem recentralização durante a abertura. */
+      var ART_AR = {
+        "assets/natal/bella-souza.jpg": 756/1344, "assets/natal/capitxngi.png": 1023/1538,
+        "assets/natal/daiah-moldura.jpg": 1080/1350, "assets/natal/fran-matias.webp": 1376/1840,
+        "assets/natal/gaby.png": 941/1672, "assets/natal/inae.jpeg": 960/1029,
+        "assets/natal/jamistoker.webp": 1280/1920, "assets/natal/jeanne-marban-moldura.jpg": 1080/1350,
+        "assets/natal/julia-m.jpg": 1080/1155, "assets/natal/kate.jpeg": 1284/1284,
+        "assets/natal/lissa.jpg": 1600/1600, "assets/natal/malex.jpg": 1098/1280,
+        "assets/natal/maria-celino-moldura.jpg": 1080/1350, "assets/natal/maria-clara-celino-moldura.jpg": 1080/1350,
+        "assets/natal/niki-cartao.jpg": 1392/1600, "assets/natal/letissia-cartao.jpg": 1392/1600,
+        "assets/natal/monique.png": 941/1672, "assets/natal/nessa-morelli.png": 1199/1312,
+        "assets/natal/pam-pam.png": 1212/1298, "assets/natal/sabrina-godoi.png": 1215/1295,
+        "assets/natal/satamays.png": 1774/887
+      };
+      var ORN_AR = {
+        anjo: 272/380, "bengala-doce": 178/380, "bola-natalina": 325/380, borboleta: 380/298,
+        camera: 380/326, "chapeu-noel": 380/357, chave: 159/380, coracao: 355/380,
+        coroa: 380/362, estrela: 349/380, "floco-de-neve": 313/380, "flor-de-natal": 349/380,
+        golfinho: 380/362, laco: 370/331, "lua-crescente": 305/380, "meia-natalina": 235/380,
+        "mini-arvore": 291/380, "nota-musical": 270/380, presente: 338/380, rena: 312/380, sino: 277/380
+      };
+      function miniPhoto(photo) {
+        return photo.replace("assets/natal/", "assets/natal-mini/").replace(/\.[^.]+$/, ".webp");
+      }
+      /* Sem prévia da leitura anterior: ao fechar um enfeite e
+         antes de preparar o próximo, a arte, a miniatura dentro
+         do enfeite de perto, o próprio enfeite de perto, o nome
+         e a mensagem anteriores são limpos por completo. Sem
+         src antigo no elemento reutilizado, o navegador não tem
+         imagem anterior para mostrar enquanto a nova carrega.
+         O contador invalida qualquer carregamento pendente da
+         abertura anterior, para ele nunca liberar a arte errada. */
+      var revealArtToken = 0;
+      function clearRevealContent() {
+        revealArtToken++;
+        reveal.classList.remove("art-ready");
+        revealImg.onload = null;
+        revealImg.onerror = null;
+        revealImg.removeAttribute("src");
+        revealImg.alt = "";
+        revealImg.style.removeProperty("--art-ar");
+        revealOrnImg.removeAttribute("src");
+        revealOrnImg.alt = "";
+        revealOrnImg.style.aspectRatio = "";
+        revealOrnArt.removeAttribute("src");
+        revealOrnArt.alt = "";
+        revealOrnArt.hidden = true;
+        revealName.textContent = "";
+        revealMsg.textContent = "";
+        revealMsg.hidden = true;
+        revealTrans.innerHTML = "";
+        revealTrans.hidden = true;
+      }
+      function fillReveal(p) {
+        revealCurrent = p;
+        reveal.classList.remove("art-ready");
+        /* O enfeite inteiro, sem fio e sem haste, com a arte
+           dela dentro enquanto não foi lida. */
+        revealOrnImg.style.aspectRatio = ORN_AR[p.kind] || "";
+        revealOrnImg.src = "assets/enfeites/" + p.kind + ".webp?v=20261223d";
+        revealOrnImg.alt = "";
+        if (p.photo) {
+          /* Dentro do enfeite de perto vai a miniatura leve (já
+             carregada na árvore); a arte da leitura é a versão
+             leve em alta qualidade, pré-carregada em segundo
+             plano desde que a árvore abriu — surge já carregada,
+             sem espera. Se ainda não tiver chegado a vez dela na
+             fila, o toque busca essa mesma versão leve na hora. */
+          revealOrnArt.src = miniPhoto(p.photo);
+          revealOrnArt.hidden = false;
+          revealImg.style.setProperty("--art-ar", ART_AR[p.photo] || 1);
+          revealImg.src = readingPhoto(p.photo);
+          revealImg.alt = fill(T.imgOf, p.name);
+          reveal.classList.remove("no-art");
+          /* A arte (e a mensagem, milésimos depois) só pode
+             surgir quando a imagem DESTE enfeite estiver
+             carregada e decodificada — art-ready. Até lá ela
+             fica invisível, sem prévia da anterior. O contador
+             e o src conferidos garantem que um carregamento da
+             abertura anterior nunca libere esta. Se a imagem
+             falhar, libera mesmo assim para a mensagem aparecer. */
+          var artToken = ++revealArtToken;
+          var artSrc = revealImg.src;
+          var markArtReady = function () {
+            if (artToken === revealArtToken && revealImg.src === artSrc) {
+              reveal.classList.add("art-ready");
+            }
+          };
+          revealImg.onload = markArtReady;
+          revealImg.onerror = markArtReady;
+          if (revealImg.complete) markArtReady();
+          else if (revealImg.decode) revealImg.decode().then(markArtReady).catch(function () {});
+        } else {
+          revealOrnArt.removeAttribute("src");
+          revealOrnArt.hidden = true;
+          revealImg.removeAttribute("src");
+          revealImg.alt = "";
+          reveal.classList.add("no-art");
+          /* Sem arte, a mensagem pode surgir no seu tempo. */
+          reveal.classList.add("art-ready");
+        }
+        /* Nome em texto simples, sem fundo e sem borda. */
+        revealName.textContent = p.name;
+        /* Embaixo da imagem, sem caixa e sem borda: quem
+           enviou imagem (com ou sem texto nela) e também
+           escreveu mensagem mostra a mensagem exata embaixo
+           — na sessão em coreano, traduzida para coreano (ou
+           o original, quando ele já está em coreano); em
+           português e inglês, exatamente o original enviado,
+           sem tradução. Só niki e Letissia (textOnlyCard),
+           que enviaram só texto sem imagem e ganharam o
+           cartão com o texto delas, não repetem o texto
+           embaixo. Lissa, só imagem sem mensagem, mostra só
+           a arte (message vazio). */
+        var shownMessage = p.textOnlyCard ? "" :
+          (LANG === "ko" && KO_MESSAGES[p.id] ? KO_MESSAGES[p.id] : p.message);
+        revealMsg.textContent = shownMessage;
+        revealMsg.hidden = !shownMessage;
+        /* Mensagem grande, que vai usar rolagem no celular
+           (Capitxngi, JamiStoker, Fran Matias, Bella Souza e
+           as demais longas): marca já aqui, antes de o enfeite
+           vir para perto, para o texto dela surgir leve e já
+           visível milésimos depois da arte — igual às curtas,
+           sem o atraso que o bloco alto causava (ver .is-long
+           no CSS). O limite é o que cabe embaixo da arte na
+           tela do celular sem rolar. */
+        reveal.classList.toggle("is-long", !!shownMessage && shownMessage.length > 420);
+        revealTrans.innerHTML = "";
+        revealTrans.hidden = true;
+        revealClose.setAttribute("aria-label", T.giftClose);
+      }
+
+      /* Toque em etapas: o enfeite se destaca na árvore →
+         vem inteiro para perto, sem fio e sem haste, nome em
+         texto simples → depois de um pouquinho (cerca de
+         1 segundo) a arte surge já carregada, o enfeite some e
+         o texto dela vem embaixo da imagem. Ao terminar de
+         ler e fechar no X, o enfeite some completamente da
+         árvore, fio incluído. Só quando as 21 forem lidas é
+         que todos retornam de uma vez, nas mesmas posições,
+         com luz e balanço. */
+      var revealReadReady = false;
+      /* Centraliza na tela o conjunto visível da etapa de
+         perto — o enfeite com o nome embaixo — medindo esse
+         conjunto em cada abertura (vale para os 21, com ou
+         sem arte/mensagem). A arte e a mensagem ainda
+         invisíveis reservam espaço abaixo do nome e puxavam
+         o enfeite para cima do centro; o deslocamento
+         calculado compensa isso e sai suavemente quando a
+         arte surge. Na horizontal, o conjunto já nasce
+         centrado pela grade e pelo texto centrado. */
+      function centerRevealEmerge() {
+        if (!reveal || reveal.hidden || !revealInner || !revealOrn || !revealName) return;
+        /* offsetTop é relativo ao offsetParent de cada um (a
+           grade do palco para o enfeite, o bloco de texto —
+           que tem transform — para o nome); somando a cadeia
+           até o contêiner, a medida é a posição de layout,
+           sem o efeito das animações de entrada. */
+        function offsetWithin(el) {
+          var y = 0;
+          var node = el;
+          while (node && node !== revealInner) {
+            y += node.offsetTop;
+            node = node.offsetParent;
+          }
+          return y;
+        }
+        var innerTop = revealInner.getBoundingClientRect().top;
+        var visibleTop = offsetWithin(revealOrn);
+        var visibleBottom = offsetWithin(revealName) + revealName.offsetHeight;
+        var visibleCenter = innerTop + (visibleTop + visibleBottom) / 2;
+        var shift = reveal.clientHeight / 2 - visibleCenter;
+        revealInner.style.setProperty("--reveal-emerge-shift", shift.toFixed(1) + "px");
+      }
+      function openOrnament(p, btn) {
+        if (revealBusy || !XMAS_OPEN) return;
+        revealBusy = true;
+        window.__natalSuppressClickUntil = Date.now() + 500;
+        revealReadReady = false;
+        revealReturnTo = btn;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        treeCenter.classList.add("has-highlight");
+        btn.classList.add("is-highlighted");
+        /* Resposta imediata ao toque: sem a espera anterior de
+           quase meio segundo — o enfeite vem para perto já no
+           toque, e a arte original pré-carrega nessa etapa.
+           Antes de preparar este enfeite, qualquer resíduo da
+           leitura anterior é limpo com as transições desligadas
+           (is-resetting): nada da arte ou da mensagem anterior
+           aparece, nem por um instante, nesta abertura. */
+        reveal.classList.add("is-resetting");
+        clearRevealContent();
+        fillReveal(p);
+        reveal.classList.remove("is-in", "stage-emerge", "stage-open", "stage-text");
+        reveal.hidden = false;
+        /* Cada leitura abre do topo — arte e começo do texto —
+           mesmo que a mensagem anterior tenha sido rolada até
+           o fim; a rolagem fica livre desde já. */
+        if (revealScroll) revealScroll.scrollTop = 0;
+        document.body.classList.add("reveal-locked");
+        centerRevealEmerge();
+        /* Confirma o estado limpo e invisível antes de religar
+           as transições, para a emergência partir do zero. */
+        void reveal.offsetWidth;
+        window.requestAnimationFrame(function () {
+          reveal.classList.remove("is-resetting");
+          void reveal.offsetWidth;
+          reveal.classList.add("is-in", "stage-emerge");
+          revealClose.focus({ preventScroll: true });
+        });
+        revealTimers.push(window.setTimeout(function () {
+          reveal.classList.add("stage-open");
+          revealReadReady = true;
+          /* O enfeite só sai de cena depois que o cruzamento
+             suave com a arte termina, sem corte no meio do
+             esmaecimento. */
+          revealTimers.push(window.setTimeout(function () {
+            reveal.classList.add("stage-text");
+          }, reduce ? 60 : 1650));
+        }, reduce ? 500 : 1000));
+      }
+      function restoreAllOrnaments() {
+        openedIds = [];
+        saveOpened();
+        updateProgress();
+        TREE_PARTICIPANTS.forEach(paintOrnament);
+        treeCenter.classList.remove("restored");
+        void treeCenter.offsetWidth;
+        treeCenter.classList.add("restored");
+        window.setTimeout(function () {
+          treeCenter.classList.remove("restored");
+        }, 2600);
+      }
+      function closeReveal() {
+        if (!revealBusy) return;
+        revealTimers.forEach(function (t) { window.clearTimeout(t); });
+        revealTimers = [];
+        var finished = revealCurrent;
+        var wasRead = revealReadReady;
+        /* Fecha já limpo: arte, enfeite de perto, nome e
+           mensagem saem junto com o fechamento, com as
+           transições desligadas — a próxima abertura não tem
+           nada desta leitura para mostrar, nem por um instante. */
+        reveal.classList.add("is-resetting");
+        reveal.classList.remove("is-in", "stage-emerge", "stage-open", "stage-text");
+        reveal.hidden = true;
+        clearRevealContent();
+        document.body.classList.remove("reveal-locked");
+        treeCenter.classList.remove("has-highlight");
+        if (revealReturnTo) {
+          revealReturnTo.classList.remove("is-highlighted");
+          /* Leu e fechou: o enfeite vai sumir da árvore, então
+             o foco não volta para ele — vai para a setinha de
+             voltar, que continua visível. Sem leitura (fechou
+             antes da mensagem), o foco volta ao enfeite. */
+          if (finished && wasRead) {
+            if (treeBack) treeBack.focus({ preventScroll: true });
+          } else {
+            revealReturnTo.focus({ preventScroll: true });
+          }
+        }
+        revealBusy = false;
+        revealReadReady = false;
+        revealCurrent = null;
+        /* Só conta como lida depois que a arte e o texto
+           apareceram e ela saiu da leitura. */
+        if (finished && wasRead) {
+          markOpened(finished);
+          if (openedIds.length >= TREE_PARTICIPANTS.length) {
+            window.setTimeout(restoreAllOrnaments, 700);
+          }
+        }
+      }
+      /* Fechar também responde no toque (pointerdown); o clique
+         sintético seguinte é ignorado para não fechar duas vezes.
+         Teclado continua pelo clique (detail 0). */
+      var lastPointerClose = 0;
+      function pointerClose(ev) {
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        lastPointerClose = Date.now();
+        window.__natalSuppressClickUntil = Date.now() + 500;
+        closeReveal();
+      }
+      function clickClose(ev) {
+        if (ev.detail !== 0 && Date.now() - lastPointerClose < 700) return;
+        closeReveal();
+      }
+      if (revealClose) {
+        revealClose.addEventListener("pointerdown", pointerClose);
+        revealClose.addEventListener("click", clickClose);
+      }
+      var revealBackdrop = document.getElementById("revealBackdrop");
+      if (revealBackdrop) {
+        revealBackdrop.addEventListener("pointerdown", pointerClose);
+        revealBackdrop.addEventListener("click", clickClose);
+      }
+      /* Se a tela girar/mudar de tamanho com o enfeite de
+         perto aberto, ele continua centrado. */
+      window.addEventListener("resize", function () {
+        if (reveal && !reveal.hidden &&
+            reveal.classList.contains("stage-emerge") &&
+            !reveal.classList.contains("stage-open")) {
+          centerRevealEmerge();
+        }
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && revealBusy) closeReveal();
+      });
+
+      function buildOrnaments() {
+        if (!treeOrnaments) return;
+        TREE_PARTICIPANTS.forEach(function (p, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ornament orn-" + p.kind;
+          btn.style.left = p.x + "%";
+          btn.style.top = p.y + "%";
+          btn.style.setProperty("--thread", (p.thread || 20) + "px");
+          btn.style.setProperty("--dur", (3.6 + (idx % 5) * 0.45).toFixed(2) + "s");
+          btn.style.setProperty("--delay", (-(idx % 7) * 0.6).toFixed(2) + "s");
+          var hanger = document.createElement("span");
+          hanger.className = "orn-hanger";
+          hanger.setAttribute("aria-hidden", "true");
+          var thread = document.createElement("span");
+          thread.className = "orn-thread";
+          var wrap = document.createElement("span");
+          wrap.className = "orn-wrap";
+          var glow = document.createElement("span");
+          glow.className = "orn-glow";
+          var obj = document.createElement("img");
+          obj.className = "orn-obj";
+          obj.src = "assets/enfeites-mini/" + p.kind + ".webp?v=20261223d";
+          obj.alt = "";
+          obj.loading = "eager";
+          obj.decoding = "async";
+          wrap.appendChild(glow);
+          wrap.appendChild(obj);
+          if (p.photo) {
+            var art = document.createElement("img");
+            art.className = "orn-art";
+            /* Na árvore, só a miniatura leve da arte (a original
+               de até 3 MB decodificando em 21 enfeites pesava o
+               toque); a qualidade total fica para a leitura. */
+            art.src = miniPhoto(p.photo);
+            art.alt = "";
+            art.loading = "eager";
+            art.decoding = "async";
+            wrap.appendChild(art);
+          }
+          hanger.appendChild(thread);
+          hanger.appendChild(wrap);
+          btn.appendChild(hanger);
+          /* Abre já no toque (pointerdown), sem atraso de clique;
+             o clique sintético seguinte é ignorado e o teclado
+             (clique com detail 0) continua abrindo. */
+          var lastPointerOpen = 0;
+          btn.addEventListener("pointerdown", function (ev) {
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            lastPointerOpen = Date.now();
+            openOrnament(p, btn);
+          });
+          btn.addEventListener("click", function (ev) {
+            if (ev.detail !== 0 && (Date.now() - lastPointerOpen < 700 ||
+                Date.now() < (window.__natalSuppressClickUntil || 0))) return;
+            openOrnament(p, btn);
+          });
+          treeOrnaments.appendChild(btn);
+          ornamentBtns[p.id] = btn;
+          paintOrnament(p);
+        });
+      }
+
+      /* Ao trocar o idioma, os textos da árvore acompanham:
+         progresso, descrições dos enfeites e, se uma mensagem
+         estiver aberta, o rótulo dela e a tradução. */
+      function refreshTreeLang() {
+        TREE_PARTICIPANTS.forEach(paintOrnament);
+        updateProgress();
+        if (revealCurrent && !reveal.hidden) fillReveal(revealCurrent);
+      }
+
+        /* Céu estrelado sobre o cenário; a estrela cadente é
+           animação de CSS, de vez em quando. Montado só na
+           liberação (initTree). */
+        function buildSky() {
+          var stars = document.getElementById("arvoreSkyStars");
+          if (!stars || stars.firstChild) return;
+          for (var i = 0; i < 90; i++) {
+            var st = document.createElement("i");
+            var sz = (Math.random() * 1.8 + 1).toFixed(1);
+            st.style.width = sz + "px";
+            st.style.height = sz + "px";
+            st.style.left = (Math.random() * 100).toFixed(2) + "%";
+            st.style.top = (Math.random() * 62).toFixed(2) + "%";
+            st.style.setProperty("--tw", (2.2 + Math.random() * 2.6).toFixed(2) + "s");
+            st.style.setProperty("--td", (-Math.random() * 4).toFixed(2) + "s");
+            stars.appendChild(st);
+          }
+        }
+
+        /* Rótulos acompanham o idioma escolhido no site. */
+        function syncLang() {
+          LANG = currentLang();
+          T = TEXTS[LANG];
+          treeSceneEl.setAttribute("aria-label", T.stageAria);
+          var back = document.getElementById("treeBack");
+          if (back) back.setAttribute("aria-label", T.backToMessage);
+          var art = wrapper.querySelector(".tree-art");
+          if (art) art.setAttribute("alt", T.treeAlt);
+          if (initialized) refreshTreeLang();
+        }
+
+        var initialized = false;
+        function initTree() {
+          if (initialized) return;
+          initialized = true;
+          loadProgress();
+          buildSky();
+          buildOrnaments();
+          updateProgress();
+          syncLang();
+        }
+
+        /* Liberação manual (futuro caminho da mensagem): só a
+           árvore ocupa a tela, sem mensagem inicial e sem
+           setinha intermediária, como na prévia aprovada. */
+        function enterTree() {
+          initTree();
+          var art = wrapper.querySelector(".tree-art");
+          if (art && !art.getAttribute("src") && art.getAttribute("data-src")) {
+            art.setAttribute("src", art.getAttribute("data-src"));
+          }
+          natalRoot.classList.add("message-open", "tree-stage");
+          document.body.classList.add("natal-open", "natal-tree-open", "tree-full");
+          wrapper.hidden = false;
+          wrapper.removeAttribute("aria-hidden");
+          treeSceneEl.hidden = false;
+          startArtPreload();
+          window.scrollTo(0, 0);
+        }
+        function exitTree() {
+          if (revealBusy) closeReveal();
+          natalRoot.classList.remove("tree-stage");
+          document.body.classList.remove("natal-tree-open", "tree-full");
+          treeSceneEl.hidden = true;
+          wrapper.hidden = true;
+          wrapper.setAttribute("aria-hidden", "true");
+          window.scrollTo(0, 0);
+        }
+        window.__arvoreEnterTree = enterTree;
+        window.__arvoreExitTree = exitTree;
+
+        var treeBack = document.getElementById("treeBack");
+        if (treeBack) treeBack.addEventListener("click", function (ev) {
+          if (ev.detail !== 0 && Date.now() < (window.__natalSuppressClickUntil || 0)) return;
+          /* Sem mensagem inicial para onde voltar: a setinha da
+             árvore retorna à página inicial. */
+          exitTree();
+          var backHome = document.getElementById("backHome");
+          if (backHome) backHome.click();
+        });
+
+        if (window.MutationObserver) {
+          new MutationObserver(syncLang).observe(document.documentElement,
+            { attributes: true, attributeFilter: ["lang"] });
+        }
+        syncLang();
       })();
     </script>
     <script data-goatcounter="https://jamila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
