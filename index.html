@@ -5039,7 +5039,7 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
           if(natal.hidden || treeOpened) return;
           cancelTimer();
           messageActive = false;
-          treeOpened = true;
+          treeOpened = true; try{ sessionStorage.setItem("eldorphin-tree-open", "1"); }catch(e){}
           waiting.style.display = "none";
           if(typeof window.__arvoreEnterTree === "function") window.__arvoreEnterTree();
         }
@@ -5049,13 +5049,13 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
                para a próxima entrada mostrar a mensagem de novo. */
             cancelTimer();
             messageActive = false;
-            treeOpened = false;
+            treeOpened = false; try{ sessionStorage.removeItem("eldorphin-tree-open"); }catch(e){}
             natal.classList.remove("message-open", "tree-stage");
             document.body.classList.remove("natal-tree-open", "tree-full");
             waiting.style.display = "none";
             return;
           }
-          if(treeOpened){ waiting.style.display = "none"; return; }
+          if(treeOpened){ waiting.style.display = "none"; return; } if(!natal.hidden && !treeOpened){ try{ if(sessionStorage.getItem("eldorphin-tree-open") === "1"){ openTree(); return; } }catch(e){} }
           if(Date.now() < OPEN_TS) return;
           if(!messageActive){
             resetMessage();
@@ -5067,14 +5067,14 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
         if(nextBtn) nextBtn.addEventListener("click", openTree);
         var msgBackBtn = waiting.querySelector(".msg-back");
         if(msgBackBtn) msgBackBtn.addEventListener("click", function(){
-          cancelTimer(); messageActive = false; treeOpened = false;
+          cancelTimer(); messageActive = false; treeOpened = false; try{ sessionStorage.removeItem("eldorphin-tree-open"); }catch(e){}
           resetMessage();
           var bh = document.getElementById("backHome");
           if(bh) bh.click();
         });
         var backHomeBtn = document.getElementById("backHome");
         if(backHomeBtn) backHomeBtn.addEventListener("click", function(){
-          cancelTimer(); messageActive = false;
+          cancelTimer(); messageActive = false; try{ sessionStorage.removeItem("eldorphin-tree-open"); }catch(e){}
         });
         if(window.MutationObserver){ new MutationObserver(syncFlow).observe(natal,{attributes:true,attributeFilter:["hidden"]}); }
         syncFlow();
