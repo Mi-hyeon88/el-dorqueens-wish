@@ -5041,7 +5041,7 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
           messageActive = false;
           treeOpened = true; try{ sessionStorage.setItem("eldorphin-tree-open", "1"); }catch(e){}
           waiting.style.display = "none";
-          if(typeof window.__arvoreEnterTree === "function") window.__arvoreEnterTree();
+          var tries=0; (function enter(){ if(typeof window.__arvoreEnterTree==="function"){ window.__arvoreEnterTree(); return; } if(++tries<50) setTimeout(enter,100); })();
         }
         function syncFlow(){
           if(natal.hidden){
