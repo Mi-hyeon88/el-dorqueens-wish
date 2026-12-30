@@ -1983,9 +1983,10 @@
             <span class="door-body">
               <h3>OUR NEW YEAR</h3>
               <p class="door-sub" data-i18n="nySub">소원의 하늘</p>
-              <p class="door-date" data-i18n-html="nyDate"><b>12월 31일</b>, 한국 시간 자정에 열립니다.</p>
+              <p class="door-date" id="doorDateNy" data-i18n-html="nyDate"><b>12월 31일</b>, 한국 시간 자정에 열립니다.</p>
               <p class="door-status" id="doorStatusNy">오픈까지 19일</p>
-              <span class="door-go" data-i18n="explore">둘러보기</span>
+              <p class="door-welcome" id="doorWelcomeNy" data-i18n="nyWelcome" hidden>별을 눌러보세요, 하나하나에 당신을 위한 특별한 메시지가 담겨 있어요</p>
+              <span class="door-go" id="doorGoNy" data-i18n="exploreNy">새해 복 많이 받으세요</span>
             </span>
           </a>
         </nav>
@@ -2384,8 +2385,10 @@
           xmasSub: "엘도르핀들의 트리",
           xmasDate: "<b>12월 24일</b> 한국 시간 자정에 열립니다.",
           nySub: "소원의 하늘",
+          nyWelcome: "별을 눌러보세요, 하나하나에 당신을 위한 특별한 메시지가 담겨 있어요",
           nyDate: "<b>12월 31일</b> 한국 시간 자정에 열립니다.",
           explore: "둘러보기",
+          exploreNy: "새해 복 많이 받으세요",
           quote: "“이 크리스마스의 마법이, 우리가 세계 곳곳에 떨어져 있어도 같은 따뜻한 마음을 나눌 수 있다는 사실을 떠올리게 해주길 바랍니다.”",
           videoLabel: "피아노를 연주하는 EL CAPITXN의 크리스마스 분위기 영상",
           soundOn: "소리 켜기",
@@ -2404,8 +2407,10 @@
           xmasSub: "The Eldorphins' tree",
           xmasDate: "Opens on <b>December 24</b> at midnight, Korea time.",
           nySub: "The sky of wishes",
+          nyWelcome: "Tap the stars, each one carries a special message for you",
           nyDate: "Opens on <b>December 31</b> at midnight, Korea time.",
           explore: "EXPLORE",
+          exploreNy: "Happy New Year",
           quote: "“May the magic of this Christmas remind us that, even from different places around the world, we can share the same warmth.”",
           videoLabel: "Video of EL CAPITXN at the piano, in a Christmas mood",
           soundOn: "Turn sound on",
@@ -2424,8 +2429,10 @@
           xmasSub: "A árvore das Eldorphins",
           xmasDate: "Abre em <b>24 de dezembro</b>, à meia-noite no horário da Coreia.",
           nySub: "O céu de desejos",
+          nyWelcome: "Toque nas estrelas, cada uma carrega uma mensagem especial para você",
           nyDate: "Abre em <b>31 de dezembro</b>, à meia-noite no horário da Coreia.",
           explore: "CONHECER",
+          exploreNy: "Feliz Ano Novo",
           quote: "“Que a magia deste Natal nos lembre que, mesmo estando em diferentes lugares do mundo, podemos compartilhar o mesmo carinho.”",
           videoLabel: "Vídeo do EL CAPITXN ao piano, em clima de Natal",
           soundOn: "Ativar som",
@@ -2577,6 +2584,9 @@
          nenhum fuso nem horário de verão desloca o resultado. */
       var doorXmas = document.getElementById("doorStatusXmas");
       var doorNy = document.getElementById("doorStatusNy");
+      var doorDateNy = document.getElementById("doorDateNy");
+      var doorWelcomeNy = document.getElementById("doorWelcomeNy");
+      var doorGoNy = document.getElementById("doorGoNy");
       var gateTimer = null;
       function setDoor(el, openTs, targetDateUtc, todayUtc, now) {
         if (!el) return;
@@ -2607,13 +2617,25 @@
           todayUtc,
           now
         );
+        var nyOpenTs = Date.UTC(seasonYear, 11, 30, 15, 0, 0); /* 31/12 00:00 em Seul */
         setDoor(
           doorNy,
-          Date.UTC(seasonYear, 11, 30, 15, 0, 0), /* 31/12 00:00 em Seul */
+          nyOpenTs,
           Date.UTC(seasonYear, 11, 31),
           todayUtc,
           now
         );
+        /* Publish28: na abertura, o cartão OUR NEW YEAR fica
+           "OUR NEW YEAR / O céu de desejos / Toque nas
+           estrelas, cada uma carrega uma mensagem especial
+           para você" + botão "Feliz Ano Novo" (data e
+           contagem somem). Antes da abertura, cartão e
+           contagem ficam exatamente como estavam. */
+        var nyIsOpen = now >= nyOpenTs;
+        if (doorDateNy) doorDateNy.hidden = nyIsOpen;
+        if (doorNy) doorNy.hidden = nyIsOpen;
+        if (doorWelcomeNy) doorWelcomeNy.hidden = !nyIsOpen;
+        if (doorGoNy) doorGoNy.textContent = nyIsOpen ? T.exploreNy : T.explore;
         /* Agenda a próxima conferência para logo depois da
            meia-noite em Seul: com a página aberta, os dias viram
            sozinhos na data certa, dia após dia, sem recarregar e
@@ -6836,5 +6858,1237 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
       })();
     </script>
     <script data-goatcounter="https://jamila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  </body>
+  <style>
+  /* Publish28 — frase do cartão OUR NEW YEAR aberto e
+     acesso pelo computador: no não-celular a homepage
+     segue simplificada como está, só o cartão OUR NEW
+     YEAR aparece (Natal continua escondido no PC, como
+     já estava); a constelação carrega celular e PC. */
+  .door .door-welcome {
+    flex: 1 1 auto; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 6px 4px;
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600;
+    font-size: clamp(0.85rem, 2vw, 1.05rem); line-height: 1.4; color: var(--gold-soft);
+    text-align: center; text-wrap: balance;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  }
+  .door .door-welcome[hidden] { display: none !important; }
+  html[lang="ko"] .door .door-welcome { font-family: "Cormorant Garamond", "Noto Serif KR", serif; }
+  html.non-phone-home #homePage .doors {
+    display: grid !important; grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+  }
+  html.non-phone-home #homePage .doors .door.xmas { display: none !important; }
+</style>
+<!-- ================= CONSTELAÇÃO 장이정 (OUR NEW YEAR) =================
+     O céu ocupa a tela inteira (celular e
+     computador) e o
+     nome 장이정 é formado por estrelas individuais (elementos reais,
+     tocáveis), sem fonte tipográfica e sem imagem do nome. As 17
+     estrelas maiores guardam as mensagens e artes reais das fãs
+     (planilha "Desejo Eldorphin — Respostas", sessão Ano Novo, na
+     ordem de envio, com as duas mensagens da Lise Azevêdo juntas
+     numa estrela só, mais GabyKaren em 29/12), -->
+<style>
+  body.constelacao-open { overflow: hidden; height: 100dvh; }
+  #constelacaoPage {
+    position: fixed; inset: 0; z-index: 60; height: 100dvh; overflow: hidden;
+    /* 104% x 100%: a composição inteira da referência fica
+       visível no celular alto — as nuvens grandes sobem dos
+       dois lados ocupando o terço inferior, sem o corte
+       lateral do cover. */
+    background: #01040d url("assets/ceu-constelacao.webp") center / 104% 100% no-repeat;
+    color: #eaf2ff; font-family: "Jost", "Noto Sans KR", system-ui, sans-serif;
+  }
+  #constelacaoPage[hidden] { display: none !important; }
+  /* Céu da referência, sem véu azul por cima: só uma vinheta
+     quase invisível nas bordas, para o fundo continuar o
+     azul-marinho profundo, quase preto, da imagem. */
+  #constelacaoPage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(96% 64% at 50% 46%, transparent 62%, rgba(0, 2, 10, 0.26) 100%),
+      linear-gradient(180deg, rgba(0, 3, 12, 0.16), transparent 16%, transparent 80%, rgba(0, 2, 10, 0.18));
+  }
+  #constCampo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Topo igual ao da referência: menu fino à esquerda e
+     KR ▽ | EN | PT à direita, pequenos, sem sublinhado. */
+  .const-topo {
+    position: absolute; z-index: 40; left: 0; right: 0;
+    top: max(10px, env(safe-area-inset-top, 0px));
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px 0 18px;
+  }
+  .const-menu {
+    width: 44px; height: 44px; padding: 14px 10px; border: 0; background: none;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .const-menu i {
+    display: block; height: 1.1px; margin: 4.5px 0; border-radius: 2px;
+    background: rgba(234, 242, 255, 0.88); box-shadow: 0 0 6px rgba(150, 190, 255, 0.4);
+  }
+  .const-lang { display: flex; align-items: center; }
+  .const-lang button {
+    min-width: 40px; min-height: 44px; padding: 8px 9px; border: 0; background: none;
+    color: rgba(226, 237, 255, 0.84); cursor: pointer; position: relative;
+    font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+    font-size: 0.94rem; font-weight: 600; letter-spacing: 0.07em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .const-lang button + button {
+    background-image: linear-gradient(rgba(190, 215, 250, 0.45), rgba(190, 215, 250, 0.45));
+    background-size: 1px 19px; background-repeat: no-repeat; background-position: left center;
+  }
+  .const-lang button.active { color: #ffffff; text-shadow: 0 0 9px rgba(170, 205, 255, 0.65); }
+  .const-lang .const-caret {
+    display: inline-block; margin-left: 5px; vertical-align: 2px;
+    font-size: 0.52rem; color: rgba(226, 237, 255, 0.8);
+  }
+  /* Nome nas proporções da referência: cerca de 71% da
+     largura da tela, delicado e integrado ao céu. A
+     constelação subiu 30% em relação à posição anterior
+     (centro de 46,6% para 32,62% da altura da tela, a
+     pedido da Jamila), afastando-se da mensagem abaixo,
+     que ficou onde estava. */
+  .const-nome {
+    position: absolute; z-index: 10; left: 50%; top: 32.62%;
+    width: min(74.5vw, 600px); aspect-ratio: 720 / 328;
+    transform: translate(-50%, -50%); container-type: inline-size;
+  }
+  .const-linhas {
+    position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  }
+  .const-linhas polyline {
+    fill: none; stroke: rgba(195, 222, 255, 0.04); stroke-width: 0.6;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .const-estrela {
+    position: absolute; z-index: 2; width: 30px; height: 30px; padding: 0;
+    border: 0; background: none; cursor: pointer; border-radius: 50%;
+    transform: translate(-50%, -50%); -webkit-tap-highlight-color: transparent;
+    /* pontinhos e vértices são só desenho: nunca interceptam
+       o toque — quem decide é a coordenada exata do clique */
+    pointer-events: none;
+  }
+  /* Pontinhos do nome discretos, como os da referência de
+     iluminação: núcleo branco pequeno e nítido, com halo
+     bem contido, só para ligar um traço ao outro sem
+     competir com as 17 estrelas principais. Cada um
+     cintila sozinho, no seu tempo (--dur/--atraso próprios),
+     subindo e descendo pouco, sem piscar forte. */
+  .const-estrela .ponto {
+    position: absolute; left: 50%; top: 50%; border-radius: 50%;
+    width: calc(var(--dot) * 0.4cqw); height: calc(var(--dot) * 0.4cqw);
+    min-width: 1.4px; min-height: 1.4px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #ffffff 0 58%, rgba(220, 238, 255, 0.88) 78%, rgba(170, 205, 255, 0) 100%);
+    /* halo mínimo: o pontinho lê como ponto do nome, nunca
+       como estrela de mensagem */
+    box-shadow: 0 0 2px rgba(224, 242, 255, 0.55), 0 0 5px rgba(150, 200, 255, 0.2);
+    opacity: var(--alfa); animation: constCintila var(--dur) ease-in-out var(--atraso) infinite alternate;
+  }
+  @keyframes constCintila {
+    from { opacity: calc(var(--alfa) * 0.68); transform: translate(-50%, -50%) scale(0.86); }
+    to { opacity: var(--alfa); transform: translate(-50%, -50%) scale(1.08); }
+  }
+  /* Estrelas das mensagens: brilho pontual seco de quatro
+     pontas bem finas, como as da referência — sem halo fofo.
+     A área de toque é um círculo centrado exatamente no
+     brilho, proporcional à largura do nome (6% dela, no
+     máximo 48 px): as duas estrelas mais próximas ficam a
+     ~6,6% uma da outra, então nenhuma área cobre o centro
+     da vizinha, no celular nem no computador. Quem resolve
+     o toque é ainda a coordenada exata do clique (a estrela
+     cujo centro visível está mais perto), para o dedo que
+     pousa na ponta do brilho abrir a estrela certa. */
+  .const-estrela.msg {
+    z-index: 6; width: 48px; height: 48px; pointer-events: none;
+    transition: opacity 0.8s ease, visibility 0s;
+  }
+  .const-estrela.msg .toque {
+    position: absolute; left: 50%; top: 50%;
+    width: min(48px, 6cqw); height: min(48px, 6cqw);
+    transform: translate(-50%, -50%); border-radius: 50%;
+    pointer-events: auto;
+  }
+  .const-estrela .brilho {
+    position: absolute; left: 50%; top: 50%;
+    width: calc(var(--spark) * 0.26cqw); height: calc(var(--spark) * 0.26cqw);
+    min-width: 9px; min-height: 9px;
+    transform: translate(-50%, -50%);
+    /* luz seca e pontual, como na referência: núcleo e
+       pontas bem acesos, halo curto — sem névoa em volta
+       que apague a leitura do Hangul */
+    filter:
+      drop-shadow(0 0 2px rgba(242, 250, 255, 0.95))
+      drop-shadow(0 0 6px rgba(185, 220, 255, 0.55))
+      drop-shadow(0 0 12px rgba(130, 185, 255, 0.26));
+    transition: transform 0.45s ease, opacity 0.8s ease, filter 0.8s ease;
+  }
+  /* A estrela maior também cintila, cada uma no seu tempo:
+     cresce e acende suave, depois volta — nunca parada,
+     nunca piscando forte. A animação fica no SVG de dentro
+     para o destaque da selecionada continuar valendo. */
+  .const-estrela .brilho svg {
+    display: block; width: 100%; height: 100%;
+    transform-origin: 50% 50%;
+    animation: constBrilha var(--dur, 3.4s) ease-in-out var(--atraso, 0s) infinite;
+  }
+  @keyframes constBrilha {
+    0%, 100% { opacity: 0.82; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+  /* Vértices dos traços: só um pontinho redondo um pouco
+     maior que os do nome, sem brilho de quatro pontas — o
+     brilho grande é exclusivo das 17 estrelas de mensagem,
+     para ninguém confundir um vértice do nome com uma
+     mensagem a mais. */
+  .const-estrela.vertice { z-index: 5; width: 30px; height: 30px; }
+  .const-estrela.msg.selecionada::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 27px; height: 27px;
+    border: 1px solid rgba(220, 238, 255, 0.45); border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .const-estrela.msg.selecionada .brilho { transform: translate(-50%, -50%) scale(1.28); }
+  /* Estrela já vista: DESAPARECE da imagem — não fica apagada
+     nem como pontinho fraco. Some por completo (brilho, halo e
+     anel de seleção) e deixa de responder ao toque, até todas
+     as mensagens serem lidas; só então todas reaparecem juntas,
+     acendendo de volta no mesmo lugar. */
+  .const-estrela.msg.vista {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+  }
+  .const-estrela.msg.vista .toque { pointer-events: none; }
+  .const-estrela:focus-visible { outline: 1px solid rgba(220, 238, 255, 0.85); outline-offset: -6px; }
+  /* Ao clicar na estrela, o céu fica opaco (véu escuro de
+     tela inteira, sem caixa azul): a arte aparece inteira,
+     sem fundo e sem moldura, e embaixo vêm o nome e a
+     mensagem da pessoa em texto simples. A arte é menor
+     para caber quase tudo numa tela só, com pouca rolagem
+     (só as mensagens bem longas rolam, numa rolagem só). */
+  .const-janela {
+    position: absolute; z-index: 30; inset: 0;
+    display: flex; flex-direction: column; align-items: center;
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    /* Respiro maior no topo: entre a barra do menu/idiomas e a
+       arte fica uma faixa livre, onde mora o X de fechar —
+       assim ele nunca encosta na imagem nem some conforme a
+       arte, em nenhuma das artes. */
+    padding: calc(108px + env(safe-area-inset-top, 0px)) 20px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    opacity: 0; pointer-events: none; visibility: hidden;
+    background: rgba(1, 4, 13, 0.95);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s; text-align: center;
+  }
+  .const-janela.aberta {
+    opacity: 1; pointer-events: auto; visibility: visible;
+    transition: opacity 0.4s ease, visibility 0s;
+  }
+  .const-janela .const-rotulo {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    margin: 0; font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.32em; text-transform: uppercase; color: rgba(205, 228, 255, 0.9);
+  }
+  .const-janela .const-rotulo .diamante {
+    width: 7px; height: 7px; flex: none; transform: rotate(45deg);
+    background: #eaf4ff; box-shadow: 0 0 10px rgba(190, 220, 255, 0.95);
+  }
+  /* Arte da fã no topo da janela, inteira e sem corte;
+     nome logo abaixo e a mensagem rolando por dentro,
+     para as mensagens longas caberem sem sair do céu. */
+  .const-janela .const-arte {
+    display: block; flex: none; margin: 0 auto 10px;
+    max-width: min(88vw, 400px); max-height: min(36dvh, 340px);
+    width: auto; height: auto; object-fit: contain;
+  }
+  .const-janela .const-arte[hidden] { display: none; }
+  .const-janela .const-nome-fan {
+    font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+    font-size: 1.34rem; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: none; color: #ffffff;
+  }
+  .const-janela .const-texto {
+    margin: 8px auto 0; padding: 0 2px; max-width: 560px; width: 100%;
+    font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+    font-size: 1.05rem; line-height: 1.48; color: #f2f7ff;
+    text-align: left; white-space: pre-line; word-break: break-word;
+  }
+  .const-janela .const-texto[hidden] { display: none; }
+  html[lang="ko"] .const-janela .const-texto { font-size: 0.98rem; line-height: 1.6; }
+  /* X de fechar na faixa livre entre o topo e a arte (logo
+     abaixo do menu/idiomas, acima da imagem), um pouco maior
+     e bem claro, com brilho suave — visível em todas as
+     artes, sem exagerar no tamanho. */
+  .const-fechar {
+    position: absolute; top: calc(58px + env(safe-area-inset-top, 0px)); right: 10px; width: 44px; height: 44px;
+    border: 0; background: none; color: #ffffff;
+    font-size: 1.65rem; font-weight: 300; line-height: 1; cursor: pointer;
+    text-shadow: 0 0 10px rgba(190, 220, 255, 0.8), 0 1px 6px rgba(0, 0, 0, 0.7);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Download da arte original, em boa qualidade: logo abaixo
+     do nome da pessoa, junto da imagem e antes da mensagem —
+     assim ele aparece de imediato, sem precisar rolar a
+     mensagem inteira para encontrá-lo. Abaixo do nome (e não
+     ao lado) para nomes longos não apertarem a linha. */
+  .const-baixar {
+    flex: none; margin-top: 2px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 10px; border: 0; color: rgba(220, 238, 255, 0.85);
+    font-size: 0.634rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+    background: none;
+  }
+  .const-baixar[hidden] { display: none; }
+  .const-baixar svg { width: 12px; height: 12px; flex: none; }
+  html[lang="ko"] .const-baixar { letter-spacing: 0.04em; }
+  /* Quem enviou só arte, sem mensagem (Lissa e Sabrina Godoi):
+     a janela centra o conjunto na vertical e na horizontal,
+     em vez de encostar no topo deixando o resto vazio, e a
+     arte cresce bem mais — inteira, sem corte — com o nome e
+     o download logo abaixo dela. A altura máxima reserva o
+     espaço do nome e do download, então tudo cabe numa tela
+     só, sem rolagem. As demais janelas não mudam. */
+  .const-janela.so-arte {
+    justify-content: center; overflow-y: hidden;
+    /* Mesmo respiro no topo das outras artes: a faixa do X
+       fica livre também aqui, sem a arte grande subir até
+       encostar no topo. */
+    padding: calc(108px + env(safe-area-inset-top, 0px)) 12px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .const-janela.so-arte .const-arte {
+    margin-bottom: 14px;
+    max-width: min(calc(100vw - 24px), 640px);
+    max-height: calc(100dvh - 196px);
+  }
+  /* Mensagem das Eldorphins logo abaixo da constelação que
+     forma o nome dele: texto solto sobre o céu, sem caixa de
+     fundo, sem borda e sem véu. A nitidez vem das letras
+     claras e firmes com sombra escura bem marcada atrás de
+     cada uma, legível sobre as nuvens nos três idiomas.
+     O topo continua calculado a partir da posição anterior
+     do nome (centro + metade da altura dele + um respiro):
+     a constelação subiu 30% e a mensagem ficou onde estava,
+     então o respiro entre as duas aumentou, sem a mensagem
+     cobrir o nome nem as estrelas, e sem interceptar o
+     toque. */
+  .const-mensagem {
+    position: absolute; z-index: 12; left: 50%;
+    /* Bem afastada da constelação: um respiro largo entre a
+       última estrela do nome e a primeira linha. */
+    top: calc(46.6% + min(74.5vw, 600px) * 0.2278 + 46px);
+    /* Perspectiva suave, como se a mensagem viesse do fundo
+       do céu: o plano do texto recua de leve (rotateX) e ela
+       surge da profundidade ao abrir — pequena e delicada,
+       sem caixa, mas com as letras nítidas no repouso. */
+    transform: translateX(-50%) perspective(900px) rotateX(6deg);
+    transform-origin: 50% 0;
+    animation: constMensagemSurge 1.3s ease-out both;
+    width: min(90vw, 600px); margin: 0; padding: 0 10px;
+    text-align: center; pointer-events: none;
+    font-family: "Cormorant Garamond", "Noto Serif KR", serif;
+    font-size: clamp(0.9rem, 3.7vw, 1.1rem); font-weight: 600;
+    line-height: 1.56; letter-spacing: 0.03em; color: #ffffff;
+    text-wrap: balance;
+    /* Profundidade nas sombras: camadas descendo e abrindo,
+       como luz flutuando sobre as nuvens, com o contorno
+       escuro colado na letra para manter a leitura nítida. */
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.92),
+      0 3px 10px rgba(0, 0, 0, 0.78),
+      0 8px 26px rgba(0, 4, 16, 0.82),
+      0 0 34px rgba(90, 150, 230, 0.34),
+      0 0 12px rgba(170, 212, 255, 0.3);
+  }
+  @keyframes constMensagemSurge {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) perspective(900px) rotateX(10deg) translateY(10px) scale(0.93);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) perspective(900px) rotateX(6deg) translateY(0) scale(1);
+    }
+  }
+  .const-mensagem p { margin: 0; }
+  .const-mensagem .const-mensagem-assinatura {
+    margin-top: 10px; color: #ecd3a0; font-style: italic; font-weight: 600;
+    font-size: 1.04em;
+  }
+  html[lang="ko"] .const-mensagem {
+    font-size: clamp(0.85rem, 3.4vw, 1rem); line-height: 1.64;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  @media (min-aspect-ratio: 3/5) {
+    .const-mensagem { top: calc(45% + min(72vw, 105dvh, 760px) * 0.2278 + 48px); }
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .const-mensagem { top: calc(44% + min(62vw, 112dvh, 880px) * 0.2278 + 50px); }
+  }
+  @media (min-aspect-ratio: 4/3) {
+    .const-mensagem { top: calc(42.5% + min(50vw, 118dvh, 960px) * 0.2278 + 54px); }
+  }
+  /* Tela baixa e larga: letras um pouco menores e linhas
+     mais juntas, para a mensagem caber entre a constelação
+     e a seta de baixo sem encostar em nenhuma das duas. */
+  @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+    .const-mensagem {
+      top: calc(42.5% + min(50vw, 118dvh, 960px) * 0.2278 + 16px);
+      font-size: 0.84rem; line-height: 1.36;
+    }
+    html[lang="ko"] .const-mensagem { font-size: 0.8rem; line-height: 1.44; }
+    .const-mensagem .const-mensagem-assinatura { margin-top: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .const-mensagem { animation: none; }
+  }
+  /* Seta fina e pequena, com uma estrelinha no vértice, e a
+     linha de baixo com a estrela de quatro pontas no centro —
+     posições e tamanhos da referência. */
+  .const-seta {
+    position: absolute; z-index: 20; left: 50%;
+    bottom: calc(56px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    width: 48px; height: 40px; padding: 10px 6px 6px; border: 0; background: none;
+    transform: translateX(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .const-seta::after {
+    content: ""; position: absolute; left: 50%; top: 2px; width: 9px; height: 9px;
+    transform: translateX(-50%); background: #eef6ff;
+    clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    filter: drop-shadow(0 0 5px rgba(190, 220, 255, 0.9));
+  }
+  .const-seta svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 5px rgba(170, 205, 255, 0.5)); }
+  .const-regua {
+    position: absolute; z-index: 15; left: 5.5%; right: 5.5%;
+    bottom: calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(205, 228, 255, 0.12), rgba(205, 228, 255, 0.6) 14%, rgba(205, 228, 255, 0.6) 86%, rgba(205, 228, 255, 0.12));
+  }
+  .const-regua i {
+    position: absolute; left: 50%; top: 50%; width: 12px; height: 12px;
+    transform: translate(-50%, -50%); background: #eef6ff;
+    clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+    filter: drop-shadow(0 0 6px rgba(190, 220, 255, 0.9));
+  }
+  /* Tela larga (computador/notebook): o céu entra em
+     "cover", ancorado nas nuvens de baixo, então nada
+     estica nem deforma — só o enquadramento muda, com as
+     nuvens grandes subindo dos dois lados e o nome, na
+     mesma proporção de sempre, delicado no centro do céu.
+     O celular em pé não entra nestas regras e fica
+     exatamente como estava. */
+  @media (min-aspect-ratio: 3/5) {
+    #constelacaoPage {
+      background: #01040d url("assets/ceu-constelacao.webp") 50% 92% / cover no-repeat;
+    }
+    .const-nome { width: min(72vw, 105dvh, 760px); top: 31.5%; }
+    .const-topo { padding: 0 24px 0 26px; }
+    .const-janela .const-arte { max-height: min(42dvh, 400px); }
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .const-nome { width: min(62vw, 112dvh, 880px); top: 30.8%; }
+  }
+  @media (min-aspect-ratio: 4/3) {
+    .const-nome { width: min(50vw, 118dvh, 960px); top: 29.75%; }
+    .const-topo { padding: 0 30px 0 32px; }
+    .const-lang button { font-size: 1rem; }
+    .const-regua { left: 4%; right: 4%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .const-estrela .ponto, .const-estrela .brilho svg { animation: none; }
+    .const-janela, .const-estrela.msg, .const-estrela.msg .brilho { transition: none; }
+  }
+</style>
+<section id="constelacaoPage" hidden aria-label="장이정">
+  <canvas id="constCampo" aria-hidden="true"></canvas>
+  <div class="const-topo">
+    <button type="button" class="const-menu" id="constVoltar" aria-label="Voltar ao início"><i></i><i></i><i></i></button>
+    <nav class="const-lang" id="constLang" aria-label="Idioma">
+      <button type="button" data-lang="ko" aria-pressed="false">KR<span class="const-caret" aria-hidden="true">&#9663;</span></button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+    </nav>
+  </div>
+  <div class="const-nome" id="constNome" role="group" aria-label="장이정"></div>
+  <div class="const-mensagem">
+    <p id="constMensagem1">Cada estrela carrega uma mensagem da sua Eldorphin.</p>
+    <p id="constMensagem2">Toque para receber sua mensagem de Ano-Novo.</p>
+    <p class="const-mensagem-assinatura" id="constMensagemAssinatura">Com amor, Eldorphins Queens 🐬👑</p>
+  </div>
+  <div class="const-janela" id="constJanela" hidden role="dialog" aria-live="polite" aria-label="">
+    <button type="button" class="const-fechar" id="constFechar" aria-label="Fechar mensagem">&times;</button>
+    <img class="const-arte" id="constArte" alt="" hidden />
+    <p class="const-rotulo"><span class="diamante" aria-hidden="true"></span><span class="const-nome-fan" id="constTitulo"></span></p>
+    <a class="const-baixar" id="constBaixar" href="#" download hidden>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="constBaixarTxt">Baixar imagem</span>
+    </a>
+    <p class="const-texto" id="constTexto"></p>
+  </div>
+  <button type="button" class="const-seta" id="constSeta" aria-label="Ir para o início">
+    <svg viewBox="0 0 64 30" fill="none" aria-hidden="true"><path d="M4 4 L32 26 L60 4" stroke="rgba(230,242,255,.9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="const-regua" aria-hidden="true"><i></i></div>
+</section>
+<script>
+  /* Constelação 장이정 — Our New Year (publish28).
+     O botão "Feliz Ano Novo" do cartão OUR NEW YEAR
+     abre direto o céu, sem contagem regressiva.
+     O nome é desenhado por
+     estrelas individuais ao longo dos traços de cada sílaba;
+     as 17 estrelas maiores abrem a arte e a mensagem reais de
+     cada fã, na ordem de envio da planilha. */
+  (function () {
+    var pagina = document.getElementById("constelacaoPage");
+    if (!pagina) return;
+    var nomeEl = document.getElementById("constNome");
+    var janela = document.getElementById("constJanela");
+    var tituloEl = document.getElementById("constTitulo");
+    var arteEl = document.getElementById("constArte");
+    var textoEl = document.getElementById("constTexto");
+    var fecharBtn = document.getElementById("constFechar");
+    var baixarEl = document.getElementById("constBaixar");
+    var baixarTxt = document.getElementById("constBaixarTxt");
+    var home = document.getElementById("homePage");
+    var tituloOriginal = document.title;
+    var montada = false;
+    var selecionada = null;
+    var abertaN = 0;
+
+    var TEXTOS = {
+      pt: {
+        voltar: "Voltar ao início", inicio: "Ir para o início", idioma: "Idioma",
+        fechar: "Fechar mensagem", baixar: "Baixar imagem",
+        estrela: "Estrela de {nome} — tocar para abrir a mensagem",
+        arteAlt: "Arte de Ano Novo de {nome}",
+        mensagem1: "Cada estrela carrega uma mensagem da sua Eldorphin.",
+        mensagem2: "Toque para receber sua mensagem de Ano-Novo.",
+        mensagemAssinatura: "Com amor, Eldorphins Queens 🐬👑"
+      },
+      en: {
+        voltar: "Back to the start", inicio: "Go to the start", idioma: "Language",
+        fechar: "Close message", baixar: "Download image",
+        estrela: "Star of {nome} — touch to open the message",
+        arteAlt: "New Year artwork by {nome}",
+        mensagem1: "Each star carries a message from your Eldorphin.",
+        mensagem2: "Touch to receive your New Year message.",
+        mensagemAssinatura: "With love, Eldorphins Queens 🐬👑"
+      },
+      ko: {
+        voltar: "처음으로 돌아가기", inicio: "처음으로 가기", idioma: "언어 선택",
+        fechar: "메시지 닫기", baixar: "이미지 다운로드",
+        estrela: "{nome}님의 별 — 터치하면 메시지가 열립니다",
+        arteAlt: "{nome}님의 새해 아트",
+        mensagem1: "별 하나하나에 당신의 엘도르핀의 메시지가 담겨 있어요.",
+        mensagem2: "터치해서 새해 메시지를 받아 보세요.",
+        mensagemAssinatura: "사랑을 담아, Eldorphins Queens 🐬👑"
+      }
+    };
+    function txtNome(chave, nome) {
+      return TEXTOS[LANG][chave].split("{nome}").join(nome);
+    }
+    /* Mensagens e artes reais das fãs (Ano Novo), na ordem de
+       envio da planilha "Desejo Eldorphin — Respostas": 17
+       registros — 16 da planilha, incluindo satamays e Pam Pam
+       (23/12), mais GabyKaren (29/12). As duas mensagens da
+       Lise Azevêdo vão juntas, na ordem de envio, numa estrela
+       só, com a arte da segunda. Texto exatamente como enviado;
+       arte otimizada em assets/artes-ano-novo/. Quem enviou só
+       arte (Lissa, Sabrina Godoi) abre só com a arte. */
+    var DADOS = [
+      {
+        "nome": "Nessa Morelli",
+        "arte": "assets/artes-ano-novo/nessa-morelli.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/01-nessa-morelli.png",
+        "mensagem": "Feliz  Ano Novo! Capi o Brasil  Te Amo",
+        "mensagemEn": "Happy New Year! Capi, Brazil loves you",
+        "mensagemKo": "새해 복 많이 받아요! 카피, 브라질이 당신을 사랑해요"
+      },
+      {
+        "nome": "Lise (Rainha do El capitxn)",
+        "arte": "assets/artes-ano-novo/lise-rainha.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/02-lise-rainha-do-el-capitxn.jpg",
+        "mensagem": "Feliz Natal para o nosso morcego favorito!\nAmo você!\nMuita luz e alegria no seu caminho.",
+        "mensagemEn": "Merry Christmas to our favorite bat!\nI love you!\nLots of light and joy on your path.",
+        "mensagemKo": "우리가 가장 좋아하는 박쥐에게 메리 크리스마스!\n사랑해요!\n당신의 길에 빛과 기쁨이 가득하기를."
+      },
+      {
+        "nome": "Lissa",
+        "arte": "assets/artes-ano-novo/lissa.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/03-lissa.jpg",
+        "mensagem": ""
+      },
+      {
+        "nome": "Jeanne Marban",
+        "arte": "assets/artes-ano-novo/jeanne-marban.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/04-jeanne-marban.jpg",
+        "mensagem": "Gratidão por saber de sua existência, que 2027 seja cheio de paz, saúde e bênçãos em nossas vidas e vc continue brilhando cada vez mais, te amo muito Feliz Ano Novo 🖤🫂🦇❤️🇧🇷",
+        "mensagemEn": "Grateful for knowing you exist, may 2027 be full of peace, health and blessings in our lives and may you keep shining more and more, I love you so much Happy New Year 🖤🫂🦇❤️🇧🇷",
+        "mensagemKo": "당신이 존재한다는 것을 알게 되어 감사해요. 2027년이 우리 삶에 평화와 건강, 축복으로 가득하고, 당신이 점점 더 빛나기를 바라요. 정말 많이 사랑해요. 새해 복 많이 받아요 🖤🫂🦇❤️🇧🇷"
+      },
+      {
+        "nome": "Juuhh🐬",
+        "arte": "assets/artes-ano-novo/juuhh.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/05-juuhh.png",
+        "mensagem": "Que nunca faltem motivos para acreditar, coragem para recomeçar e felicidade para aproveitar cada conquista. Que seu brilho alcance lugares cada vez maiores. E que um dia você olhe para trás e perceba o quanto foi longe. Estaremos torcendo por cada passo seu.\nQue 2027 seja gigante para você, cheio de sucesso, conquistas e oportunidades! Só não esqueça de reservar uma vaguinha na agenda para voltar a Recife.😂\nEstamos com saudades❤️🇧🇷",
+        "mensagemEn": "May you never lack reasons to believe, courage to start over and happiness to enjoy each achievement. May your shine reach ever greater places. And may one day you look back and realize how far you've come. We'll be rooting for every step you take.\nMay 2027 be huge for you, full of success, achievements and opportunities! Just don't forget to save a little spot in your schedule to come back to Recife.😂\nWe miss you❤️🇧🇷",
+        "mensagemKo": "믿을 이유도, 다시 시작할 용기도, 모든 성취를 누릴 행복도 부족함이 없기를 바라요. 당신의 빛이 점점 더 큰 곳까지 닿기를. 그리고 언젠가 뒤를 돌아보며 당신이 얼마나 멀리 왔는지 깨닫기를 바라요. 우리는 당신의 모든 발걸음을 응원하고 있을 거예요.\n2027년이 성공과 성취, 기회로 가득한 거대한 한 해가 되기를 바라요! 일정에 헤시피로 돌아올 작은 자리 하나는 꼭 남겨 두는 거 잊지 마세요.😂\n우리는 당신이 보고 싶어요❤️🇧🇷"
+      },
+      {
+        "nome": "Kate",
+        "arte": "assets/artes-ano-novo/kate.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/06-kate.jpeg",
+        "mensagem": "✨As the first light breaks, embrace the warmth and carry that feeling throughout the year. ✨🌅 Wishing you a very Happy New Year! 🎊",
+        "mensagemKo": "✨첫 빛이 밝아올 때, 그 따뜻함을 품고 한 해 내내 그 마음을 간직하세요. ✨🌅 새해 복 많이 받으세요! 🎊"
+      },
+      {
+        "nome": "Day-🦋",
+        "arte": "assets/artes-ano-novo/day.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/07-day.jpg",
+        "mensagem": "Que possamos ter um ano feliz com Nosso El. Paz. Amém.",
+        "mensagemEn": "May we have a happy year with our El. Peace. Amen.",
+        "mensagemKo": "우리 El과 함께 행복한 한 해를 보내기를 바라요. 평화. 아멘."
+      },
+      {
+        "nome": "Inaê",
+        "arte": "assets/artes-ano-novo/inae.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/08-inae.jpeg",
+        "mensagem": "Dear Capi,\n\nYour music has found a special place in my life, and I am so grateful to have discovered your art.\n\nI have been following your journey for some time, and I want you to know how much your creativity, your passion, and your music mean to the people who support you.\n\nYour words remind me every day that we don’t have to spend our entire lives waiting for heaven. Sometimes, we need to build our own, brick by brick, with courage, dreams, and a new gate.\n\nI learned at a very young age that opportunities don’t come easily to everyone, and that people like you and me have to fight twice as hard, or even three times as hard, to make each dream come true. I believe we both know that the path we choose to follow can sometimes be long and lonely.\n\nWhen I listened to your lyrics, I realized that somewhere in the world, even though we were separated by thousands of miles of roads and oceans, there was someone who was also finding their own way, just like me. Someone who shared the same anxieties, worries, and exhaustion that I did. And that someone was you. It was at that moment that I knew I was no longer alone on this journey.\n\nThank you so much for turning feelings into music and for sharing your world with us, making us feel as though we are part of it, even from a distance. I hope you never stop creating, dreaming, and being your authentic self. That is what we love most about you. Your authenticity is something that makes anyone who gets to know you fall in love with your art.\n\nMay this new year be filled with peace, comfort, and happiness. May you receive even more love from your fans and from all the people who are lucky enough to be around you. May you never run out of reasons to smile and keep following your dreams.\n\nSending you lots of love and affection from Brazil.\n\nHappy New Year!\n\nTo our beloved little bat! ❤️",
+        "mensagemKo": "사랑하는 카피에게,\n\n당신의 음악은 제 삶에 특별한 자리를 차지하게 되었고, 당신의 음악과 예술을 알게 되어 정말 감사해요.\n\n오랫동안 당신이 걸어온 길을 지켜봐 왔어요. 당신의 창의성과 열정, 그리고 음악이 당신을 응원하는 사람들에게 얼마나 큰 의미가 되는지 꼭 알아주셨으면 해요.\n\n당신의 가사는 우리에게 평생 천국이 오기만을 기다리며 살 필요는 없다고 매일 일깨워 줘요. 때로는 용기와 꿈을 가지고, 새로운 문을 열며 벽돌 하나하나 쌓아 올리듯 우리만의 천국을 만들어 가야 하니까요.\n\n저는 아주 어린 나이에 모든 사람에게 기회가 쉽게 주어지는 것은 아니라는 걸 배웠어요. 그리고 당신과 저 같은 사람들은 꿈을 하나씩 현실로 만들기 위해 남들보다 두 배, 때로는 세 배 더 열심히 싸워야 한다는 것도요.\n\n우리가 선택한 길이 때로는 길고 외로울 수 있다는 걸 우리 둘 다 알고 있다고 생각해요.\n\n당신의 가사를 들었을 때, 수천 마일의 길과 바다를 사이에 두고 떨어져 있지만, 세상 어딘가에 저처럼 자신만의 길을 찾아가고 있는 사람이 있다는 걸 깨달았어요. 저와 같은 불안과 걱정, 지침을 느끼는 사람 말이에요. 그리고 그 사람이 바로 당신이었어요.\n\n그 순간, 저는 더 이상 이 여정을 혼자 걷고 있는 게 아니라는 걸 알게 되었어요.\n\n마음을 음악으로 표현해 주고, 당신의 세계를 우리와 나누어 주셔서 정말 고마워요. 멀리 떨어져 있어도 우리가 그 세계의 일부인 것처럼 느끼게 해 주셔서요.\n\n앞으로도 계속 음악을 만들고, 꿈꾸고, 무엇보다 지금처럼 당신다운 모습으로 남아 있기를 바라요. 그것이 바로 우리가 당신을 가장 사랑하는 이유니까요. 당신의 진솔한 모습은 당신을 알게 되는 사람이라면 누구나 당신의 음악과 예술을 사랑하게 만드는 특별한 매력이에요.\n\n새해에는 평화와 위로, 그리고 행복이 가득하기를 바라요. 팬들에게도, 당신 곁에 있을 수 있는 행운을 가진 모든 사람에게도 더 많은 사랑을 받기를 바라요.\n\n언제나 웃을 이유가 가득하고, 당신의 꿈을 향해 계속 나아갈 힘도 잃지 않기를 바라요.\n\n브라질에서 많은 사랑과 애정을 보내요.\n\n새해 복 많이 받아요!\n\n우리가 사랑하는 작은 박쥐에게! ❤️"
+      },
+      {
+        "nome": "Sabrina Godoi",
+        "arte": "assets/artes-ano-novo/sabrina-godoi.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/09-sabrina-godoi.png",
+        "mensagem": ""
+      },
+      {
+        "nome": "Fran Matias",
+        "arte": "assets/artes-ano-novo/fran-matias.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/10-fran-matias.webp",
+        "mensagem": "Feliz Ano Novo, meu capitão ✨💜\n\nQue 2027 te traga saúde, paz e tudo de mais bonito, do tamanho do bem que sua música faz na minha vida. Eu te amo, te admiro e sou grata por você todos os dias.\n\nCom amor,\nLua 🌙",
+        "mensagemEn": "Happy New Year, my captain ✨💜\n\nMay 2027 bring you health, peace and everything most beautiful, as big as the good your music does in my life. I love you, I admire you and I'm grateful for you every day.\n\nWith love,\nLua 🌙",
+        "mensagemKo": "새해 복 많이 받아요, 나의 캡틴 ✨💜\n\n2027년이 당신의 음악이 제 삶에 주는 선함만큼이나 큰 건강과 평화, 그리고 가장 아름다운 모든 것을 가져다주기를 바라요. 사랑하고, 존경하고, 매일 당신에게 감사해요.\n\n사랑을 담아,\nLua 🌙"
+      },
+      {
+        "nome": "Dayane Freitas",
+        "arte": "assets/artes-ano-novo/dayane-freitas.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/11-dayane-freitas.jpg",
+        "mensagem": "Que você possa encontrar, receber e se dar muito carinho em 2027 meu gatinho.",
+        "mensagemEn": "May you find, receive and give yourself lots of affection in 2027, my kitten.",
+        "mensagemKo": "2027년에는 많은 애정을 찾고, 받고, 스스로에게도 줄 수 있기를 바라요, 내 고양이."
+      },
+      {
+        "nome": "Capitxngi",
+        "arte": "assets/artes-ano-novo/capitxngi.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/12-capitxngi.png",
+        "mensagem": "내 사랑하는 박쥐에게,\n\n또 한 해가 저물어 가고 있네요. 다가오는 새해에는 새로운 것들을 경험하고, 새로운 길을 발견하고, 꿈을 이루고, 좋은 추억을 많이 쌓을 수 있는 기회가 가득하기를 바라요.\n\n힘들었던 일들을 잊거나, 자신의 일부였던 것들을 억지로 뒤로하고 살아가기를 바라는 건 아니에요. 다만 모든 것이 충분히 가치 있다고 느끼게 해주는 순간들도 있기를 바라요. 하루하루를 조금 더 흥미롭게 만들어 주는 사람들, 기분 좋은 뜻밖의 일들, 그리고 인생이 아직 간직하고 있는 가능성을 계속 믿을 수 있는 이유들이 함께하기를 바라요.\n\n자신의 생각을 표현하는 것을 두려워하지 않고, 세상에 자신만의 흔적을 남기는 강렬하고 솔직하며 개성 넘치는 사람으로 계속 있어 주세요. 당신을 그토록 특별하게 만드는 그 불꽃을 잃지 않았으면 좋겠어요.\n\n당신은 저에게 정말 소중한 사람이에요. 어느새 제 일상 속에서 문득문득 생각나는 사람이 되었고, 라이브를 보거나 사진을 보거나 저와 다른 돌핀들이 하는 여러 활동 속에서 당신의 흔적을 발견할 때마다 저를 미소 짓게 해주는 사람이 되었어요. 자신의 일을 해내면서도 우리가 하는 일까지 살펴봐 준다는 게 저는 정말 놀랍고 감동적이에요.\n\n사랑한다는 말만으로는 부족하지만, 제가 느끼는 마음에 가장 가까운 표현이 바로 그 말이에요. 제 마음을 항상 다 설명할 수는 없겠지만, 제 감정은 순수하고 다른 의도는 전혀 없다는 걸 알아줬으면 해요. 저는 언제나 당신을 위해 기도할 거예요. 언제나 당신을 응원할 거고요. 그리고 그래요, 당신은 정말 많은 사랑을 받을 자격이 있는 사람이에요.\n\n인생은 힘들지만, 당신처럼 특별하고 진실한 사람을 알고, 그런 사람의 팬이 될 수 있다는 건 축복이에요. 때로는 아무 말도 하지 않아도 많은 것을 전하는 사람이잖아요. 자신도 모르는 사이에 말없이 이야기하고 있을 때조차, 당신의 눈에는 많은 것이 담겨 있어요. 저는 그게 당신의 가장 아름다운 모습 중 하나라고 생각해요.\n\n자신의 길을 선택할 자유와 새로운 것에 도전할 용기, 있는 그대로의 자신으로 살아갈 여유, 그리고 아주 평범한 날들에도 미소 지을 수 있는 많은 이유가 당신에게 있기를 바라요.\n\n당신의 음악, 자신의 많은 부분을 우리와 나누어 주는 것, 그리고 어쩌면 당신은 알지 못하겠지만 사람들의 마음속에 불러일으키는 모든 것들에 감사해요.\n\n새해 복 많이 받아요, 내 사랑하는 박쥐! 앞으로의 삶이 당신에게 정말 놀라운 일들을 선물해 주기를 바라요.\n\n정말 많이 사랑하고, 그보다 훨씬 더 많이 사랑해요. 🖤\n\nP.S. 첫 공연은 영원히 제 마음속에 간직할 거예요. 그리고 당신의 눈과 미소를 아주 가까이에서 볼 수 있었던 그 짧은 순간도요. 당신의 다정함과 따뜻한 마음에 감사해요.",
+        "mensagemEn": "To my beloved bat,\n\nAnother year is coming to an end. I hope the coming new year is full of opportunities to experience new things, discover new paths, make dreams come true, and build many good memories.\n\nI'm not hoping you forget the hard things, or force yourself to leave behind the things that were part of you. I just hope there are also moments that make you feel everything was worth it enough. People who make each day a little more interesting, pleasant surprises, and reasons to keep believing in the possibilities life still holds.\n\nPlease keep being the intense, honest, full-of-personality person who isn't afraid to express their thoughts and leaves their own mark on the world. I hope you don't lose that spark that makes you so special.\n\nYou are truly precious to me. Before I knew it, you became someone who comes to mind in my everyday life, someone who makes me smile whenever I watch your lives, see your photos, or find traces of you in the many activities the other dolphins and I do. I'm truly amazed and moved that, while doing your own work, you also look after what we do.\n\nSaying I love you isn't enough, but it's the expression closest to what I feel. I may not always be able to explain my heart, but I hope you know my feelings are pure and have no other intentions at all. I will always pray for you. I will always cheer for you. And yes, you truly deserve to receive so much love.\n\nLife is hard, but knowing someone as special and genuine as you, and being able to be your fan, is a blessing. Sometimes you're someone who conveys so much without saying anything. Even when you're silently speaking without realizing it, there's so much in your eyes. I think that's one of your most beautiful sides.\n\nI hope you have the freedom to choose your own path, the courage to try new things, the ease to live as you are, and many reasons to smile even on very ordinary days.\n\nThank you for your music, for sharing so much of yourself with us, and for everything you awaken in people's hearts, even if you may not know it.\n\nHappy New Year, my beloved bat! I hope the life ahead gifts you truly amazing things.\n\nI love you so much, and even more than that. 🖤\n\nP.S. The first show will stay in my heart forever. And that brief moment when I could see your eyes and smile up close, too. Thank you for your kindness and warm heart."
+      },
+      {
+        "nome": "Monique",
+        "arte": "assets/artes-ano-novo/monique.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/13-monique.png",
+        "mensagem": "어느덧 올해의 마지막 날이 되었네요. 이제 곧 새로운 시작을 맞이하게 되겠죠.\n당신이 얼마나 멋진 사람인지 꼭 이야기해 주고 싶어요.\n신과 우주가 제게 보내 줄 수 있었던 그 수많은 사람 중에서, 당신은 정말 옳은 선택이었어요.\n‘소중한 존재’라는 말의 의미를 그대로 보여 주는 사람이에요.\n당신은 손길이 닿는 모든 것에 사랑을 담아 전할 수 있는 사람이에요.\nQueen으로서 당신이 겪어 온 모든 싸움을 알 수는 없지만, 당신의 삶에서 중요한 몇몇 순간들은 알고 있어요. 그리고 올해 마음을 열어도 괜찮다고 느꼈던 순간마다 우리에게 진솔하게 마음을 열어 준 것에 대해 감사하다는 말을 전하고 싶어요. 덕분에 우리는 당신 내면의 혼란과 망설임, 상처, 그리고 가장 깊은 아픔을 이해할 수 있었어요.\n여전히 제가 당신의 목소리를 되돌려 줄 수는 없지만, 목소리가 돌아오기를 바라는 마음은 언제나 제 가장 진심 어린 기도 속에 있었어요.\n당신은 용감했어요. 저는 그런 당신이 정말 자랑스러워요. 2026년은 많은 것을 이루어 낸 한 해였어요. 성장해 나가는 모습을 볼 수 있어서 행복해요.\n힘든 순간에도 당신은 계속 나아갔어요.\n월드 투어 ‘Who Killed El?’이 지닌 가장 중요한 의미를 당신도 깨달았기를 바라요.\n우리는 삶에서 일어나는 모든 일을 통제할 수는 없지만, 결국 우리에게 올 운명인 것은 어떤 방식으로든 만나게 될 거예요.\n목소리를 잃게 된 이유는 지극히 개인적인 것이고, 오직 당신만이 이해할 수 있는 일이에요.\n하지만 이번 투어에는 가장 중요한 역할이 있었어요.\n비록 처음에 그렸던 것과는 다른 길을 걷게 된 꿈이라 해도, 여전히 현실이 될 수 있다는 것을 당신에게 보여 주는 것이었죠.\n스스로 그 사실을 알아차리지 못했거나 이해하지 못했을지라도, 당신은 자신에 대한 믿음을 잃지 않았어요.\n신이나 우주, 혹은 그 누구에게든 의문을 품었을지도 모르지만, 끝까지 자기 자신을 믿었어요.\n힘들었을 때도, 더 이상 그러고 싶지 않았을 때조차도요.\n이 믿음을 2027년에도, 그리고 앞으로 살아갈 모든 해에도 간직하기를 바라요.\n당신의 것이 될 운명이라면, 언제나 당신에게 닿을 길을 찾아낼 거예요.\n다정하고 멋진 사람이 되어 주어서 고마워요. 그리고 모든 것에 감사해요.\n2026년에 우리가 함께 나눈 모든 순간은 제 영혼의 가장 아름다운 조각으로, 제 마음속에 소중히 간직될 거예요.\n고마워요.\n사랑해요, BuuBuu.\n다가오는 새해에도, 그리고 앞으로 맞이할 모든 해에도 행복하세요.\n신과 우주가 당신 곁에서 보낼 수 있도록 허락해 주는 한 해 한 해가 제게는 행복일 거예요.\n제가 당신을 얼마나 사랑하는지 앞으로도 언제나 세상에 보여 줄 거예요.\n언제나 있는 그대로의 자신으로 살아가세요.\n행복하세요.\n앞으로도 계속 빛나는 사람으로 남아 주세요.\n새해 복 많이 받아요, BuuBuu.\n지금부터 영원까지, 당신을 사랑해요. 🖤\n\n사랑을 담아,\n @ieldorphin",
+        "mensagemEn": "Before I knew it, the last day of this year has come. Soon we'll welcome a new beginning.\nI really want to tell you what an amazing person you are.\nOf all the many people God and the universe could have sent me, you were truly the right choice.\nYou're someone who shows exactly what the words 'precious existence' mean.\nYou're someone who can put love into everything you touch and pass it on.\nAs a Queen, I can't know every battle you've been through, but I know some important moments of your life. And I want to thank you for sincerely opening your heart to us every time this year you felt it was okay to. Thanks to that, we could understand the chaos and hesitation inside you, your wounds, and your deepest pain.\nI still can't give you your voice back, but the wish for your voice to return has always been in my most sincere prayers.\nYou were brave. I'm truly proud of you. 2026 was a year when you achieved so much. I'm happy to see you growing.\nEven in hard moments, you kept going.\nI hope you also realized the most important meaning of the world tour 'Who Killed El?'.\nWe can't control everything that happens in life, but in the end, what is destined to come to us will meet us somehow.\nThe reason you lost your voice is deeply personal, something only you can understand.\nBut this tour had the most important role.\nEven if it's a dream that walked a different path from what was first drawn, it showed you it can still become reality.\nEven if you didn't notice or understand it yourself, you didn't lose faith in yourself.\nYou may have questioned God or the universe, or whoever, but to the end you believed in yourself.\nEven when it was hard, even when you didn't want to anymore.\nI hope you keep this faith in 2027, and in every year to come.\nIf it's destined to be yours, it will always find a way to reach you.\nThank you for being such a kind and wonderful person. And thank you for everything.\nEvery moment we shared in 2026 will be kept preciously in my heart, as the most beautiful piece of my soul.\nThank you.\nI love you, BuuBuu.\nBe happy in the coming new year, and in every year to come.\nEvery year God and the universe allow me to be by your side will be happiness for me.\nI'll always show the world how much I love you.\nAlways live as you are.\nBe happy.\nPlease keep being someone who shines.\nHappy New Year, BuuBuu.\nFrom now until forever, I love you. 🖤\n\nWith love,\n @ieldorphin"
+      },
+      {
+        "nome": "Lise Azevêdo",
+        "arte": "assets/artes-ano-novo/lise-azevdo.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/15-lise-azevedo.jpg",
+        "mensagem": "Feliz ano novo mestre EL.\nQue todos os seus sonhos se realizem...estamos prontas pra fazer parte de tudo o seu mundo 🌎\n\nFeliz ano novo mestre!",
+        "mensagemEn": "Happy new year, master EL.\nMay all your dreams come true... we are ready to be part of your whole world 🌎\n\nHappy new year, master!",
+        "mensagemKo": "새해 복 많이 받아요, 마스터 EL.\n당신의 모든 꿈이 이루어지기를... 우리는 당신의 세계 전부의 일부가 될 준비가 되어 있어요 🌎\n\n새해 복 많이 받아요, 마스터!"
+      },
+      {
+        "nome": "satamays",
+        "arte": "assets/artes-ano-novo/satamays.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/16-satamays.png",
+        "mensagem": "Happy New Year, Bat! ♡\n\nI'll be cheering for you, just like always. Let's make more lovely memories this year!\n\nTe amo! ♡",
+        "mensagemKo": "새해 복 많이 받아요, 박쥐! ♡\n\n언제나처럼 응원할게요. 올해도 더 사랑스러운 추억을 만들어요!\n\n사랑해요! ♡"
+      },
+      {
+        "nome": "Pam Pam",
+        "arte": "assets/artes-ano-novo/pam-pam.webp",
+        "arteOriginal": "assets/artes-ano-novo-originais/17-pam-pam.jpg",
+        "mensagem": "Hello, my poet! Well, another year is coming to an end... and what an incredible year it has been! I was able to see you up close—I cried so much, and I loved being able to catch a glimpse of your soul behind your mask. I hope to see you again next year; this time, I won’t stay hiding behind the totem! I’ll manage to give you a hug, make a heart shape the right way, and finally find the words to speak—haha! I love you, and above all, I wish for this new chapter of your life to be truly magnificent... With all the love in the world and the cosmos.",
+        "mensagemKo": "안녕, 나의 시인! 음, 또 한 해가 끝나가고 있네요... 정말 놀라운 한 해였어요! 당신을 가까이서 볼 수 있었어요—정말 많이 울었고, 가면 뒤 당신의 영혼을 엿볼 수 있어서 행복했어요. 내년에도 다시 만나기를 바라요; 이번에는 토템 뒤에 숨지 않을게요! 포옹도 하고, 하트 모양도 제대로 만들고, 마침내 말할 단어도 찾을게요—하하! 사랑해요, 그리고 무엇보다 당신의 삶에서 이 새로운 장이 진정으로 멋지기를 바라요... 세상과 우주의 모든 사랑을 담아."
+      },
+      {
+        "nome": "GabyKaren",
+        "arte": "assets/artes-ano-novo/gabykaren.webp",
+        "arteOriginal": "assets/artes-ano-novo/gabykaren.webp",
+        "mensagem": "Capi, quero que saiba o tanto que sou grata por ter a oportunidade de te ver novamente. Foi um ano extremamente difícil, no qual eu só pensava em desistir, mas na minha cabeça eu só pensava: “não importa o que aconteça, eu vou ver o Capi de novo”. E quando passou, foi basicamente a mesma coisa: “nada importa, eu vi o Capi duas vezes”. Isso me deu uma força para continuar de pé quando eu não via mais esperanças. Escutar suas músicas me traz uma paz absurda, ver o tanto que você luta por nós me faz sentir importante de alguma forma. Então, espero de coração que você consiga superar todos os obstáculos que você enfrenta, espero que esse ano tenha trazido muitas coisas boas a você e que ano que vem traga muito mais, pois você merece muito.\nSe Deus permitir, espero muito te ver ano que vem novamente aqui no Brasil 🤭🫶🏼\n\nFeliz ano novo, Jang Yi Jeong 🫶🏼✨",
+        "mensagemEn": "Capi, I want you to know how grateful I am for the opportunity to see you again. It was an extremely difficult year, in which I only thought about giving up, but in my head I only thought: “no matter what happens, I'm going to see Capi again”. And when it passed, it was basically the same thing: “nothing matters, I saw Capi twice”. That gave me strength to keep standing when I no longer saw hope. Listening to your songs brings me an absurd peace, seeing how much you fight for us makes me feel important somehow. So, I hope with all my heart that you manage to overcome all the obstacles you face, I hope this year brought you many good things and that next year brings many more, because you deserve so much.\nGod willing, I really hope to see you again next year here in Brazil 🤭🫶🏼\n\nHappy new year, Jang Yi Jeong 🫶🏼✨",
+        "mensagemKo": "카피, 당신을 다시 만날 수 있는 기회를 얻게 된 것에 제가 얼마나 감사하고 있는지 알아주셨으면 해요.\n\n정말 힘든 한 해였어요. 포기하고 싶은 생각만 들었지만, 제 머릿속에는 오직 이런 생각뿐이었어요. “무슨 일이 있어도 나는 카피를 다시 만날 거야.”\n\n그리고 그 시간이 지나고 나니, 결국 제 마음에는 같은 생각만 남았어요. “아무것도 중요하지 않아. 나는 카피를 두 번이나 만났으니까.”\n\n그 기억은 더 이상 희망이 보이지 않을 때도 제가 계속 버틸 수 있는 힘이 되어 주었어요.\n\n당신의 음악을 들으면 마음에 이루 말할 수 없는 평화가 찾아와요. 그리고 당신이 우리를 위해 얼마나 노력하고 싸우는지 볼 때면, 저도 어떤 의미에서는 소중한 사람이라는 느낌이 들어요.\n\n그래서 진심으로 당신이 마주하고 있는 모든 어려움을 이겨낼 수 있기를 바라요. 올해가 당신에게 좋은 일들을 많이 가져다주었기를, 그리고 내년에는 더 많은 행복한 일들이 찾아오기를 바라요. 당신은 그럴 자격이 충분하니까요.\n\n신이 허락하신다면, 내년에도 이곳 브라질에서 당신을 다시 만날 수 있기를 간절히 바라요. 🤭🫶🏼\n\n새해 복 많이 받아요, 장이정! 🫶🏼✨"
+      }
+    ];
+    function langInicial() {
+      try {
+        var daUrl = new URLSearchParams(window.location.search).get("lang");
+        if (TEXTOS[daUrl]) return daUrl;
+        var guardado = window.sessionStorage.getItem("eldorphin-lang");
+        if (TEXTOS[guardado]) return guardado;
+      } catch (e) { /* sem endereço nem sessão: português */ }
+      return "ko";
+    }
+    var LANG = langInicial();
+    function txt(chave, n) {
+      return TEXTOS[LANG][chave].split("{n}").join(String(n || ""));
+    }
+
+    /* ---- geometria do nome (caixa local de 720 x 328) ----
+       Medida na imagem de referência: traços inclinados e
+       pontudos, diagonais longas e cada ㅇ um losango
+       inclinado de cantos pontudos (não um círculo). Nada de
+       bloco tipográfico reto. */
+    function losango(topo, direita, baixo, esquerda) {
+      /* ㅇ oval inclinado, como o da referência: os vértices
+         continuam pontudos e nas mesmas posições, mas cada
+         lado curva bem para fora, então o contorno é um oval
+         inclinado — não um losango de lados retos. */
+      var vertices = [topo, direita, baixo, esquerda];
+      var cx = (topo[0] + direita[0] + baixo[0] + esquerda[0]) / 4;
+      var cy = (topo[1] + direita[1] + baixo[1] + esquerda[1]) / 4;
+      var pts = [];
+      for (var e = 0; e < 4; e++) {
+        var a = vertices[e], b = vertices[(e + 1) % 4];
+        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        var ox = mx - cx, oy = my - cy;
+        var comp = Math.hypot(ox, oy) || 1;
+        var curva = Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.27;
+        var qx = mx + (ox / comp) * curva, qy = my + (oy / comp) * curva;
+        for (var i = 0; i < 18; i++) {
+          var t = i / 18, u = 1 - t;
+          pts.push([
+            u * u * a[0] + 2 * u * t * qx + t * t * b[0],
+            u * u * a[1] + 2 * u * t * qy + t * t * b[1]
+          ]);
+        }
+      }
+      pts.push(pts[0].slice());
+      return pts;
+    }
+    var TRACOS = [
+      /* 장 */
+      [[41, 79], [159, 35], [222, 12]],   /* barra de cima inclinada, até o topo do ㅏ */
+      [[159, 35], [130, 105]],            /* descida pontuda até o encontro do ㅈ */
+      [[130, 105], [12, 202]],            /* diagonal esquerda longa */
+      [[130, 105], [198, 186]],           /* diagonal direita, até o topo do ㅇ */
+      [[222, 12], [222, 157]],            /* ㅏ vertical */
+      [[222, 101], [276, 79]],            /* tracinho do ㅏ, subindo */
+      losango([198, 186], [227, 245], [149, 306], [110, 245]), /* ㅇ de baixo */
+      /* 이 */
+      losango([373, 77], [412, 141], [344, 177], [305, 147]),  /* ㅇ */
+      [[451, 22], [451, 217]],            /* ㅣ vertical longa */
+      /* 정 */
+      [[499, 51], [636, 35]],             /* barra de cima inclinada */
+      [[636, 35], [578, 116]],            /* descida pontuda até o encontro do ㅈ */
+      [[578, 116], [476, 177]],           /* diagonal esquerda longa */
+      [[578, 116], [651, 188]],           /* diagonal direita, até o topo do ㅇ */
+      [[690, 16], [690, 166]],            /* ㅓ vertical */
+      [[607, 107], [690, 94]],            /* tracinho do ㅓ, subindo */
+      losango([651, 188], [705, 245], [651, 309], [568, 245])  /* ㅇ de baixo */
+    ];
+    /* as 17 estrelas maiores: as 15 nas pontas dos traços e os
+       encontros do ㅈ de 장 e de 정 — pontos que já existiam
+       no desenho, então o nome não muda de forma. 장 e 정
+       ficam com 6 estrelas de mensagem cada e 이, a sílaba
+       do meio, com 5; o vértice direito do ㅇ de 이 segue no
+       desenho como pontinho (ver VERTICES), sem brilho grande */
+    var MENSAGENS = [
+      [41, 79], [222, 12], [276, 79], [12, 202], [149, 306],
+      [373, 77], [305, 147], [344, 177], [451, 22], [451, 217],
+      [499, 51], [690, 16], [476, 177], [705, 245], [651, 309],
+      [130, 105], [578, 116]
+    ];
+    /* hierarquia de brilho das 17, na mesma ordem: as
+       pontas e os encontros que definem cada sílaba acendem
+       um pouco mais; as demais seguem claramente principais,
+       só um degrau abaixo — nenhuma se confunde com os
+       pontinhos que ligam os traços */
+    var BRILHOS = [
+      30, 34, 27, 31, 33,
+      29, 26, 30, 34, 32,
+      28, 34, 27, 30, 33,
+      32, 33
+    ];
+    /* vértices dos traços: pontinhos redondos, sem brilho de
+       quatro pontas (esse é só das 17 de mensagem). Inclui o
+       vértice direito do ㅇ de 이, para a ponta seguir
+       definida no nome sem virar estrela de mensagem */
+    var VERTICES = [
+      [159, 35], [110, 245], [227, 245], [222, 157],
+      [412, 141],
+      [636, 35], [568, 245], [607, 107], [690, 166]
+    ];
+    var LARGURA = 720, ALTURA = 328;
+    var estrelasMsg = [];   /* {x, y, n, btn} em coordenadas globais */
+
+    function rngSemeado(semente) {
+      var a = semente >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function montarNome() {
+      var rng = rngSemeado(20261230);
+      var svg = '<svg class="const-linhas" viewBox="0 0 ' + LARGURA + " " + ALTURA + '" aria-hidden="true">';
+      var pontosMsg = MENSAGENS;
+      TRACOS.forEach(function (traco) {
+        svg += '<polyline points="' + traco.map(function (p) {
+          return p[0].toFixed(1) + "," + p[1].toFixed(1);
+        }).join(" ") + '"/>';
+      });
+      svg += "</svg>";
+      nomeEl.innerHTML = svg;
+
+      function pertoDeMensagem(x, y) {
+        for (var i = 0; i < pontosMsg.length; i++) {
+          var dx = x - pontosMsg[i][0], dy = y - pontosMsg[i][1];
+          if (dx * dx + dy * dy < 60) return true;
+        }
+        return false;
+      }
+      /* estrelas pequenas ao longo de cada traço, uma a uma:
+         pontinhos finos e próximos, como os da referência */
+      TRACOS.forEach(function (traco) {
+        /* pontinhos a cada ~8,5 unidades ao longo do traço
+           inteiro (também nos losangos, sem adensar nas curvas) */
+        var acumulado = 0, proximo = 0;
+        for (var seg = 0; seg < traco.length - 1; seg++) {
+          var x1 = traco[seg][0], y1 = traco[seg][1];
+          var x2 = traco[seg + 1][0], y2 = traco[seg + 1][1];
+          var comp = Math.hypot(x2 - x1, y2 - y1);
+          while (proximo <= acumulado + comp) {
+            var t = comp ? (proximo - acumulado) / comp : 0;
+            var x = x1 + (x2 - x1) * t + (rng() - 0.5) * 1.0;
+            var y = y1 + (y2 - y1) * t + (rng() - 0.5) * 1.0;
+            proximo += 8.5;
+            if (pertoDeMensagem(x, y)) continue;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "const-estrela";
+            btn.tabIndex = -1;
+            btn.setAttribute("aria-hidden", "true");
+            btn.style.left = (x / LARGURA * 100) + "%";
+            btn.style.top = (y / ALTURA * 100) + "%";
+            /* pontinhos sempre pequenos e mais apagados que
+               as principais: dão continuidade ao traço sem
+               se destacar como estrela de mensagem */
+            var dot = 1.45 + rng() * 0.6;
+            btn.innerHTML = '<span class="ponto" style="--dot:' + dot.toFixed(2) +
+              ";--alfa:" + (0.62 + rng() * 0.16).toFixed(2) +
+              ";--dur:" + (2.4 + rng() * 3.4).toFixed(2) + "s" +
+              ";--atraso:-" + (rng() * 4).toFixed(2) + 's"></span>';
+            /* pontinho só visual: quem resolve o toque é a
+               coordenada exata do clique (ver o ouvinte da
+               página), nunca este botão sobreposto */
+            nomeEl.appendChild(btn);
+          }
+          acumulado += comp;
+        }
+      });
+
+      function brilhoHTML(spark) {
+        return '<span class="brilho" style="--spark:' + spark.toFixed(1) +
+          ";--dur:" + (2.3 + rng() * 2.5).toFixed(2) + "s" +
+          ";--atraso:-" + (rng() * 4).toFixed(2) + 's">' +
+          '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+          '<path d="M50 0 L53.5 46.5 L100 50 L53.5 53.5 L50 100 L46.5 53.5 L0 50 L46.5 46.5 Z" fill="#f7fbff"/>' +
+          '<circle cx="50" cy="50" r="4.6" fill="#ffffff"/></svg></span>';
+      }
+      /* vértices dos traços: pontinho redondo pequeno, sem
+         brilho de quatro pontas, só visual — o toque é
+         resolvido pela coordenada exata do clique. Assim, o
+         brilho grande aparece somente nas 17 estrelas que
+         carregam mensagem. */
+      VERTICES.forEach(function (p) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "const-estrela vertice";
+        btn.tabIndex = -1;
+        btn.setAttribute("aria-hidden", "true");
+        btn.style.left = (p[0] / LARGURA * 100) + "%";
+        btn.style.top = (p[1] / ALTURA * 100) + "%";
+        btn.innerHTML = '<span class="ponto" style="--dot:2.55' +
+          ";--alfa:0.82" +
+          ";--dur:" + (2.6 + rng() * 3).toFixed(2) + "s" +
+          ";--atraso:-" + (rng() * 4).toFixed(2) + 's"></span>';
+        nomeEl.appendChild(btn);
+      });
+      /* as 17 estrelas das mensagens: maiores, com brilho
+         seco de quatro pontas finas */
+      pontosMsg.forEach(function (p, i) {
+        var n = i + 1;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "const-estrela msg";
+        btn.style.left = (p[0] / LARGURA * 100) + "%";
+        btn.style.top = (p[1] / ALTURA * 100) + "%";
+        btn.innerHTML = brilhoHTML(BRILHOS[i]) +
+          '<span class="toque" aria-hidden="true"></span>';
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          abrirMensagem(n);
+        });
+        nomeEl.appendChild(btn);
+        estrelasMsg.push({ x: p[0], y: p[1], n: n, btn: btn });
+      });
+      aplicarIdioma(LANG, false);
+    }
+
+    /* Estrelas já vistas: ao abrir uma mensagem, a estrela dela
+       DESAPARECE da imagem (classe .vista) — não fica apagada no
+       céu e não responde mais ao toque nem ao teclado. Ela só
+       retorna quando TODAS as mensagens tiverem sido lidas: ao
+       fechar a última janela — ou tocar nos pontinhos depois de
+       ler todas —, todas reaparecem juntas e uma nova volta de
+       leitura começa. */
+    var vistas = {};
+    var totalVistas = 0;
+    function marcarVista(n) {
+      if (!vistas[n]) { vistas[n] = true; totalVistas++; }
+      estrelasMsg.forEach(function (e) {
+        if (e.n !== n) return;
+        e.btn.classList.add("vista");
+        e.btn.tabIndex = -1;
+        e.btn.setAttribute("aria-hidden", "true");
+        if (document.activeElement === e.btn) e.btn.blur();
+      });
+    }
+    function reaparecerTodas() {
+      vistas = {};
+      totalVistas = 0;
+      estrelasMsg.forEach(function (e) {
+        e.btn.classList.remove("vista");
+        e.btn.tabIndex = 0;
+        e.btn.removeAttribute("aria-hidden");
+      });
+    }
+    function todasVistas() { return totalVistas >= MENSAGENS.length; }
+
+    var fecharTimer = null;
+    function abrirMensagem(n) {
+      /* Estrela que já desapareceu não reabre: ela só volta
+         quando todas tiverem sido lidas. Reabrir a que está
+         aberta (troca de idioma) continua valendo. */
+      if (vistas[n] && n !== abertaN && !todasVistas()) return;
+      /* Todas já lidas e tocou nos pontinhos: todas reaparecem
+         e esta abertura conta como a primeira da nova volta. */
+      if (todasVistas() && n !== abertaN) reaparecerTodas();
+      abertaN = n;
+      marcarVista(n);
+      if (fecharTimer) { clearTimeout(fecharTimer); fecharTimer = null; }
+      if (selecionada) selecionada.classList.remove("selecionada");
+      selecionada = null;
+      estrelasMsg.forEach(function (e) {
+        if (e.n === n) { selecionada = e.btn; e.btn.classList.add("selecionada"); }
+      });
+      var dado = DADOS[n - 1] || { nome: "", arte: null, mensagem: "" };
+      tituloEl.textContent = dado.nome;
+      if (dado.arte) {
+        arteEl.src = dado.arte;
+        arteEl.alt = txtNome("arteAlt", dado.nome);
+        arteEl.hidden = false;
+        /* download do arquivo original enviado pela fã */
+        baixarEl.href = dado.arteOriginal || dado.arte;
+        baixarEl.setAttribute("download", (dado.arteOriginal || dado.arte).split("/").pop());
+        baixarTxt.textContent = txt("baixar");
+        baixarEl.hidden = false;
+      } else {
+        arteEl.removeAttribute("src");
+        arteEl.alt = "";
+        arteEl.hidden = true;
+        baixarEl.hidden = true;
+      }
+      /* PT mostra a mensagem exatamente como foi enviada;
+         KR e EN mostram a tradução, mantendo o sentimento
+         de quem escreveu (quem já escreveu em coreano ou
+         inglês aparece no original nesse idioma). */
+      var mensagem = dado.mensagem;
+      if (LANG === "ko" && dado.mensagemKo) mensagem = dado.mensagemKo;
+      if (LANG === "en" && dado.mensagemEn) mensagem = dado.mensagemEn;
+      textoEl.textContent = mensagem;
+      textoEl.hidden = !mensagem;
+      /* Só arte, sem mensagem (Lissa, Sabrina Godoi): janela
+         centrada e arte maior — ver .const-janela.so-arte. */
+      janela.classList.toggle("so-arte", !!(dado.arte && !mensagem));
+      janela.scrollTop = 0;
+      janela.setAttribute("aria-label", dado.nome);
+      if (janela.hidden) {
+        janela.hidden = false;
+        void janela.offsetWidth; /* a janela entra com o fade */
+      }
+      janela.classList.add("aberta");
+    }
+    function fecharMensagem() {
+      abertaN = 0;
+      /* Leu todas: ao fechar a última mensagem, todas as
+         estrelas reaparecem juntas na imagem. */
+      if (todasVistas()) reaparecerTodas();
+      janela.classList.remove("aberta");
+      if (fecharTimer) clearTimeout(fecharTimer);
+      fecharTimer = setTimeout(function () {
+        if (!abertaN) janela.hidden = true;
+      }, 460);
+      if (selecionada) selecionada.classList.remove("selecionada");
+      selecionada = null;
+    }
+    janela.addEventListener("click", function (ev) {
+      if (ev.target === janela) fecharMensagem();
+    });
+    fecharBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      fecharMensagem();
+    });
+    /* Toque/clique resolvido pela coordenada exata, no
+       celular e no computador: abre a estrela de mensagem
+       cujo centro visível está mais perto do ponto tocado,
+       dentro do raio do brilho dela (no mínimo um alvo de
+       dedo de 44 px). As áreas de 48 px das estrelas se
+       sobrepõem no celular — vizinhas a ~19 px uma da
+       outra — e a de cima roubava o clique do centro da
+       outra; aqui nenhuma sobreposição decide: vale a
+       distância real ao centro de cada uma das 17.
+       Pontinhos e vértices não abrem mensagem de longe, e
+       o lugar de uma estrela já lida (desaparecida) não
+       passa o toque para a vizinha. Teclado/leitor de tela
+       (detail 0) continua abrindo pelo botão focado. */
+    pagina.addEventListener("click", function (ev) {
+      if (!ev.detail) return;
+      if (ev.target.closest(".const-janela, .const-topo, .const-seta")) return;
+      var rect = nomeEl.getBoundingClientRect();
+      if (!rect.width || !estrelasMsg.length) return;
+      var x = (ev.clientX - rect.left) / rect.width * LARGURA;
+      var y = (ev.clientY - rect.top) / rect.height * ALTURA;
+      var melhor = null, dist = Infinity;
+      estrelasMsg.forEach(function (e) {
+        var dx = x - e.x, dy = y - e.y, d = dx * dx + dy * dy;
+        if (d < dist) { dist = d; melhor = e; }
+      });
+      var raioPx = Math.max(22, Math.min(42, rect.width * 0.045));
+      var raio = raioPx / rect.width * LARGURA;
+      if (!melhor || dist > raio * raio) return;
+      ev.stopPropagation();
+      if (vistas[melhor.n] && melhor.n !== abertaN && !todasVistas()) {
+        if (abertaN) fecharMensagem();
+        return;
+      }
+      abrirMensagem(melhor.n);
+    }, true);
+    pagina.addEventListener("click", function (ev) {
+      if (!abertaN) return;
+      if (ev.target.closest(".const-janela, .const-topo, .const-seta")) return;
+      fecharMensagem();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !pagina.hidden) fecharMensagem();
+    });
+
+    /* ---- campo de estrelas de fundo (canvas) ---- */
+    var canvas = document.getElementById("constCampo");
+    var ctx = canvas.getContext("2d");
+    var campo = [], meteoro = null, animando = false, ultimoMeteoro = 0;
+    var semMovimento = false;
+    try { semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    function dimensionarCampo() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(pagina.clientWidth * dpr);
+      canvas.height = Math.round(pagina.clientHeight * dpr);
+      var rng = rngSemeado(1123);
+      campo = [];
+      /* o céu da imagem já traz as estrelas; o canvas soma um
+         cintilar leve e alguns brilhos pontuais de quatro
+         pontas, como os da referência */
+      var total = Math.round((pagina.clientWidth * pagina.clientHeight) / 1700);
+      for (var i = 0; i < total; i++) {
+        campo.push({
+          x: rng(), y: rng(), r: 0.3 + Math.pow(rng(), 2.4) * 0.95,
+          alfa: 0.14 + rng() * 0.44, fase: rng() * Math.PI * 2,
+          vel: 0.4 + rng() * 1.1, cruz: rng() < 0.02
+        });
+      }
+      desenharCampo(0);
+    }
+    function desenharCampo(agora) {
+      var w = canvas.width, h = canvas.height;
+      if (!w || !h) return;
+      ctx.clearRect(0, 0, w, h);
+      var escala = Math.min(window.devicePixelRatio || 1, 2);
+      campo.forEach(function (e) {
+        var cintila = semMovimento ? 1 : 0.72 + 0.28 * Math.sin(agora * 0.001 * e.vel + e.fase);
+        ctx.globalAlpha = e.alfa * cintila;
+        ctx.fillStyle = "#e6f0ff";
+        ctx.beginPath();
+        ctx.arc(e.x * w, e.y * h, e.r * escala, 0, Math.PI * 2);
+        ctx.fill();
+        if (e.cruz) {
+          var tam = (4.5 + e.r * 3.5) * escala;
+          ctx.strokeStyle = "rgba(210,232,255,.5)";
+          ctx.lineWidth = escala * 0.6;
+          ctx.beginPath();
+          ctx.moveTo(e.x * w - tam, e.y * h); ctx.lineTo(e.x * w + tam, e.y * h);
+          ctx.moveTo(e.x * w, e.y * h - tam); ctx.lineTo(e.x * w, e.y * h + tam);
+          ctx.stroke();
+        }
+      });
+      ctx.globalAlpha = 1;
+      if (meteoro) {
+        var p = (agora - meteoro.inicio) / meteoro.duracao;
+        if (p >= 1) { meteoro = null; }
+        else {
+          var mx = (meteoro.x + meteoro.dx * p) * w;
+          var my = (meteoro.y + meteoro.dy * p) * h;
+          var cauda = 0.16 * w;
+          var grad = ctx.createLinearGradient(mx, my, mx + cauda * 0.83, my - cauda * 0.55);
+          var forca = Math.sin(p * Math.PI) * 0.55;
+          grad.addColorStop(0, "rgba(235,245,255," + forca + ")");
+          grad.addColorStop(1, "rgba(235,245,255,0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = escala * 1.1;
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.lineTo(mx + cauda * 0.83, my - cauda * 0.55);
+          ctx.stroke();
+        }
+      }
+    }
+    function animar(agora) {
+      if (pagina.hidden) { animando = false; return; }
+      if (!semMovimento && !meteoro && agora - ultimoMeteoro > 9000 && Math.random() < 0.004) {
+        ultimoMeteoro = agora;
+        meteoro = {
+          inicio: agora, duracao: 1500,
+          x: 0.55 + Math.random() * 0.35, y: 0.1 + Math.random() * 0.3,
+          dx: -0.34, dy: 0.22
+        };
+      }
+      desenharCampo(agora);
+      window.requestAnimationFrame(animar);
+    }
+    function iniciarCampo() {
+      dimensionarCampo();
+      if (!semMovimento && !animando) {
+        animando = true;
+        window.requestAnimationFrame(animar);
+      }
+    }
+    window.addEventListener("resize", function () {
+      if (!pagina.hidden) dimensionarCampo();
+    });
+
+    /* ---- idioma ---- */
+    function aplicarIdioma(lang, guardar) {
+      if (!TEXTOS[lang]) lang = "pt";
+      LANG = lang;
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+      if (guardar) {
+        try { window.sessionStorage.setItem("eldorphin-lang", lang); } catch (e) {}
+      }
+      document.getElementById("constVoltar").setAttribute("aria-label", txt("voltar"));
+      document.getElementById("constSeta").setAttribute("aria-label", txt("inicio"));
+      document.getElementById("constLang").setAttribute("aria-label", txt("idioma"));
+      fecharBtn.setAttribute("aria-label", txt("fechar"));
+      document.getElementById("constMensagem1").textContent = txt("mensagem1");
+      document.getElementById("constMensagem2").textContent = txt("mensagem2");
+      document.getElementById("constMensagemAssinatura").textContent = txt("mensagemAssinatura");
+      pagina.querySelectorAll(".const-lang button").forEach(function (b) {
+        var ativo = b.getAttribute("data-lang") === lang;
+        b.classList.toggle("active", ativo);
+        b.setAttribute("aria-pressed", ativo ? "true" : "false");
+      });
+      estrelasMsg.forEach(function (e) {
+        var dado = DADOS[e.n - 1];
+        e.btn.setAttribute("aria-label", txtNome("estrela", dado ? dado.nome : ""));
+      });
+      if (abertaN) abrirMensagem(abertaN);
+    }
+    pagina.querySelectorAll(".const-lang button").forEach(function (b) {
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        aplicarIdioma(b.getAttribute("data-lang"), true);
+      });
+    });
+
+    /* ---- abrir / fechar a seção ---- */
+    function fundoSite(mostrar) {
+      document.querySelectorAll(".beams, .water-glow, #particles").forEach(function (n) {
+        n.hidden = !mostrar;
+      });
+    }
+    var artesPrecarregadas = false;
+
+    /* Abertura: 31/12 00:00 Coreia = 30/12 15:00 UTC.
+       Antes disso o cartão segue para a página de contagem
+       que já está no ar; a constelação só abre na hora. */
+    function aberturaTs() {
+      var seoul = new Date(Date.now() + 9 * 3600 * 1000);
+      var ano = seoul.getUTCMonth() === 0 ? seoul.getUTCFullYear() - 1 : seoul.getUTCFullYear();
+      return Date.UTC(ano, 11, 30, 15, 0, 0);
+    }
+    function jaAbriu() { return Date.now() >= aberturaTs(); }
+    function abrir(push) {
+      if (!montada) { montarNome(); montada = true; }
+      if (!artesPrecarregadas) {
+        artesPrecarregadas = true;
+        DADOS.forEach(function (d) {
+          if (d.arte) { var im = new Image(); im.src = d.arte; }
+        });
+      }
+      var natal = document.getElementById("natalPage");
+      var anoNovo = document.getElementById("anoNovoPage");
+      if (home) home.hidden = true;
+      if (natal) natal.hidden = true;
+      if (anoNovo) anoNovo.hidden = true;
+      document.body.classList.remove("natal-open", "ano-novo-open");
+      fundoSite(false);
+      pagina.hidden = false;
+      document.body.classList.add("constelacao-open");
+      document.title = "장이정 — Our New Year";
+      window.scrollTo(0, 0);
+      iniciarCampo();
+      if (push) {
+        try { window.history.pushState(null, "", "#our-new-year"); } catch (e) {}
+      }
+    }
+    function fechar(push) {
+      fecharMensagem();
+      pagina.hidden = true;
+      document.body.classList.remove("constelacao-open");
+      if (home) home.hidden = false;
+      fundoSite(true);
+      document.title = tituloOriginal;
+      window.scrollTo(0, 0);
+      if (push) {
+        try { window.history.pushState(null, "", "#inicio"); } catch (e) {}
+      }
+    }
+    document.getElementById("constVoltar").addEventListener("click", function () { fechar(true); });
+    document.getElementById("constSeta").addEventListener("click", function () { fechar(true); });
+
+    /* cartão OUR NEW YEAR: na abertura, abre direto o céu */
+    document.addEventListener("click", function (ev) {
+      var porta = ev.target.closest ? ev.target.closest(".door.newyear") : null;
+      if (!porta || !jaAbriu()) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      abrir(true);
+    }, true);
+    window.addEventListener("popstate", function () {
+      if (window.location.hash === "#our-new-year" && jaAbriu()) abrir(false);
+      else if (!pagina.hidden) fechar(false);
+    });
+    /* recarregar em #our-new-year (já aberto) reabre o céu */
+    if (window.location.hash === "#our-new-year" && jaAbriu()) abrir(false);
+
+  })();
+</script>
+</body>
 </html>
