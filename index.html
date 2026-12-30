@@ -6920,7 +6920,62 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
         syncLang();
       })();
     </script>
-    <script data-goatcounter="https://jamila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <!-- Publish32: GoatCounter separado por seção — inicial (/),
+         Natal (/#our-christmas) e Ano Novo (/#our-new-year).
+         no_onload desliga a contagem automática para a visita
+         inicial não contar duas vezes; quem conta é o script
+         abaixo, uma vez por troca de seção. Nada visual muda. -->
+    <script>
+      (function () {
+        window.goatcounter = { no_onload: true };
+        var fila = [];
+        var ultima = null;
+        function enviar() {
+          if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
+          while (fila.length) {
+            var caminho = fila.shift();
+            try { window.goatcounter.count({ path: caminho }); } catch (e) { /* contagem nunca quebra a página */ }
+          }
+        }
+        window.__gcFlush = enviar;
+        function contar(caminho) {
+          if (!caminho || caminho === ultima) return;
+          ultima = caminho;
+          fila.push(caminho);
+          enviar();
+        }
+        function caminhoDoHash() {
+          if (window.location.hash === "#our-christmas") return "/#our-christmas";
+          if (window.location.hash === "#our-new-year") return "/#our-new-year";
+          if (window.location.hash === "#inicio" || window.location.hash === "") return "/";
+          return null;
+        }
+        /* Visita inicial: conta a seção em que a página abriu
+           (link direto ou retorno de envio), uma única vez. */
+        var inicial = caminhoDoHash();
+        if (inicial === "/") {
+          try {
+            if (window.sessionStorage.getItem("eldorphin-open-natal") === "1") inicial = "/#our-christmas";
+            else if (window.sessionStorage.getItem("eldorphin-open-ano-novo") === "1") inicial = "/#our-new-year";
+          } catch (e) {}
+        }
+        contar(inicial || "/");
+        /* Troca de seção sem recarregar: os botões usam
+           pushState com o hash da seção; voltar/avançar do
+           navegador dispara popstate. Troca de idioma usa
+           replaceState e não conta. */
+        var pushOriginal = window.history.pushState;
+        window.history.pushState = function () {
+          var resultado = pushOriginal.apply(window.history, arguments);
+          try { contar(caminhoDoHash()); } catch (e) {}
+          return resultado;
+        };
+        window.addEventListener("popstate", function () {
+          try { contar(caminhoDoHash()); } catch (e) {}
+        });
+      })();
+    </script>
+    <script data-goatcounter="https://jamila.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="window.__gcFlush && window.__gcFlush()"></script>
   <style>
   /* Publish28/30 — frase do cartão OUR NEW YEAR aberto;
      a constelação carrega celular e PC. Publish30: os dois
