@@ -1360,6 +1360,79 @@
         font-size: 0.66rem; letter-spacing: 0.24em; margin-top: 2px; text-transform: uppercase; color: rgba(196, 216, 238, 0.88);
       }
 
+      /* Publish27 — antes da abertura, o CONHECER do cartão
+         OUR NEW YEAR abre SOMENTE a contagem regressiva, sobre
+         o mesmo fundo que já abre hoje (body.ano-novo-open:
+         Golfinha com coroa e fogos, imagem por aparelho).
+         Sem caixa de fundo, sem formulário, sem textos extras:
+         só título, frase, data e o tempo que falta — a data e
+         a contagem são as que já estão no site. A classe
+         ny-countdown-only sai na abertura (ver script do Ano
+         Novo), e a página volta a ser a de sempre. */
+      #anoNovoPage.ny-countdown-only .page {
+        min-height: 100dvh; display: flex; flex-direction: column;
+      }
+      #anoNovoPage.ny-countdown-only .exp {
+        flex: 1; display: flex; flex-direction: column;
+        justify-content: center; padding: 10px 0 9dvh;
+      }
+      #anoNovoPage.ny-countdown-only .exp-head .exp-sub,
+      #anoNovoPage.ny-countdown-only #nyJoin,
+      #anoNovoPage.ny-countdown-only #skyPrep,
+      #anoNovoPage.ny-countdown-only footer { display: none !important; }
+      #anoNovoPage.ny-countdown-only .exp-head h2 {
+        font-size: clamp(1.35rem, 5.4vw, 1.9rem);
+        letter-spacing: 0.22em; text-indent: 0.22em;
+        color: #ffffff;
+        text-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.92),
+          0 3px 10px rgba(0, 0, 0, 0.78),
+          0 8px 26px rgba(0, 4, 16, 0.82),
+          0 0 34px rgba(90, 150, 230, 0.34);
+      }
+      #anoNovoPage.ny-countdown-only .teaser {
+        width: min(90vw, 560px); margin: 0 auto;
+        border: none; background: none; box-shadow: none;
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+      }
+      #anoNovoPage.ny-countdown-only .teaser-panel { padding: 0 10px; }
+      #anoNovoPage.ny-countdown-only .teaser-panel .tp-star { display: none; }
+      #anoNovoPage.ny-countdown-only .teaser-panel h3 {
+        margin-top: 8px; font-style: italic; font-weight: 600;
+        font-size: clamp(1.02rem, 4vw, 1.22rem); line-height: 1.4;
+        color: var(--gold-soft);
+        text-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.92),
+          0 3px 10px rgba(0, 0, 0, 0.78),
+          0 8px 26px rgba(0, 4, 16, 0.82);
+      }
+      #anoNovoPage.ny-countdown-only .teaser-panel .tp-date {
+        margin-top: 6px; font-weight: 600;
+        font-size: clamp(0.95rem, 3.7vw, 1.08rem); line-height: 1.5;
+        text-wrap: balance; color: #ffffff;
+        text-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.92),
+          0 3px 10px rgba(0, 0, 0, 0.78),
+          0 8px 26px rgba(0, 4, 16, 0.82);
+      }
+      #anoNovoPage.ny-countdown-only .countdown {
+        margin-top: 14px; color: #ffffff;
+        font-size: clamp(1.9rem, 8vw, 2.7rem); line-height: 1.2;
+        letter-spacing: 0.04em;
+        text-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.92),
+          0 3px 12px rgba(0, 0, 0, 0.8),
+          0 0 26px rgba(170, 212, 255, 0.45);
+      }
+      #anoNovoPage.ny-countdown-only .countdown small {
+        margin-top: 4px; font-size: 0.68rem; font-weight: 500;
+        letter-spacing: 0.26em; text-indent: 0.26em;
+        color: rgba(205, 228, 255, 0.92);
+      }
+      html[lang="ko"] #anoNovoPage.ny-countdown-only .countdown small {
+        letter-spacing: 0.12em; text-indent: 0.12em;
+      }
+
 
       /* ---------- Céu de Desejos ----------
          Palco de vidro azul sobre a imagem de fundo: a Golfinha
@@ -2178,7 +2251,7 @@
          ao tocar em CONHECER no card, ela abre na hora, como página.
          O fundo é a Golfinha com coroa e fogos, redimensionada para
          cada aparelho, atrás de todas as seções, sem deformar. -->
-    <section id="anoNovoPage" hidden>
+    <section id="anoNovoPage" class="ny-countdown-only" hidden>
 
     <canvas id="nyStarsBg" aria-hidden="true"></canvas>
 
@@ -4162,6 +4235,10 @@
         var msToOpen = NY_OPEN_TS - Date.now();
         if (msToOpen > 0 && msToOpen < 2147483000) setTimeout(tickGate, msToOpen);
       }
+
+      /* Publish27: contagem somente antes da abertura; ao
+         abrir, a classe sai e a página volta a ser a de sempre. */
+      nyRoot.classList.toggle("ny-countdown-only", !NY_OPEN);
 
       if (NY_OPEN) {
         document.getElementById("nyTeaser").hidden = true;
