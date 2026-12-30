@@ -4938,24 +4938,26 @@
           window.scrollTo(0, savedScroll);
           if (push) setHash("#inicio");
         }
+        /* Publish31: o cartão OUR NEW YEAR abre direto a
+           constelação 장이정 (celular e computador) — nunca a
+           página antiga do Ano Novo. Este ouvinte antigo só
+           delega para a constelação; quem abre é ela. */
         door.addEventListener("click", function (ev) {
           ev.preventDefault();
-          openAnoNovo(true);
+          if (window.__abrirConstelacao) window.__abrirConstelacao(true);
         });
         if (back) back.addEventListener("click", function (ev) {
           ev.preventDefault();
           closeAnoNovo(true);
         });
         window.addEventListener("popstate", function () {
-          if (window.location.hash === "#our-new-year") openAnoNovo(false);
+          if (window.location.hash === "#our-new-year") {
+            if (window.__abrirConstelacao) window.__abrirConstelacao(false);
+          }
           else if (!anoNovo.hidden) closeAnoNovo(false);
         });
-        var reopen = false;
-        try {
-          reopen = window.sessionStorage.getItem("eldorphin-open-ano-novo") === "1";
-          if (reopen) window.sessionStorage.removeItem("eldorphin-open-ano-novo");
-        } catch (e) {}
-        if (reopen || window.location.hash === "#our-new-year") openAnoNovo(false);
+        /* Recarregar em #our-new-year: a constelação (script no
+           fim da página) reabre o céu; a página antiga não abre. */
       })();
     </script>
 
@@ -8127,20 +8129,33 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
     document.getElementById("constVoltar").addEventListener("click", function () { fechar(true); });
     document.getElementById("constSeta").addEventListener("click", function () { fechar(true); });
 
-    /* cartão OUR NEW YEAR: na abertura, abre direto o céu */
+    /* Publish31: cartão OUR NEW YEAR abre direto o céu, no
+       celular e no computador, sem depender de relógio/data —
+       a constelação já está aberta (31/12 00:00 Coreia =
+       30/12 12:00 SP). Antes, se jaAbriu() falhasse, este
+       ouvinte desistia em silêncio e o ouvinte antigo abria a
+       página velha do Ano Novo. */
+    window.__abrirConstelacao = abrir;
     document.addEventListener("click", function (ev) {
       var porta = ev.target.closest ? ev.target.closest(".door.newyear") : null;
-      if (!porta || !jaAbriu()) return;
+      if (!porta) return;
       ev.preventDefault();
       ev.stopPropagation();
       abrir(true);
     }, true);
     window.addEventListener("popstate", function () {
-      if (window.location.hash === "#our-new-year" && jaAbriu()) abrir(false);
+      if (window.location.hash === "#our-new-year") abrir(false);
       else if (!pagina.hidden) fechar(false);
     });
-    /* recarregar em #our-new-year (já aberto) reabre o céu */
-    if (window.location.hash === "#our-new-year" && jaAbriu()) abrir(false);
+    /* recarregar em #our-new-year reabre o céu */
+    var reabrir = window.location.hash === "#our-new-year";
+    try {
+      if (window.sessionStorage.getItem("eldorphin-open-ano-novo") === "1") {
+        window.sessionStorage.removeItem("eldorphin-open-ano-novo");
+        reabrir = true;
+      }
+    } catch (e) {}
+    if (reabrir) abrir(false);
 
   })();
 </script>
