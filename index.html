@@ -1868,20 +1868,16 @@
       #deviceGate .gate-langs button{background:none;border:0;color:rgba(205,236,255,.75);font:inherit;cursor:pointer;padding:6px 4px}
       #deviceGate .gate-langs button.active{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}
       #deviceGate .gate-langs span{color:rgba(205,236,255,.45)}
+      #deviceGate .gate-back{margin-top:30px;background:none;border:1px solid rgba(236,211,160,.6);border-radius:999px;padding:9px 22px;color:var(--gold-soft);font:inherit;font-size:15px;letter-spacing:.08em;cursor:pointer}
+      #deviceGate .gate-back:hover{color:#fff;border-color:rgba(236,211,160,.9)}
 
-      /* ---------- Publish17: homepage fundo+mensagem+video SOMENTE nao-celular; celular normal completo ---------- */
-      html.non-phone-home #homePage .doors{display:none!important}
-      /* Publish23: nao-celular ordem coroa, Desejo Eldorphin, mensagem, video, sem golfinho; celular exatamente como publish19 (todas as regras abaixo so valem em html.non-phone-home). */
-      html.non-phone-home #homePage #homeMsg{margin-top:22px}
-      html.non-phone-home #homePage #homeMsg .hm-icons{display:none}
-      #homeMsg{display:none;max-width:640px;margin:8vh auto 28px;padding:0 24px;text-align:center;color:var(--cream)}
-      #homeMsg .hm-icons{font-size:34px;line-height:1;margin:0 0 18px}
-      #homeMsg h2{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-weight:600;font-size:clamp(32px,6vw,52px);line-height:1.12;margin:0 0 14px;color:#fff;word-break:keep-all}
-      #homeMsg p{font-size:clamp(16px,2.4vw,20px);line-height:1.55;font-weight:300;margin:0;color:rgba(246,239,225,.92);word-break:keep-all}
-      html.non-phone-home #homeMsg{display:block}
-      /* Publish19: na homepage simplificada nao-celular, o icone de
-         musica permanece visivel e clicavel (nunca oculto). */
-      html.non-phone-home #homePage .sound-dock{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:60}
+      /* Publish30: a tela inicial é a mesma no celular e no
+         computador/notebook — os dois cartões (OUR CHRISTMAS e
+         OUR NEW YEAR), vídeo e música, sem homepage simplificada
+         e sem exceção de cartão único no não-celular. A mensagem
+         de experiência pelo celular só aparece ao clicar no
+         Natal pelo não-celular (deviceGate). */
+      #homeMsg{display:none}
     </style>
   </head>
   <body>
@@ -1896,6 +1892,7 @@
           <button type="button" data-gate-lang="en">ENG</button><span>|</span>
           <button type="button" data-gate-lang="pt">PT</button>
         </nav>
+        <button type="button" class="gate-back" id="gateBack"></button>
       </div>
     </div>
     <script>
@@ -1903,7 +1900,7 @@
         var ua=navigator.userAgent||"";
         var uaMobile=!!(navigator.userAgentData&&navigator.userAgentData.mobile);
         var isPhone=uaMobile||(/Android/i.test(ua)&&/Mobile/i.test(ua))||/iPhone|iPod|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini/i.test(ua);
-        document.documentElement.classList.add(isPhone?"phone-home":"non-phone-home");return; /* publish17: simplificada so nao-celular, celular completo */
+        document.documentElement.classList.add(isPhone?"phone-home":"non-phone-home");return; /* publish30: deteccao celular/nao-celular; inicial igual nos dois */
         document.documentElement.classList.add("device-gated");
         var TEXTS={
           ko:{title:"더 나은 경험을 위해 휴대폰을 이용해 주세요.",text:"다른 기기에서도 볼 수 있도록 준비하고 있어요."},
@@ -3900,7 +3897,70 @@
         function setHash(h) {
           try { window.history.pushState(null, "", h); } catch (e) { /* prévia sem endereço */ }
         }
+        /* Publish30: no computador/notebook (não-celular), clicar
+           no Natal mostra só a mensagem de experiência pelo
+           celular — a árvore não abre. No celular, nada muda. */
+        var isNonPhone = document.documentElement.classList.contains("non-phone-home");
+        var gate = document.getElementById("deviceGate");
+        var gateBack = document.getElementById("gateBack");
+        var GATE_TEXTS = {
+          ko:{title:"더 나은 경험을 위해 휴대폰을 이용해 주세요.",text:"다른 기기에서도 볼 수 있도록 준비하고 있어요.",back:"← 홈으로"},
+          en:{title:"Use your mobile phone for a better experience.",text:"We are working to adapt it for other devices.",back:"← Home"},
+          pt:{title:"Utilize seu aparelho celular para uma melhor experiência.",text:"Estamos trabalhando para adaptar em outros dispositivo.",back:"← Página inicial"}
+        };
+        function gateLang() {
+          var l = null;
+          try { l = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
+          if (!GATE_TEXTS[l]) { try { l = window.sessionStorage.getItem("eldorphin-lang"); } catch (e) {} }
+          if (!GATE_TEXTS[l]) l = (document.documentElement.lang || "ko").slice(0, 2);
+          return GATE_TEXTS[l] ? l : "ko";
+        }
+        function applyGate(lang) {
+          document.getElementById("gateTitle").textContent = GATE_TEXTS[lang].title;
+          document.getElementById("gateText").textContent = GATE_TEXTS[lang].text;
+          if (gateBack) gateBack.textContent = GATE_TEXTS[lang].back;
+          document.querySelectorAll("[data-gate-lang]").forEach(function (b) {
+            var on = b.getAttribute("data-gate-lang") === lang;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        function gateOpen() { return document.documentElement.classList.contains("device-gated"); }
+        function showGate(push) {
+          savedScroll = window.scrollY || 0;
+          natal.hidden = true;
+          document.body.classList.remove("natal-open");
+          applyGate(gateLang());
+          document.documentElement.classList.add("device-gated");
+          document.title = "Our Christmas — O Desejo Eldorphin";
+          if (push) setHash("#our-christmas");
+          if (gateBack) gateBack.focus();
+        }
+        function hideGate(push) {
+          document.documentElement.classList.remove("device-gated");
+          natal.hidden = true;
+          home.hidden = false;
+          document.querySelectorAll(".beams, .water-glow, #particles").forEach(function (n) { n.hidden = false; });
+          document.title = homeTitle;
+          window.scrollTo(0, savedScroll);
+          if (push) setHash("#inicio");
+        }
+        if (gate) {
+          gate.querySelectorAll("[data-gate-lang]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var lang = b.getAttribute("data-gate-lang");
+              var homeBtn = document.querySelector('#homePage .lang-switch button[data-lang="' + lang + '"]');
+              if (homeBtn) homeBtn.click();
+              applyGate(lang);
+            });
+          });
+        }
+        if (gateBack) gateBack.addEventListener("click", function () { hideGate(true); });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && gateOpen()) hideGate(true);
+        });
         function openNatal(push) {
+          if (isNonPhone) { showGate(push); return; }
           savedScroll = window.scrollY || 0;
           /* Fundo de Natal só nesta página; a tela inicial
              mantém o oceano azul original. */
@@ -3918,6 +3978,7 @@
           if (push) setHash("#our-christmas");
         }
         function closeNatal(push) {
+          if (gateOpen()) { hideGate(push); return; }
           document.body.classList.remove("natal-open");
           natal.hidden = true;
           home.hidden = false;
@@ -3936,7 +3997,7 @@
         });
         window.addEventListener("popstate", function () {
           if (window.location.hash === "#our-christmas") openNatal(false);
-          else if (!natal.hidden) closeNatal(false);
+          else if (!natal.hidden || gateOpen()) closeNatal(false);
         });
         var reopen = false;
         try {
@@ -6859,11 +6920,9 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
     </script>
     <script data-goatcounter="https://jamila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-  /* Publish28 — frase do cartão OUR NEW YEAR aberto e
-     acesso pelo computador: no não-celular a homepage
-     segue simplificada como está, só o cartão OUR NEW
-     YEAR aparece (Natal continua escondido no PC, como
-     já estava); a constelação carrega celular e PC. */
+  /* Publish28/30 — frase do cartão OUR NEW YEAR aberto;
+     a constelação carrega celular e PC. Publish30: os dois
+     cartões aparecem na tela inicial também no PC. */
   .door .door-welcome {
     flex: 1 1 auto; width: 100%;
     display: flex; align-items: center; justify-content: center;
@@ -6875,11 +6934,6 @@ html[lang="ko"] .msg-dolphin, html[lang="ko"] .msg-bat { margin-top:.5cqw; } /* 
   }
   .door .door-welcome[hidden] { display: none !important; }
   html[lang="ko"] .door .door-welcome { font-family: "Cormorant Garamond", "Noto Serif KR", serif; }
-  html.non-phone-home #homePage .doors {
-    display: grid !important; grid-template-columns: minmax(0, 420px);
-    justify-content: center;
-  }
-  html.non-phone-home #homePage .doors .door.xmas { display: none !important; }
 </style>
 <!-- ================= CONSTELAÇÃO 장이정 (OUR NEW YEAR) =================
      O céu ocupa a tela inteira (celular e
